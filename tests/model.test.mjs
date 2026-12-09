@@ -89,3 +89,9 @@ test("daily deal is repeatable, unique and accepts added experiments", () => {
   assert.equal(new Set(deal(items, 7)).size, 5);
   assert.equal(deal(items, 2, 100).length, items.length);
 });
+import { transmission } from "../web/model.mjs";
+test("equal absorbing columns multiply their transmission", () => {
+  close(transmission(0, 20), 1);
+  close(transmission(300, 50), 0.125);
+  close(transmission(133, 65) * transmission(67, 65), transmission(200, 65));
+});

@@ -1462,3 +1462,71 @@ export function deal(items, seed, size = 5) {
   }
   return pool.slice(0, size);
 }
+// Single-wavelength toy model. The visitor picks a fictional transmission per
+// 100 DU to isolate column amount from wavelength, scattering and sun angle.
+export function transmission(du, percent) {
+  return (percent / 100) ** (du / 100);
+}
+demos.push({
+  slug: "absorption",
+  short: "Light through ozone",
+  field: "Earth science",
+  kind: "Illustrative model",
+  title:
+    "If one layer lets half the light through, what do three layers let through?",
+  hook: "Send a beam through an imaginary absorbing column. Change the amount of ozone and how much light passes through each 100 Dobson units (DU).",
+  tags: "atmosphere chemistry absorption ozone ultraviolet sunlight Beer Lambert law optical depth exponential",
+  controls: [
+    ["Ozone column", 0, 500, 1, 200, (v) => v + " DU"],
+    ["Assumed transmission per 100 DU", 10, 100, 1, 50, (v) => v + "%"],
+  ],
+  preset: ["Try 300 DU", 300, 50],
+  sweep: [0, 0, 500, 100, "Thicken the column"],
+  question:
+    "If each 100 DU lets 50% of the incoming light through, how much of the original beam gets through 300 DU?",
+  answers: ["0%", "12.5%", "16.7%"],
+  correct: 1,
+  answer:
+    "Each step halves what remains. The beam goes from 100% to 50%, then 25%, then 12.5%.",
+  related: ["polarizers", "warming", "transit"],
+  notes:
+    "<p><strong>What is measured?</strong> Dobson units describe the amount of ozone in a column. A column of 300 DU would form a 3 mm layer of pure ozone if compressed to standard temperature and pressure. Atmospheric ozone is spread over altitude.</p><p><strong>What is assumed?</strong> At one wavelength, ideal Beer–Lambert attenuation gives transmission T = f raised to the power (column DU / 100), where f is the chosen fraction per 100 DU. The drawing divides the column into equal amounts for illustration. The slider is hypothetical and represents no particular wavelength. Real transmission depends on wavelength, path, scattering and other constituents. This cannot estimate the UV index or safe exposure time. Ozone depletion and greenhouse warming involve different processes.</p><p>" +
+    link(
+      "https://ozonewatch.gsfc.nasa.gov/facts/dobson_NH.html",
+      "NASA Ozone Watch · Dobson units",
+    ) +
+    " · " +
+    link(
+      "https://goldbook.iupac.org/terms/view/B00626",
+      "IUPAC · Beer–Lambert law",
+    ) +
+    " · " +
+    cc(
+      "datadrawer/?card=ozone-column",
+      "See the Antarctic measurements in Data Drawer",
+    ) +
+    "</p>",
+  draw([du, f]) {
+    let s = txt(22, 24, "Light remaining after each step", muted, 17),
+      n = Math.floor(du / 100),
+      ends = Array.from({ length: n + 1 }, (_, i) => i * 100);
+    if (du % 100) ends.push(du);
+    ends.forEach((x, i) => {
+      const y = 55 + i * 35,
+        t = transmission(x, f);
+      s +=
+        txt(14, y + 5, x + " DU", ink, 16) +
+        rect(91, y - 8, 319, 16, grid) +
+        rect(91, y - 8, 319 * t, 16, sun) +
+        txt(508, y + 5, fmt(100 * t, 2) + "%", mint, 16, "end");
+    });
+    return [
+      s,
+      "<b>" +
+        fmt(100 * transmission(du, f), 3) +
+        "%</b> of the beam gets through the model column.",
+      "Every bar uses the same scale. The top bar is the incoming light. Transmission is an illustrative assumption.",
+    ];
+  },
+});
+demos.find((d) => d.slug === "polarizers").related.push("absorption");
