@@ -26,6 +26,14 @@ To reproduce the extract, download MassModels_Lelli2016c.mrt from that release a
 
 ## Expand or customize
 
+The normal Pages build also publishes [feed.json](https://coolcode.ca/sciencearcade/feed.json).
+The CoolCode catalogue refresh reads this file for [The Feed](https://coolcode.ca/feed/).
+Keep the experiment slug stable, write a plain opening question, identify what
+the model illustrates and include an external HTTPS reference in its notes.
+The export uses the same question, introduction, scientific status and readings
+as the experiment. Run the ordinary tests and build, then check the published
+entry, image and references. No second experiment list needs editing.
+
 Add a plain opening sentence, three illustrated settings and a short explanation of unfamiliar words in web/walkthroughs.mjs. A null setting uses the ordinary initial controls. The guide reads the same controls as the drawing and steps aside when visitors try their own settings. Keep the shared link and initial experiment unchanged.
 
 The additional experiments live in web/more.mjs with calculations in physics.mjs and galaxies.mjs. Use web/play.mjs for controls that need browser APIs. Update FEATURED in scripts/experiments.py to change the illustrated starting choices.

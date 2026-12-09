@@ -7,6 +7,7 @@ import tempfile
 import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from build import ROOT, build, metadata
+from experiments import feed_item
 
 
 class BuildTests(unittest.TestCase):
@@ -22,6 +23,25 @@ class BuildTests(unittest.TestCase):
         tool = json.loads((self.root / "tool.json").read_text())
         tool.update(changes)
         (self.root / "tool.json").write_text(json.dumps(tool))
+
+    def test_feed_follows_the_published_models(self):
+        build(self.root)
+        out = self.root / "dist"
+        data = json.loads((out / "feed.json").read_text())
+        self.assertEqual(data["schema"], "coolcode.science.v1")
+        self.assertEqual({row["slug"] for row in data["items"]},
+                         {p.stem for p in (out / "pictures").glob("*.svg")})
+        for row in data["items"]:
+            page = (out / row["slug"] / "index.html").read_text()
+            self.assertTrue(row["intro"] and row["references"])
+            for label, href in row["references"]:
+                self.assertTrue(label)
+                self.assertIn(href, page)
+        new = dict(slug="example", field="Light", kind="Model", title="Why?", hook="Try it",
+                   notes='<a href="https://example.org/">A &amp; <b>B</b></a>')
+        self.assertEqual(feed_item(new)["references"], [["A & B", "https://example.org/"]])
+        with self.assertRaises(ValueError):
+            feed_item(dict(new, notes='<a href="https://coolcode.ca/">Home</a>'))
 
     def test_canadian_tour_is_static_linked_and_optional_per_experiment(self):
         stories = json.loads((self.root / 'web/canada.json').read_text())

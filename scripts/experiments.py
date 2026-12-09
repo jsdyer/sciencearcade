@@ -1,6 +1,8 @@
 """Generate searchable, shareable static pages from the browser's model catalogue."""
 import json, re, subprocess
 from html import escape
+from html.parser import HTMLParser
+from urllib.parse import urlsplit
 from canada import keywords, panel, read_stories, tour
 
 FEATURED = [('tunnelling','Cross a barrier'),('starflight','Fly near light speed'),
@@ -23,6 +25,49 @@ CROSS = {
     'chaos': [('datadrawer/?card=english-winters','Explore real winter variability')],
     'double-slit': [('labnextdoor/','Explore Canadian research instruments')],
 }
+class References(HTMLParser):
+    """Publish the external reading links already shown with the model."""
+
+    def __init__(self, notes):
+        super().__init__()
+        self.links = []
+        self.href = None
+        self.parts = []
+        self.feed(notes)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            self.href = dict(attrs).get("href") or ""
+            self.parts = []
+
+    def handle_data(self, data):
+        if self.href is not None:
+            self.parts.append(data)
+
+    def handle_endtag(self, tag):
+        if tag != "a" or self.href is None:
+            return
+        href, self.href = self.href, None
+        target = urlsplit(href)
+        if not target.netloc or target.hostname == "coolcode.ca":
+            return
+        label = " ".join("".join(self.parts).split())
+        if (not label or target.scheme != "https" or not target.hostname
+                or target.username is not None or any(c.isspace() for c in href)):
+            raise ValueError("Check the experiment reference")
+        if [label, href] not in self.links:
+            self.links.append([label, href])
+
+
+def feed_item(d):
+    links = References(d["notes"]).links
+    if not links:
+        raise ValueError("Add a reading link for " + d["slug"])
+    return dict(slug=d["slug"], title=d["title"], label=d["field"] + " · " + d["kind"],
+                intro=d["hook"], references=links)
+
+
 def generate(stage,page,tool,render):
     command="""import {demos,state} from './model.mjs';
     import {walks} from './walkthroughs.mjs';
@@ -34,6 +79,10 @@ def generate(stage,page,tool,render):
     stories=read_stories(stage,by)
     tour(stage,tool,by,stories,render)
     shelf = dict.fromkeys([k for k,_ in FEATURED if k in by] + list(by))
+    export = dict(schema="coolcode.science.v1", items=[feed_item(by[k]) for k in shelf])
+    (stage / "feed.json").write_text(
+        json.dumps(export, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
     thumbs=stage/'pictures';thumbs.mkdir()
     for k,d in by.items():
         (thumbs/(k+'.svg')).write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 265" font-family="system-ui,sans-serif">'+d['picture']+'</svg>')
