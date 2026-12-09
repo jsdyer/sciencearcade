@@ -25,7 +25,8 @@ CROSS = {
 }
 def generate(stage,page,tool,render):
     command="""import {demos,state} from './model.mjs';
-    console.log(JSON.stringify(demos.map(d=>({...d,picture:d.draw(state(d))[0]}))))"""
+    import {walks} from './walkthroughs.mjs';
+    console.log(JSON.stringify(demos.map(d=>({...d,hook:walks[d.slug]?.[0]||d.hook,picture:d.draw(state(d))[0]}))))"""
     items=json.loads(subprocess.check_output(['node','--input-type=module','-e',command],cwd=stage))
     by={d['slug']:d for d in items}
     if len(by)!=len(items) or any(not re.fullmatch('[a-z0-9-]+',k) for k in by):

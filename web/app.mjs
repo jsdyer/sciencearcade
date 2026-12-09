@@ -1,4 +1,5 @@
 import "./quiz.mjs";
+import { walkthrough } from "./guide.mjs";
 import { instruments } from "./play.mjs";
 import { correction, parity, repairForSyndrome, presets } from "./quantum.mjs";
 import { composer } from "./composer.mjs";
@@ -121,6 +122,7 @@ function paint() {
   $("caption").innerHTML = summary;
   $("legend").textContent = legend;
   updateExtras(values);
+  showStep(values);
   if (challenge) {
     const result = challenge.measure(values);
     $("reading").textContent =
@@ -224,6 +226,7 @@ controls.forEach(([name, min, max, step], i) => {
     paint();
   };
 });
+const showStep = walkthrough(d, apply);
 const updateExtras = instruments(d.slug, () => values, apply, resetRun);
 if (d.slug === "quantum-computer")
   updateCircuit = composer(() => values, apply, resetRun, paint);

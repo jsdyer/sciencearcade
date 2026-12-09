@@ -260,7 +260,7 @@ const original = [
     short: "Hidden dimensions",
     field: "Frontier physics",
     kind: "Hypothetical physics",
-    title: "Could a direction be too small to notice?",
+    title: "What if space had a tiny loop in it?",
     hook: "Imagine one extra direction that loops back on itself. Shrink the loop and see which waves still fit around it.",
     tags: "string theory quantum gravity compactification extra dimensions Kaluza Klein waves",
     controls: [
@@ -684,7 +684,7 @@ const quantum = [
     short: "Bell’s limit",
     field: "Quantum physics",
     kind: "Tested result",
-    title: "Can two distant measurements beat a classical limit?",
+    title: "Can two faraway players beat the limit of a shared plan?",
     hook: "Turn the analysers for an ideal entangled photon pair. Four correlations combine into one score. See whether it crosses the local bound of 2.",
     tags: "CHSH Bell inequality entanglement quantum nonlocal hidden variables photon correlations",
     controls: [["Angle step", 0, 45, 0.5, 10, (v) => fmt(v) + "°"]],
@@ -710,7 +710,7 @@ const quantum = [
     draw([a]) {
       let terms = bell(a).map((v, i) => (i === 3 ? -v : v)),
         S = Math.abs(terms.reduce((x, y) => x + y)),
-        s = txt(24, 20, "Four signed terms", muted);
+        s = txt(24, 20, "Four pairs of questions", muted);
       terms.forEach((v, i) => {
         let y = 46 + 31 * i;
         s +=
@@ -970,7 +970,7 @@ const extra = [
     short: "Gravity clocks",
     field: "Physics",
     kind: "Tested result",
-    title: "How slowly can a clock tick near a black hole?",
+    title: "How much of an hour passes near a black hole?",
     hook: "Hold a clock still outside an ideal non-spinning black hole. Compare one hour far away with the time on the nearby clock.",
     tags: "Einstein general relativity Schwarzschild time dilation horizon black holes",
     controls: [
@@ -1833,7 +1833,7 @@ demos.push({
   short: "Teleport a qubit",
   field: computing,
   kind: model,
-  title: "Can you teleport a state with just two ordinary bits?",
+  title: "Can Bob recreate Alice’s quantum state with a two-digit message?",
   hook: "Alice and Bob already share an entangled pair. Alice measures her two qubits and sends two bits. Use her message to restore the original state on Bob’s side.",
   tags: "quantum teleportation Bell pair classical communication no cloning Bloch sphere correction photons",
   controls: [
@@ -1923,7 +1923,7 @@ demos.push({
   short: "Fix a quantum error",
   field: computing,
   kind: model,
-  title: "Can you fix a qubit without reading its value?",
+  title: "Can you find a wrong bit just by checking which neighbours agree?",
   hook: "One logical qubit is spread across three wires. Flip a wire, read the two agreement checks and choose a repair. Then try fooling the same checks with two flips.",
   tags: "Sisi Zhou quantum computer noise repetition code parity error correction syndrome logical physical qubit",
   controls: [

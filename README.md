@@ -3,6 +3,7 @@
 [Play Science Arcade](https://coolcode.ca/sciencearcade/) · By Jeffrey Dyer
 
 <!-- coolcode:guide -->
+Start with the three-step guide on each picture. The big button changes the experiment and explains what to watch. Back lets you compare. Open the word guide for unfamiliar terms or hide the guide to use the full controls. Try Two clocks first.
 Try quantum tunnelling, fly near light speed or listen to two black holes spiral together. Fit a halo to real measurements from 175 galaxies. Switch on a listener in the BB84 photon exchange. Use Hold for comparison, change a setting, then Swap setups to see what moved. Comparisons last until you leave the page.
 Build a three-qubit circuit. Add a gate, replay each step and compare a hundred simulated measurements with the exact odds. Try correcting a bit flip, teleporting a state or stopping a quantum search at its first peak. Take the Canadian tour from BlackBerry and Stephen Hawking in Waterloo to the missing solar neutrinos in Sudbury. Try matching a black hole to the temperature of the microwave sky. Search by city, scientist or subject. Each challenge updates as you move the sliders. Drag directly on the lens, transit, black hole temperature or neutrino diagram. Use the small step buttons for precision, ask for a hint or reveal a working setup. Guess five gives you a daily round. Copy a setup to share your settings.
 <!-- /coolcode:guide -->
@@ -24,6 +25,8 @@ To reproduce the extract, download MassModels_Lelli2016c.mrt from that release a
 [Black hole chirps](https://coolcode.ca/sciencearcade/chirp/) use synthesized audio only after a click. No microphone or audio upload is involved. Held comparisons keep settings and the previous caption in memory. Swapping restores controls and recalculates the diagram. Random trials, sound playback and comparison history are excluded from shared links. BB84 batches are deliberately reproducible public teaching examples.
 
 ## Expand or customize
+
+Add a plain opening sentence, three illustrated settings and a short explanation of unfamiliar words in web/walkthroughs.mjs. A null setting uses the ordinary initial controls. The guide reads the same controls as the drawing and steps aside when visitors try their own settings. Keep the shared link and initial experiment unchanged.
 
 The additional experiments live in web/more.mjs with calculations in physics.mjs and galaxies.mjs. Use web/play.mjs for controls that need browser APIs. Update FEATURED in scripts/experiments.py to change the illustrated starting choices.
 

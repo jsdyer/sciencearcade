@@ -1455,3 +1455,73 @@ dialog #quiz-options a {
     scrollbar-color: #8de7d3 #302f50;
   }
 }
+.walk {
+  padding: 15px;
+  border: 1px solid #8bcfbd;
+  border-radius: 14px;
+  background: #e7faf4;
+  margin-bottom: 14px;
+  color: #103936;
+  min-width: 0;
+}
+.walk .split {
+  gap: 5px;
+  align-items: center;
+}
+.walk strong {
+  font-size: 16px;
+  flex: 1 1 145px;
+}
+.walk p {
+  font-size: 17px;
+  line-height: 1.45;
+  margin: 8px 0 12px;
+  color: #142b36;
+}
+.walk details {
+  margin-top: 12px;
+}
+.walk summary {
+  font-size: 14px;
+  color: #12554e;
+}
+.walk details p {
+  font-size: 15px;
+}
+.walk button {
+  min-height: 42px;
+  font-size: 15px;
+  padding: 9px 12px;
+}
+#walk-hide {
+  color: #17453f;
+  background: transparent;
+  border: none;
+  text-decoration: underline;
+  font-size: 13px;
+  padding: 4px;
+  min-height: 32px;
+}
+#walk-next {
+  background: #046956;
+  color: white;
+  flex: 1 1 145px;
+}
+.walk .row {
+  gap: 7px;
+}
+@media (max-width: 880px) {
+  .walk {
+    margin: 6px 0;
+    padding: 11px;
+  }
+  .walk p {
+    font-size: 16px;
+  }
+  .walk .row {
+    align-items: stretch;
+  }
+  .walk button {
+    min-height: 44px;
+  }
+}
