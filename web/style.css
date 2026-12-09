@@ -1283,9 +1283,7 @@ dialog #quiz-options a {
 #quick:has(+ .quantum-path) {
   display: none;
 }
-body[data-start="double-slit"] #quick {
-  display: flex;
-}
+
 #wire small {
   color: #eef5ff;
 }
@@ -1319,4 +1317,141 @@ body[data-start="double-slit"] #quick {
   display: inline-block;
   margin-bottom: 14px;
   font-weight: 700;
+}
+.extra-play,
+.compare {
+  margin: 12px 0;
+}
+.extra-play > .row,
+.compare > .row {
+  gap: 7px;
+}
+.extra-play button,
+.compare button {
+  min-height: 44px;
+  padding: 8px 13px;
+  font-size: 15px;
+}
+.extra-play button:first-child {
+  background: #006a58;
+  color: #fff;
+}
+.extra-play label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+}
+.extra-play input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: #006a58;
+}
+.extra-play p,
+.compare p {
+  margin: 7px 0;
+  overflow-wrap: anywhere;
+}
+.compare p:not(:empty) {
+  padding: 12px;
+  background: #e1f7f1;
+  border-radius: 10px;
+}
+#galaxies {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 5px;
+}
+.credit {
+  font-size: 13px;
+}
+@media (max-width: 760px) {
+  body #quick a:nth-child(n + 5):not(:last-child) {
+    display: inline-block;
+  }
+}
+
+.pick {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+#quick.picks {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 9px;
+}
+#quick.picks a {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  min-width: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #18314a;
+  border: 1px solid #536582;
+  color: #fff;
+}
+#quick.picks img {
+  display: block;
+  background: #10273e;
+  width: 100%;
+  height: auto;
+}
+#quick.picks span {
+  display: block;
+  padding: 7px 4px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+#quick.picks a:hover,
+#quick.picks a:focus-visible {
+  border-color: var(--mint);
+  background: #126655;
+}
+#jump-controls {
+  display: none;
+}
+@media (max-width: 880px) {
+  #quick.picks {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding: 3px 3px 9px;
+  }
+  #quick.picks a {
+    flex: 0 0 145px;
+    scroll-snap-align: start;
+  }
+  #jump-controls {
+    display: block;
+    background: transparent;
+    border: 1px solid #8095ad;
+    color: white;
+    font-size: 12px;
+    min-height: 32px;
+    padding: 4px 7px;
+  }
+  .visual-tools {
+    gap: 4px;
+  }
+}
+.pick a {
+  color: #8ff5df;
+}
+#quick.picks {
+  align-items: stretch;
+}
+#quick.picks a {
+  justify-content: flex-start;
+}
+@media (max-width: 880px) {
+  #quick.picks a {
+    flex-basis: 132px;
+  }
+  #quick.picks {
+    scrollbar-color: #8de7d3 #302f50;
+  }
 }

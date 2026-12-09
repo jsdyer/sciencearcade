@@ -3,6 +3,7 @@
 [Play Science Arcade](https://coolcode.ca/sciencearcade/) · By Jeffrey Dyer
 
 <!-- coolcode:guide -->
+Try quantum tunnelling, fly near light speed or listen to two black holes spiral together. Fit a halo to real measurements from 175 galaxies. Switch on a listener in the BB84 photon exchange. Use Hold for comparison, change a setting, then Swap setups to see what moved. Comparisons last until you leave the page.
 Build a three-qubit circuit. Add a gate, replay each step and compare a hundred simulated measurements with the exact odds. Try correcting a bit flip, teleporting a state or stopping a quantum search at its first peak. Take the Canadian tour from BlackBerry and Stephen Hawking in Waterloo to the missing solar neutrinos in Sudbury. Try matching a black hole to the temperature of the microwave sky. Search by city, scientist or subject. Each challenge updates as you move the sliders. Drag directly on the lens, transit, black hole temperature or neutrino diagram. Use the small step buttons for precision, ask for a hint or reveal a working setup. Guess five gives you a daily round. Copy a setup to share your settings.
 <!-- /coolcode:guide -->
 
@@ -10,11 +11,21 @@ The [quantum computer](https://coolcode.ca/sciencearcade/quantum-computer/) simu
 
 Try [two states with identical odds](https://coolcode.ca/sciencearcade/quantum-computer/#v=3,1,19,22). Reverse one phase and measure again. Reveal with three gates reverses the two controlled flips and the original Hadamard, turning the relative sign into a measurable first bit. Switch phases again to compare both outcomes.
 
-The collection spans quantum interference, Bell correlations, polarizers, two kinds of time dilation, gravitational lensing, compact geometry, circle T-duality, orbital motion, exoplanet transits, chaos, light absorption, climate response, RC timing, screening probabilities, Monte Carlo sampling pathfinding, Hawking temperature and neutrino oscillations. The results are educational illustrations. No live measurements are downloaded. Sources and model limits accompany each experiment. Last model review, December 2026.
+The collection spans quantum interference, Bell correlations, polarizers, two kinds of time dilation, gravitational lensing, compact geometry, circle T-duality, orbital motion, exoplanet transits, chaos, light absorption, climate response, RC timing, screening probabilities, Monte Carlo sampling, pathfinding, Hawking temperature and neutrino oscillations. The results are educational illustrations. No live measurements are downloaded. Sources and model limits accompany each experiment. Last model review, December 2026.
 
 The daily selection and the first five prediction questions change at midnight UTC. Open #five to start the round. Subsequent rounds shuffle. Scores stay in memory. Shuffle uses session storage. Favourites use local storage. Share links encode bounded controls in the fragment. No slider settings are sent to the site. The shared CoolCode page counter runs on public pages. External sources open when followed.
 
+## Galaxy observations and sound
+
+[Galaxy rotation](https://coolcode.ca/sciencearcade/galaxy-rotation/) adapts SPARC Table 2, Federico Lelli, Stacy McGaugh and James Schombert (2016), [original project](https://astroweb.cwru.edu/SPARC/), [archived release](https://zenodo.org/records/16284118), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We grouped the 3,391 measurements by galaxy and retained radius, speed, random error and three signed mass contributions. The halo, error score and charts are our calculations. Keep attribution and the data licence with the derived table. The edition is fixed. There is no periodic collection.
+
+To reproduce the extract, download MassModels_Lelli2016c.mrt from that release and run `python scripts/import_sparc.py /path/to/MassModels_Lelli2016c.mrt`. The importer checks the exact digest. Preserve the order of galaxy IDs in shared links if adding a later edition. Verify the source, column definitions and units again before changing the digest.
+
+[Black hole chirps](https://coolcode.ca/sciencearcade/chirp/) use synthesized audio only after a click. No microphone or audio upload is involved. Held comparisons keep settings and the previous caption in memory. Swapping restores controls and recalculates the diagram. Random trials, sound playback and comparison history are excluded from shared links. BB84 batches are deliberately reproducible public teaching examples.
+
 ## Expand or customize
+
+The additional experiments live in web/more.mjs with calculations in physics.mjs and galaxies.mjs. Use web/play.mjs for controls that need browser APIs. Update FEATURED in scripts/experiments.py to change the illustrated starting choices.
 
 Keep gate IDs stable in web/quantum.mjs. Append new gates, implement their action in evolve, expose them in web/composer.mjs and add state and browser tests. Update the shared link tests before changing the circuit length or wire order. The model stores the selected step followed by the ordered gate IDs. Zero pads unused slots.
 

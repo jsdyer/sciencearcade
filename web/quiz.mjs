@@ -65,6 +65,9 @@ function show() {
         else missed.push(d);
         const [pic, summary, legend] = d.draw(d.preset.slice(1));
         $("reveal").innerHTML =
+          (d.slug === "galaxy-rotation"
+            ? '<p>Adapted from <a href="https://astroweb.cwru.edu/SPARC/MassModels_Lelli2016c.mrt">SPARC Table 2</a> · Lelli, McGaugh and Schombert (2016) · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Find DDO154 at R = 5.92 kpc.</p>'
+            : "") +
           "<p><strong>" +
           (right ? "Exactly. " : "Answer · " + d.answers[d.correct] + ". ") +
           "</strong>" +

@@ -1,7 +1,7 @@
 {
   "id": "sciencearcade",
   "title": "Science Arcade",
-  "description": "Build a quantum computer, teleport a qubit, make an Einstein ring or shrink a black hole. Play short challenges and explore the Canadian science behind them.",
+  "description": "Build a quantum computer, hear a black hole pair spiral together or fit a dark halo to real galaxy measurements. Play short challenges and explore Canadian science.",
   "category": "field-kit",
   "tags": [
     "physics",
@@ -41,7 +41,19 @@
     "Grover search",
     "Hadamard",
     "CNOT",
-    "Sisi Zhou"
+    "Sisi Zhou",
+    "quantum tunnelling",
+    "stellar aberration",
+    "near light speed",
+    "dark matter",
+    "galaxy rotation curves",
+    "SPARC",
+    "DDO 154",
+    "gravitational waves",
+    "black hole chirp",
+    "BB84",
+    "quantum cryptography",
+    "Gilles Brassard"
   ],
   "icon": "activity",
   "url": "/sciencearcade/",
@@ -49,7 +61,7 @@
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "Equations and simulated observations run in your browser. Each experiment explains its assumptions and links to the science."
+    "mode": "reference",
+    "detail": "Equations, audio and simulations run in your browser. Galaxy rotation uses a fixed copy of the 2016 SPARC measurements. Each experiment links to its sources and assumptions."
   }
 }

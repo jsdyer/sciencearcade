@@ -147,6 +147,51 @@ with sync_playwright() as p:
         page.locator('#choices0 button').nth(5).click()
         page.get_by_text('Let the two checks choose the repair').click()
         assert 'logical bit flipped' in page.inner_text('#caption')
+        page.goto(base)
+        assert page.locator('.picks a').count()>=5
+        page.fill('#find','DDO 154')
+        page.locator('#card-galaxy-rotation').click()
+        page.wait_for_selector('#fit')
+        assert '45.50' in page.inner_text('#caption')
+        assert 'Vgas 15.64' in page.text_content('#source-row')
+        page.click('#hold')
+        page.click('#fit')
+        assert page.is_visible('#board-win')
+        assert page.input_value('#k1')=='48'
+        assert '#v=5,48,2.4,1,100' in page.get_attribute('#point-link','href')
+        page.click('#swap')
+        assert page.input_value('#k1')=='0'
+        page.click('#swap')
+        assert page.input_value('#k1')=='48'
+        page.click('#forget')
+        page.select_option('#galaxies',label='NGC2403')
+        assert 'NGC2403' in page.inner_text('#caption')
+        page.get_by_label('Previous measurement').click()
+        assert float(page.input_value('#k4'))<100
+        page.get_by_label('Next measurement').click()
+        assert float(page.input_value('#k4'))==100
+        if width==390:
+            page.click('#jump-controls')
+            assert page.evaluate("document.activeElement.id==='galaxies'")
+        page.goto(base+'tunnelling/')
+        page.click('#send1000')
+        assert '1,000 simulated' in page.inner_text('.extra-play')
+        page.click('#preset')
+        assert 'starts a new count' in page.inner_text('.extra-play')
+        page.goto(base+'bb84/')
+        page.click('#eve')
+        assert '3 disagreements' in page.inner_text('#reading')
+        page.click('#many')
+        assert '10,000' in page.inner_text('.extra-play')
+        page.goto(base+'starflight/')
+        page.click('#preset')
+        assert '36.9°' in page.text_content('#diagram')
+        page.goto(base+'chirp/#v=5,5,75')
+        page.locator('.extra-play input').check()
+        page.click('#listen')
+        page.wait_for_function("document.querySelector('#listen').textContent==='Stop sound'")
+        page.click('#listen')
+        assert page.inner_text('#listen')=='Hear the chirp'
         page.goto(base+'#five')
         for i in range(5):
             page.locator('#quiz-options button').first.click()

@@ -1,4 +1,121 @@
 {
+  "tunnelling": {
+    "place": "Toronto, ON",
+    "kind": "Related research",
+    "title": "How long does a crossing take?",
+    "story": "Aephraim Steinberg’s group at the University of Toronto studied atoms crossing a barrier made with light. The team used the atoms’ spin as a clock. Here you control a simpler electron barrier and ask how often a crossing succeeds. Timing the crossing is a separate experiment.",
+    "setup": [
+      "Try a thinner barrier",
+      [
+        0.14,
+        2,
+        4
+      ]
+    ],
+    "sources": [
+      [
+        "University of Toronto · tunnelling research",
+        "https://www.physics.utoronto.ca/news-and-events/news/physics-news/quantum-tunnelling-from-the-steinberg-group-among-quantum-highlights-for-2020/"
+      ],
+      [
+        "Steinberg group",
+        "https://ucan.physics.utoronto.ca/research-groups/steinberg/"
+      ]
+    ]
+  },
+  "starflight": {
+    "place": "Edmonton, AB",
+    "kind": "Teaching",
+    "title": "An Alberta relativity question, with the whole sky added",
+    "story": "University of Alberta physics notes ask what happens to light from a star directly to the side when an observer moves at 80% of light speed. Try that example with the gold marker, then accelerate and follow the rest of the sky.",
+    "setup": [
+      "Try the Alberta example",
+      [
+        80,
+        90
+      ]
+    ],
+    "sources": [
+      [
+        "University of Alberta · aberration of starlight (PDF)",
+        "https://sites.ualberta.ca/~gingrich/textbooks/phys200.pdf#page=150"
+      ]
+    ]
+  },
+  "chirp": {
+    "place": "Vancouver, BC",
+    "kind": "Related research",
+    "title": "What does Vancouver have to do with listening to space?",
+    "story": "University of British Columbia researchers work with the international gravitational wave collaboration. One challenge is reducing tiny vibrations in detector mirrors. This tone gives you the predicted rise in frequency. Open Chirp Room below to compare real signals.",
+    "setup": [
+      "Listen to a longer inspiral",
+      [
+        5,
+        5,
+        90
+      ]
+    ],
+    "sources": [
+      [
+        "UBC Science · black hole observations and mirrors",
+        "https://science.ubc.ca/news/2025-09/loudest-black-hole-ever-detected-10-years-after-nobel-winning-discovery"
+      ],
+      [
+        "UBC LIGO group",
+        "https://lsc.ubc.ca/"
+      ]
+    ]
+  },
+  "galaxy-rotation": {
+    "place": "Montréal, QC",
+    "kind": "Related research",
+    "title": "A small galaxy with a large puzzle",
+    "story": "In 1988 Claude Carignan at the Université de Montréal and Kenneth Freeman used radio observations of hydrogen to trace motion beyond the bright part of DDO 154. Their model attributed most of the outer mass to a dark component. Here you can test a different, simplified halo against the later SPARC compilation.",
+    "setup": [
+      "Start DDO 154 with gas and stars alone",
+      [
+        5,
+        0,
+        2,
+        1,
+        100
+      ]
+    ],
+    "sources": [
+      [
+        "Carignan and Freeman · DDO 154 (1988, PDF)",
+        "https://adsabs.harvard.edu/pdf/1988ApJ...332L..33C"
+      ],
+      [
+        "SPARC · observations and mass models",
+        "https://astroweb.cwru.edu/SPARC/"
+      ]
+    ]
+  },
+  "bb84": {
+    "place": "Montréal, QC",
+    "kind": "Discovery",
+    "title": "The second B in BB84 comes from Montréal",
+    "story": "Gilles Brassard of the Université de Montréal and Charles Bennett introduced their quantum key distribution protocol in 1984. The two Bs are the first letters of their surnames and 84 is the year. Try a short exchange where Eve gets lucky, then compare it with thousands of simulated photons.",
+    "setup": [
+      "Try a batch with no visible errors",
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "sources": [
+      [
+        "Waterloo interview with Gilles Brassard",
+        "https://uwaterloo.ca/institute-for-quantum-computing/news/invest-curiosity-interview-professor-gilles-brassard"
+      ],
+      [
+        "Original BB84 paper",
+        "https://arxiv.org/abs/2003.06557"
+      ]
+    ]
+  },
   "quantum-computer": {
     "place": "Waterloo, ON",
     "kind": "Teaching",

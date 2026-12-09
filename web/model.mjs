@@ -1,76 +1,26 @@
-const mint = "#81efd3",
-  sun = "#ffca65",
-  ice = "#8dbffe",
-  ink = "#edf7ff",
-  muted = "#bacede",
-  grid = "#385269",
-  pi = Math.PI;
-const fmt = (v, n = 1) =>
-  v.toLocaleString("en-CA", {
-    minimumFractionDigits: n,
-    maximumFractionDigits: n,
-  });
-const line = (x, y, a, b, c = grid, w = 1, d = "") =>
-  '<line x1="' +
-  x +
-  '" y1="' +
-  y +
-  '" x2="' +
-  a +
-  '" y2="' +
-  b +
-  '" stroke="' +
-  c +
-  '" stroke-width="' +
-  w +
-  '" stroke-dasharray="' +
-  d +
-  '"/>';
-const dot = (x, y, r, c) =>
-  '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + c + '"/>';
-const rect = (x, y, w, h, c, r = 5) =>
-  '<rect x="' +
-  x +
-  '" y="' +
-  y +
-  '" width="' +
-  w +
-  '" height="' +
-  h +
-  '" rx="' +
-  r +
-  '" fill="' +
-  c +
-  '"/>';
-const txt = (x, y, t, c = ink, size = 17, anchor = "start") =>
-  '<text x="' +
-  x +
-  '" y="' +
-  y +
-  '" text-anchor="' +
-  anchor +
-  '" font-size="' +
-  size +
-  '" fill="' +
-  c +
-  '">' +
-  t +
-  "</text>";
-const path = (points, c, w = 3, d = "") =>
-  '<polyline points="' +
-  points.map((p) => p.join(",")).join(" ") +
-  '" fill="none" stroke="' +
-  c +
-  '" stroke-width="' +
-  w +
-  '" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="' +
-  d +
-  '"/>';
-const series = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i));
+import {
+  mint,
+  sun,
+  ice,
+  ink,
+  muted,
+  grid,
+  pi,
+  fmt,
+  line,
+  dot,
+  rect,
+  txt,
+  path,
+  series,
+  random,
+} from "./drawing.mjs";
+export { random };
 const link = (u, t) => '<a href="' + u + '">' + t + "</a>",
   cc = (s, t) => link("https://coolcode.ca/" + s + "/", t);
 const kind = {
   "Tested result": "tested",
+  "Observations and model": "tested",
   "Illustrative model": "model",
   "Hypothetical physics": "idea",
   "Theoretical prediction": "idea",
@@ -608,13 +558,6 @@ const original = [
 ];
 // Pure numerical models and original SVG drawings. All strings in diagrams come
 // from this catalogue or bounded numbers. URL parameters are validated in state().
-export function random(seed = 1729) {
-  let s = seed >>> 0;
-  return () => {
-    s = (Math.imul(1664525, s) + 1013904223) >>> 0;
-    return s / 4294967296;
-  };
-}
 export function intensity(x, w, d, v) {
   // Fraunhofer approximation. x is mm, w nm, d micrometres, L = 1 m, width = 20 µm.
   const phase = (pi * x) / w,
@@ -2146,3 +2089,6 @@ for (const [k, next] of [
   ["detour", "grover"],
 ])
   demos.find((d) => d.slug === k).related.unshift(next);
+
+import { moreExperiments } from "./more.mjs";
+demos.push(...moreExperiments);

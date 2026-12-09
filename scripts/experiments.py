@@ -3,7 +3,13 @@ import json, re, subprocess
 from html import escape
 from canada import keywords, panel, read_stories, tour
 
+FEATURED = [('tunnelling','Cross a barrier'),('starflight','Fly near light speed'),
+            ('chirp','Hear black holes'),('galaxy-rotation','Fit a galaxy'),
+            ('bb84','Catch a listener'),('quantum-computer','Build a circuit')]
+
 CROSS = {
+    'chirp': [('chirproom/','Compare with real gravitational wave signals in Chirp Room')],
+    'bb84': [('datadrawer/?card=perimeter-talks','Explore physics talks in Waterloo')],
     'quantum-computer': [('datadrawer/?card=perimeter-talks','How many talks does Perimeter host?')],
     'error-correction': [('datadrawer/?card=perimeter-papers','Explore Perimeter research counts')],
     'hawking': [('datadrawer/?card=perimeter-postdocs','Who works at Perimeter?')],
@@ -26,6 +32,7 @@ def generate(stage,page,tool,render):
         raise ValueError('Invalid experiment slugs')
     stories=read_stories(stage,by)
     tour(stage,tool,by,stories,render)
+    shelf = dict.fromkeys([k for k,_ in FEATURED if k in by] + list(by))
     thumbs=stage/'pictures';thumbs.mkdir()
     for k,d in by.items():
         (thumbs/(k+'.svg')).write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 265" font-family="system-ui,sans-serif">'+d['picture']+'</svg>')
@@ -39,20 +46,29 @@ def generate(stage,page,tool,render):
             out.mkdir()
             record.update(url=tool['url']+slug+'/',title=d['title'],description=d['hook'])
             body=re.sub(r'<title>.*?</title>','<title>'+escape(d['short'])+' · '+escape(d['title'])+' · Science Arcade</title>',page,flags=re.S)
-        cards=''.join(f'<a class="card" id="card-{k}" data-canada="{escape(keywords(stories.get(k)))}" href="{prefix}{k}/"><img src="{prefix}pictures/{k}.svg" alt="" loading="lazy"><span class="mini">{escape(v["field"])} · {escape(v["kind"])}</span><h3>{escape(v["title"])}</h3></a>' for k,v in by.items())
+        cards=''.join(f'<a class="card" id="card-{k}" data-canada="{escape(keywords(stories.get(k)))}" href="{prefix}{k}/"><img src="{prefix}pictures/{k}.svg" alt="" loading="lazy"><span class="mini">{escape(v["field"])} · {escape(v["kind"])}</span><h3>{escape(v["title"])}</h3></a>' for k,v in ((key,by[key]) for key in shelf))
         chip,story=panel(prefix,d["slug"],stories)
         body=body.replace("CANADA_CHIP",chip).replace("CANADA_STORY",story)
         links=[(prefix+k+'/',by[k]['short']) for k in d['related']]
         links.extend(('https://coolcode.ca/'+path,label) for path,label in CROSS.get(d['slug'],[]))
         body=body.replace('EXPERIMENT_SLUG',d['slug']).replace('EXPERIMENT_CARDS',cards).replace('EXPERIMENT_NOTES',d['notes']).replace('EXPERIMENT_HOOK',escape(d['hook'])).replace('EXPERIMENT_LINKS',''.join(f'<a href="{escape(href)}">{escape(label)}</a>' for href,label in links))
         trail = ''
-        if not slug or slug in ('quantum-computer','error-correction','teleportation','grover'):
+        if not slug or slug in ('quantum-computer','error-correction','teleportation','grover','bb84'):
             steps = [('quantum-computer','Build a circuit'),('error-correction','Fix an error'),
-                     ('teleportation','Teleport a state'),('grover','Run a search')]
+                     ('teleportation','Teleport a state'),('grover','Run a search'),('bb84','Send a quantum key')]
             trail = '<nav class="quantum-path" aria-label="Quantum computing"><b>Quantum computing</b>' + ''.join(
                 f'<a href="{prefix}{k}/"'+(' aria-current="page"' if slug==k else '')+f'>{label}</a>'
                 for k,label in steps) + '</nav>'
-        body=body.replace('QUANTUM_PATH',trail)
+        if not slug:
+            choices = ''.join(f'<a href="./{k}/"><img src="./pictures/{k}.svg" width="180" height="92" alt=""><span>{label}</span></a>'
+                              for k,label in FEATURED if k in by)
+            gallery = ('<div class="split pick"><b>Try an experiment</b>'
+                       f'<a href="#shelf">Browse all {len(by)} ↓</a></div>'
+                       f'<nav id="quick" class="picks" aria-label="Try an experiment">{choices}</nav>')
+            body=body.replace('<nav id="quick" aria-label="Popular experiments"></nav>',gallery)
+            body=body.replace('QUANTUM_PATH','').replace('<noscript>',trail+'<noscript>')
+        else:
+            body=body.replace('QUANTUM_PATH',trail)
         body=render(body,record,prefix)
         if not slug:
             body=body.replace('<h1 id="title">'+escape(tool['title'],quote=True)+'</h1>','<h1 id="title">'+escape(d['title'])+'</h1>')

@@ -1,4 +1,5 @@
 import "./quiz.mjs";
+import { instruments } from "./play.mjs";
 import { correction, parity, repairForSyndrome, presets } from "./quantum.mjs";
 import { composer } from "./composer.mjs";
 import { challenges } from "./challenges.mjs";
@@ -21,21 +22,22 @@ const anchor = (title, target) => {
   a.href = target;
   return a;
 };
-for (let item of [
-  "double-slit",
-  "hawking",
-  "neutrinos",
-  "lens",
-  "bell",
-  "clocks",
-]
-  .map((k) => demos.find((x) => x.slug === k))
-  .filter(Boolean)) {
-  let a = anchor(item.short, url(item.slug));
-  if (item === d) a.setAttribute("aria-current", "page");
-  $("quick").append(a);
+if (!$("quick").children.length) {
+  for (const slug of [
+    "tunnelling",
+    "starflight",
+    "chirp",
+    "galaxy-rotation",
+    "bb84",
+    "quantum-computer",
+  ]) {
+    const item = demos.find((x) => x.slug === slug);
+    const a = anchor(item.short, url(slug));
+    if (slug === d.slug) a.setAttribute("aria-current", "page");
+    $("quick").append(a);
+  }
+  $("quick").append(anchor("Browse all ↓", "#shelf"));
 }
-$("quick").append(anchor("Browse all ↓", "#shelf"));
 $("subject").textContent = d.field;
 $("status").innerHTML = badge(d.kind);
 $("daily").href = url(
@@ -118,6 +120,7 @@ function paint() {
   $("diagram").innerHTML = pic;
   $("caption").innerHTML = summary;
   $("legend").textContent = legend;
+  updateExtras(values);
   if (challenge) {
     const result = challenge.measure(values);
     $("reading").textContent =
@@ -142,7 +145,7 @@ if (d.examples) {
   const group = document.createElement("div");
   group.className = "examples row";
   group.setAttribute("role", "group");
-  group.setAttribute("aria-label", "Compare approximate masses");
+  group.setAttribute("aria-label", "Try other settings");
   for (const [label, ...v] of d.examples) {
     const b = document.createElement("button");
     b.textContent = label;
@@ -192,6 +195,7 @@ controls.forEach(([name, min, max, step], i) => {
     if (sign === -1) strip.append(slider);
   }
   if (
+    (d.slug === "bb84" && i === 0) ||
     (d.slug === "teleportation" && i >= 2) ||
     (d.slug === "error-correction" && i <= 1)
   ) {
@@ -220,6 +224,7 @@ controls.forEach(([name, min, max, step], i) => {
     paint();
   };
 });
+const updateExtras = instruments(d.slug, () => values, apply, resetRun);
 if (d.slug === "quantum-computer")
   updateCircuit = composer(() => values, apply, resetRun, paint);
 if (d.slug === "error-correction") {

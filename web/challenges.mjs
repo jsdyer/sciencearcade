@@ -304,3 +304,81 @@ export const challenges = {
     0,
   ),
 };
+
+import { barrier, aberration, inspiral, photons, tally } from "./physics.mjs";
+import { dwarf, mismatch } from "./galaxies.mjs";
+Object.assign(challenges, {
+  tunnelling: {
+    prompt:
+      "Get 1 to 2 electrons through per 100 on average while the barrier is higher than their energy.",
+    hint: "Keep the starting energies and make the barrier slightly wider than a third of a nanometre.",
+    example: [0.38, 2, 4],
+    measure([w, e, h]) {
+      const p = 100 * barrier(e, h, w);
+      return {
+        won: e < h && p >= 1 && p <= 2,
+        reading:
+          fmt(p, 3) +
+          " per 100 · " +
+          (e < h ? "below the top" : "at or above the top"),
+      };
+    },
+  },
+  starflight: {
+    prompt:
+      "Move a star that starts directly beside you to within 10° of straight ahead.",
+    hint: "Keep the starting angle at 90°. Try the last few steps of the speed slider.",
+    example: [99, 90],
+    measure([v, a]) {
+      const angle = (aberration((a * Math.PI) / 180, v / 100) * 180) / Math.PI;
+      return {
+        won: a === 90 && angle <= 10,
+        reading: "From " + a + "° to " + fmt(angle, 2) + "°",
+      };
+    },
+  },
+  chirp: goal(
+    "Make the clip last at least three seconds.",
+    "Try reducing both masses.",
+    [5, 5, 60],
+    ([a, b]) => inspiral(a, b).seconds,
+    (n) => n >= 3,
+    " seconds",
+    3,
+  ),
+  "galaxy-rotation": {
+    prompt: "Match DDO 154 with a typical speed difference under 2 km/s.",
+    hint: "Select DDO154. Try a halo speed near 48 km/s and a core radius just over 2 kpc. The score uses all its dots.",
+    example: [dwarf, 48, 2.4, 1, 100],
+    measure(v) {
+      const err = mismatch(...v);
+      return {
+        won: v[0] === dwarf && err !== null && err < 2,
+        reading:
+          (v[0] === dwarf ? "" : "Return to DDO154 for this challenge. ") +
+          (err === null
+            ? "Some radii have no circular solution."
+            : fmt(err, 2) + " km/s root mean square difference"),
+      };
+    },
+  },
+  bb84: {
+    prompt:
+      "Find a batch where Eve reads every photon but all the retained bits still agree.",
+    hint: "Turn Eve on and try a few batch numbers. A short sample can miss her by chance.",
+    example: [1, 1, 1],
+    measure([on, , deal]) {
+      const { kept, errors } = tally(photons(deal, on));
+      return {
+        won: !!on && kept > 0 && errors === 0,
+        reading:
+          (on ? "Eve on" : "Eve off") +
+          " · " +
+          errors +
+          " disagreements in " +
+          kept +
+          " kept bits",
+      };
+    },
+  },
+});
