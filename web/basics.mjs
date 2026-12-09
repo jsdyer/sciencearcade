@@ -9,12 +9,12 @@ export const basics = {
     "Gravity bends light. Light from one distant object can reach you from several directions. Line things up just right and you can even see a ring.",
   ],
   bell: [
-    "Can two players beat every plan they could agree on in advance?",
-    "Pairs of quantum particles can beat the score limit for those plans. Each player still gets random answers, so they cannot use this to send each other a message.",
+    "Can two players beat the best shared plan without talking?",
+    "With equally likely questions, a plan made in advance can win at most 75% of rounds on average. Linked quantum particles can reach about 85%. Each player still gets random answers, so they cannot use this to send each other a message.",
   ],
   clocks: [
-    "Could you come home younger than your twin?",
-    "Yes. On a very fast round trip, less time passes for you than for the twin who stays home. Your own watch feels perfectly normal.",
+    "How much would you age on a fast spaceship?",
+    "At 99% of light speed, about 17 months pass on board during ten years by Earth’s clocks. Your watch feels normal. This example covers steady travel in one direction.",
   ],
   "gravity-clock": [
     "Would your watch slow down near a black hole?",
@@ -57,8 +57,8 @@ export const basics = {
     "Think of a traffic jam. A few extra blocks can save time if they let you skip a slow stretch. The quickest route adds up minutes.",
   ],
   transit: [
-    "How do you spot a planet you cannot see?",
-    "Watch the star. A planet passing in front blocks a little light. A bigger planet hides more of the same star, and regular dips give away how often it comes around.",
+    "How can a passing planet dim a star?",
+    "Watch the star. A planet passing in front blocks a little light. Double the planet’s width and it covers four times the area. Here it crosses the middle of an evenly bright star. Real stars can be dimmer near the edges.",
   ],
   "string-duality": [
     "Could a tiny loop and a huge loop look the same?",
@@ -70,15 +70,15 @@ export const basics = {
   ],
   hawking: [
     "Which black hole should be warmer?",
-    "Hawking predicted that smaller black holes would be hotter and lose mass faster. The effect would be extraordinarily faint for a black hole the mass of a star. Astronomers have yet to detect this radiation from one.",
+    "Hawking predicted that smaller black holes would be hotter. A black hole can also absorb energy from its surroundings, so giving off heat needn’t mean it shrinks. The effect would be extraordinarily faint for a black hole the mass of a star. Astronomers have yet to detect this radiation from one.",
   ],
   neutrinos: [
     "Can a particle change kind on the way here?",
-    "A neutrino sent out as one kind can be detected as another. The journey changes the odds. This helped explain why Canadian researchers at Sudbury found the Sun’s apparently missing neutrinos.",
+    "A neutrino sent out as one kind can be detected as another. The journey changes the odds. The Sudbury Neutrino Observatory in Ontario helped show that many solar neutrinos reached Earth as a different kind. This two-kind example simplifies the real journey.",
   ],
   "quantum-computer": [
     "What does a quantum computer actually give you back?",
-    "Each run ends with an ordinary row of zeros and ones. Repeat the same instructions and count which rows appear. The bars show why one run can miss the most likely result.",
+    "Each run ends with an ordinary row of zeros and ones. Repeat the same instructions and count which rows appear. In this example the two tallest bars are tied. A hundred runs will usually split roughly evenly.",
   ],
   teleportation: [
     "What actually travels in quantum teleportation?",

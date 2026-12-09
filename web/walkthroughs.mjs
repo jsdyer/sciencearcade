@@ -32,7 +32,7 @@ export const walks = {
     [
       "Move almost in line",
       [0.06, 0.12],
-      "The images stretch around the middle. The light itself has stayed round.",
+      "The light source still looks round up close. Gravity spreads its image into a ring that is brighter on one side.",
     ],
     [
       "Line them up",
@@ -42,23 +42,23 @@ export const walks = {
     "An Einstein ring is an image made by gravity. A gravitational lens is anything massive enough to bend the light noticeably.",
   ],
   bell: [
-    "Imagine two players in separate rooms. Each gets a randomly chosen question and must answer immediately. Could they agree on all their answers in advance?",
+    "Two players can plan together, then play in separate rooms. Each gets a red or blue card from a fair, independent draw. Each answers yes or no. They win if their answers match, except when both cards are blue. Then they must disagree.",
     [
       "See the limit",
       [0],
-      "Watch the long green bar. The players want matching answers for three question pairs and opposite answers for the fourth. Any plan they agree on beforehand averages at most 2 points, the yellow line.",
+      "Suppose both always say yes. They win unless both cards are blue. That wins three times out of four on average. No advance plan does better. The yellow line marks that limit.",
     ],
     [
       "Turn the filters",
       [22.5],
-      "The players now measure linked particles at different angles. The predicted score rises to about 2.83. Real experiments have also beaten 2.",
+      "Now each card tells its player which way to turn a light filter. They use linked particles of light to get their answers. At these angles they beat the limit. Real experiments have crossed it too.",
     ],
     [
       "Turn farther",
       [45],
       "The advantage disappears at this angle. What matters is the pattern across many pairs. Neither player can choose the other’s answer or send an instant message.",
     ],
-    "Entangled particles share a quantum state. Each blue or gold bar scores one pair of questions. Always getting the desired match or mismatch scores +1. Always missing scores −1. Add the bars for the total. The limit assumes independent choices and no communication.",
+    "The four short bars are the four card pairs. A and B mean red, the little marks mean blue. Each bar scores a win as +1 and a loss as −1, averaged over many rounds. The last bar already accounts for the reversed rule. In these examples a total of 0 means half the rounds are wins, 2 means three quarters and 4 means every round. Physicists call this the CHSH score.",
   ],
   clocks: [
     "You take a fast spaceship trip. A friend stays on Earth. Compare how much time passes on your two clocks during ten Earth years.",
@@ -172,7 +172,7 @@ export const walks = {
     [
       "Double CO₂ and hold it",
       [560, 3, 40],
-      "The extra CO₂ stays at the same level from the start. Yet warming continues for decades as the planet gains heat.",
+      "We instantly double the amount of CO₂ in the air and hold it there. The planet keeps gaining heat for decades. This is an imaginary experiment. Stopping emissions would be a different experiment.",
     ],
     [
       "Make the response slower",
@@ -224,7 +224,7 @@ export const walks = {
     [
       "Rare condition",
       null,
-      "Only 100 people have it. Even a small false alarm rate among the other 9,900 produces many more false alarms than true positives.",
+      "Only 100 people have it. The test spots 90 of them. It also flags 5 in every 100 people without it. That small share of 9,900 gives 495 false alarms. Look at the bottom bar.",
     ],
     [
       "Make it more common",
@@ -373,7 +373,7 @@ export const walks = {
     [
       "Use Alice’s message",
       [65, 35, 1, 1],
-      "The bars line up. The state has moved. Alice’s original is gone. No particle had to fly from Alice to Bob during this step.",
+      "Bob uses the two digits Alice sent. The bars now match her original state. Alice lost that state when she measured. Her message travels at ordinary signal speeds.",
     ],
     [
       "Use the wrong instruction",

@@ -1536,3 +1536,20 @@ dialog #quiz-options a {
 #takeaway:not(:empty){padding:.85rem;margin-top:.8rem;background:#fff8da;border-radius:.7rem;border-left:4px solid #b37200}
 #takeaway p{margin-bottom:0}
 @media(max-width:880px){.simple .left,.simple .board{position:static!important}.simple .visual{position:static!important}.simple .walk{margin-top:12px}.simple .play{gap:0}}
+#plain-reading,.compare-steps { display:none }
+.simple #plain-reading:not([hidden]) {
+  display:block; color:#fff; padding:.65rem 1rem .35rem;
+  margin:0; font-size:1.14rem; line-height:1.35; font-weight:700;
+}
+.simple .compare-steps {
+  display:flex; gap:.45rem; padding:.6rem .8rem .9rem;
+}
+.compare-steps button {
+  flex:1; min-height:44px; background:transparent; color:white;
+  border:1px solid #96b0c7; padding:.4rem .2rem; font-size:1rem;
+}
+.compare-steps button[aria-pressed=true] {
+  background:var(--mint); color:var(--navy); font-weight:800;
+}
+.compare-steps button:focus-visible { outline:3px solid var(--sun); outline-offset:2px }
+.simple .board:has(#plain-reading[hidden])>:is(#caption,#legend) { display:block!important }

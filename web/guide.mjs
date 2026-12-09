@@ -1,3 +1,4 @@
+import { readings } from "./readings.mjs";
 import { basics } from "./basics.mjs";
 import { walks } from "./walkthroughs.mjs";
 import { state } from "./model.mjs";
@@ -12,6 +13,26 @@ export function walkthrough(d, apply) {
   box.innerHTML =
     '<div class="split"><strong id="walk-count"></strong><button id="walk-hide" aria-expanded="true" aria-controls="walk-main">Hide guide</button></div><div id="walk-main"><p id="walk-text" role="status"></p><div class="row"><button id="walk-prev">Back</button><button id="walk-next" class="primary"></button><button id="walk-try" hidden></button></div><p id="walk-result" hidden></p><details><summary>What do those words mean?</summary><p id="walk-words"></p></details></div>';
   const [question, lesson] = basics[d.slug];
+  const visual = document.querySelector(".visual");
+  const plain = document.createElement("p");
+  plain.id = "plain-reading";
+  plain.setAttribute("aria-live", "polite");
+  const choices = document.createElement("div");
+  choices.className = "compare-steps";
+  choices.setAttribute("role", "group");
+  choices.setAttribute(
+    "aria-label",
+    "Compare any two steps by switching between them",
+  );
+  visual.append(plain, choices);
+  function describePicture() {
+    $("diagram").setAttribute(
+      "aria-labelledby",
+      $("play").classList.contains("simple") && !plain.hidden
+        ? "plain-reading walk-text"
+        : "caption legend",
+    );
+  }
   const originalTitle = $("title").textContent;
   const end = document.createElement("section");
   end.id = "takeaway";
@@ -23,6 +44,7 @@ export function walkthrough(d, apply) {
   box.append(mode);
   function setFull(full) {
     $("play").classList.toggle("simple", !full);
+    describePicture();
     $("title").textContent = full ? originalTitle : question;
     mode.setAttribute("aria-expanded", String(full));
     mode.textContent = full
@@ -87,12 +109,22 @@ export function walkthrough(d, apply) {
   };
   let current, previousSettings;
   function jump(i) {
+    previousSettings = undefined;
     apply(scenes[i].v);
     if (
       narrow.matches &&
       document.querySelector(".visual").getBoundingClientRect().bottom <= 0
     )
       document.querySelector(".visual").scrollIntoView({ block: "start" });
+  }
+  for (const [i, scene] of scenes.entries()) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "Step " + (i + 1);
+    button.title = scene.label;
+    button.setAttribute("aria-label", "Step " + (i + 1) + " · " + scene.label);
+    button.onclick = () => jump(i);
+    choices.append(button);
   }
   next.onclick = () => jump((current + 1) % 3);
   back.onclick = () => {
@@ -108,6 +140,11 @@ export function walkthrough(d, apply) {
     const i = current === undefined && match > 0 ? -1 : match;
     if (i === current) return;
     current = i;
+    plain.hidden = i < 0;
+    plain.textContent = readings[d.slug][i] || "";
+    for (const [j, button] of Array.from(choices.children).entries())
+      button.setAttribute("aria-pressed", String(j === i));
+    describePicture();
     end.replaceChildren();
     if (i === 2) {
       const title = document.createElement("strong");

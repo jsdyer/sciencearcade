@@ -49,6 +49,13 @@ with sync_playwright() as p:
             if 'three steps' in page.inner_text('#walk-count'):
                 page.click('#walk-next')
             assert '1 of 3' in page.inner_text('#walk-count')
+            first=page.inner_text('#plain-reading')
+            assert first and page.is_visible('#plain-reading')
+            page.click('.compare-steps button:last-child')
+            assert page.inner_text('#plain-reading') != first
+            assert page.locator('.compare-steps button:last-child').get_attribute('aria-pressed')=='true'
+            page.click('.compare-steps button:first-child')
+            assert page.inner_text('#plain-reading')==first
             page.click('#walk-next')
             page.click('#walk-next')
             assert '3 of 3' in page.inner_text('#walk-count')
@@ -65,6 +72,7 @@ with sync_playwright() as p:
             assert not page.is_visible('#walk-main')
             page.click('#walk-hide')
             full()
+            assert not page.is_visible('#plain-reading')
             page.click('#reset')
             page.click('#hint')
             assert page.is_visible('#clue')
