@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   presets,
+  phaseCircuit,
   recipe,
   evolve,
   probabilities,
@@ -19,6 +20,14 @@ import {
 import { demos, state } from "../web/model.mjs";
 const close = (a, b) => assert.ok(Math.abs(a - b) < 1e-10, a + " vs " + b);
 const chance = (v) => probabilities(evolve(v));
+test("the same decoding gates distinguish two states with identical measurement odds", () => {
+  for (const opposite of [false, true]) {
+    const raw = chance(phaseCircuit(opposite, false));
+    close(raw[0], 0.5);
+    close(raw[7], 0.5);
+    close(chance(phaseCircuit(opposite, true))[opposite ? 4 : 0], 1);
+  }
+});
 test("gate order, interference, complex phases, arbitrary control direction and swapping wires", () => {
   close(chance(presets["First qubit"])[4], 0.5);
   close(chance(presets["Entangled pair"])[6], 0.5);
@@ -57,7 +66,10 @@ test("shots count repeated final measurements, including zero-probability bounda
 });
 test("parity corrects every single flip and miscorrects every pair", () => {
   for (let i = 0; i < 8; i++)
-    assert.equal(i ^ repairForSyndrome[parity(i)], [0, 1, 2, 4].includes(i) ? 0 : 7);
+    assert.equal(
+      i ^ repairForSyndrome[parity(i)],
+      [0, 1, 2, 4].includes(i) ? 0 : 7,
+    );
   close(logicalError(0.1), 0.028);
   close(logicalError(0.5), 0.5);
   close(logicalError(1), 1);

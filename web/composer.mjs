@@ -7,6 +7,7 @@ import {
   probabilities,
   program,
   presets,
+  phaseCircuit,
   sample,
   wires,
 } from "./quantum.mjs";
@@ -51,7 +52,46 @@ export function composer(get, apply, stop, redraw) {
   guide.className = "first-steps";
   guide.innerHTML =
     '<p id="instruction"></p><button class="primary" id="guided"></button>';
-  $("challenge").before(guide);
+  const compare = document.createElement("section");
+  compare.className = "first-steps";
+  compare.innerHTML = `<div class="eyebrow">Can you tell them apart?</div>
+  <p id="phase-result" role="status"></p>
+  <div class="row"><button id="phase-switch"></button><button id="phase-read" class="primary"></button>
+  <button id="phase-sample">Measure 100 times</button></div>`;
+  $("challenge").before(guide, compare);
+  const comparisons = [false, true].flatMap((opposite) =>
+    [false, true].map((decode) => ({
+      opposite,
+      decode,
+      key: phaseCircuit(opposite, decode).join(),
+    })),
+  );
+  $("phase-sample").onclick = () =>
+    $("measure").querySelectorAll("button")[1].click();
+  function showComparison(v) {
+    const match = comparisons.find((c) => c.key === v.join());
+    compare.hidden = !match;
+    if (!match) return;
+    const { opposite, decode } = match;
+    $("phase-result").textContent = decode
+      ? "The last three gates undo the linking and recombine the possibilities. " +
+        (opposite
+          ? "Opposite phases give 100 every time."
+          : "Matching phases give 000 every time.") +
+        " Switch the starting phases and watch the first bit change."
+      : (opposite
+          ? "The phase arrows point opposite ways."
+          : "The phase arrows point the same way.") +
+        " Switch between the two states. Both give the same 50/50 odds. Can three more gates turn that hidden difference into a bit you can measure?";
+    $("phase-switch").textContent = opposite
+      ? "Match the phases"
+      : "Reverse one phase";
+    $("phase-read").textContent = decode
+      ? "Remove the last three gates"
+      : "Reveal with three gates";
+    $("phase-switch").onclick = () => edit(phaseCircuit(!opposite, decode));
+    $("phase-read").onclick = () => edit(phaseCircuit(opposite, !decode));
+  }
   const counts = Array(8).fill(0);
   let key = "",
     scroll = false;
@@ -174,6 +214,7 @@ export function composer(get, apply, stop, redraw) {
       strip = $("wire");
     const first = v.join() === presets["First qubit"].join(),
       second = v.join() === presets["Entangled pair"].join();
+    showComparison(v);
     guide.hidden = !(first || second);
     $("instruction").textContent = first
       ? "Read 100 as A = 1, B = 0, C = 0. Right now only A varies. Make B flip whenever A is 1."
@@ -183,7 +224,7 @@ export function composer(get, apply, stop, redraw) {
       : "Link B to C · add CX";
     $("guided").onclick = () => {
       edit(first ? presets["Entangled pair"] : presets["Three linked"]);
-      $("measure").querySelectorAll("button")[1].focus();
+      if (second) $("phase-switch").focus({ preventScroll: true });
     };
 
     const focus = strip.contains(document.activeElement)

@@ -33,11 +33,21 @@ export function program(ids, step = ids.length) {
   ];
 }
 export const recipe = (...names) => program(names.map(code));
+// Decode either linked state in the same basis. The sign becomes the first bit.
+export function phaseCircuit(opposite, decode) {
+  return recipe(
+    "H A",
+    "CX A→B",
+    "CX B→C",
+    ...(opposite ? ["Z A"] : []),
+    ...(decode ? ["CX B→C", "CX A→B", "H A"] : []),
+  );
+}
 export const presets = {
   "First qubit": recipe("H A"),
   "Entangled pair": recipe("H A", "CX A→B"),
-  "Three linked": recipe("H A", "CX A→B", "CX B→C"),
-  "Same counts, opposite phase": recipe("H A", "CX A→B", "CX B→C", "Z A"),
+  "Three linked": phaseCircuit(false, false),
+  "Same counts, opposite phase": phaseCircuit(true, false),
   "Undo a split": recipe("H A", "H A"),
   "Phase trick": recipe("H A", "Z A", "H A"),
   "Search for 11": recipe(
