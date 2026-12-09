@@ -1553,3 +1553,11 @@ dialog #quiz-options a {
 }
 .compare-steps button:focus-visible { outline:3px solid var(--sun); outline-offset:2px }
 .simple .board:has(#plain-reading[hidden])>:is(#caption,#legend) { display:block!important }
+
+#watch-first{display:none}
+.simple #watch-first{display:block;background:#132d43;color:#fff;margin:0;padding:.7rem 1rem;line-height:1.45;font-size:1rem;text-align:left}
+.check-idea{min-width:0;border:0;border-top:1px solid #9c884b;padding:.4rem 0 0;margin:1.25rem 0 0}
+.check-idea legend{font-weight:700;padding:0 0 .45rem;line-height:1.45}
+.walk .check-idea button{margin:.25rem .35rem .25rem 0;min-height:44px;height:auto;white-space:normal;background:white;color:#103936;border:1px solid #27766d}
+.walk .check-idea button[aria-pressed=true]{background:#103936;color:white;box-shadow:0 0 0 2px #fff8da,0 0 0 4px #103936}
+.check-idea p:empty{margin:0}

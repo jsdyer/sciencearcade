@@ -65,6 +65,13 @@ with sync_playwright() as p:
                 assert page.inner_text('#walk-result')
             assert page.inner_text('#takeaway').startswith('What you just saw')
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),path
+            assert page.is_visible('#watch-first')
+            answers=page.locator('.check-idea button')
+            assert answers.count()==2
+            for choice in range(2):
+                answers.nth(choice).click()
+                assert answers.nth(choice).get_attribute('aria-pressed')=='true'
+                assert len(page.inner_text('.check-idea [role=status]'))>30
             page.click('#walk-prev')
             assert not page.inner_text('#takeaway')
             assert '2 of 3' in page.inner_text('#walk-count')

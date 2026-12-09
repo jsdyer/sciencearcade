@@ -1,4 +1,5 @@
 import { readings } from "./readings.mjs";
+import { checks, checkpoint } from "./checkpoints.mjs";
 import { basics } from "./basics.mjs";
 import { walks } from "./walkthroughs.mjs";
 import { state } from "./model.mjs";
@@ -24,12 +25,16 @@ export function walkthrough(d, apply) {
     "aria-label",
     "Compare any two steps by switching between them",
   );
+  const watch = document.createElement("p");
+  watch.id = "watch-first";
+  watch.textContent = checks[d.slug][0];
+  visual.prepend(watch);
   visual.append(plain, choices);
   function describePicture() {
     $("diagram").setAttribute(
       "aria-labelledby",
       $("play").classList.contains("simple") && !plain.hidden
-        ? "plain-reading walk-text"
+        ? "watch-first plain-reading walk-text"
         : "caption legend",
     );
   }
@@ -151,7 +156,7 @@ export function walkthrough(d, apply) {
       title.textContent = "What you just saw";
       const body = document.createElement("p");
       body.textContent = lesson;
-      end.append(title, body);
+      end.append(title, body, checkpoint(d.slug));
     }
     $("walk-count").textContent =
       i < 0

@@ -4,7 +4,7 @@ export const readings = {
   "double-slit": [
     "20 dots. Can you see a pattern yet?",
     "3,000 dots form stripes.",
-    "Same number of dots. Knowing the path removes the narrow stripes.",
+    "Same number of dots. Recording the path removes the narrow stripes.",
   ],
   lens: [
     "One distant light makes two images.",
@@ -34,7 +34,7 @@ export const readings = {
   circle: [
     "Two waves fit around this imaginary loop.",
     "Same two waves, each half as long.",
-    "Four fit now. Each is half as long again.",
+    "Four fit now. Each wave is half the length it was in step 2.",
   ],
   orbit: [
     "Too slow. The path hits the planet.",

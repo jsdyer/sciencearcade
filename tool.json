@@ -1,7 +1,7 @@
 {
   "id": "sciencearcade",
   "title": "Science Arcade",
-  "description": "Build a quantum computer, hear a black hole pair spiral together or fit a dark halo to real galaxy measurements. Play short challenges and explore Canadian science.",
+  "description": "Try 28 guided science experiments. Explore quantum computers, black holes and everyday physics. Each picture comes with a hint and a question you can try.",
   "category": "field-kit",
   "tags": [
     "physics",
@@ -56,7 +56,9 @@
     "Gilles Brassard",
     "beginner science",
     "three-step experiments",
-    "science quiz"
+    "science quiz",
+    "high school science",
+    "beginner physics"
   ],
   "icon": "activity",
   "url": "/sciencearcade/",

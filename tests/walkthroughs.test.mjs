@@ -72,3 +72,13 @@ test("the beginner numbers match the guided clock, climate and screening example
     );
   });
 });
+
+import { checks } from "../web/checkpoints.mjs";
+test("each experiment has a picture cue and an explained two-choice question", () => {
+  assert.deepEqual(Object.keys(checks).sort(), demos.map((d) => d.slug).sort());
+  for (const [cue, q, choices, i, why] of Object.values(checks)) {
+    assert.ok(cue.length < 160 && q.endsWith("?") && why.length > 30);
+    assert.equal(new Set(choices).size, 2);
+    assert.ok(choices[i]);
+  }
+});
