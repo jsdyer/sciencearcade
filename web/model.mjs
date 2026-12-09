@@ -1273,7 +1273,7 @@ export const demos = [
 }));
 export function state(d, raw) {
   const parts = typeof raw === "string" ? raw.split(",") : [];
-  return d.controls.map(([, min, max, step, initial], i) => {
+  const parsed = d.controls.map(([, min, max, step, initial], i) => {
     const v = Number(parts[i]);
     return parts[i]?.trim() &&
       Number.isFinite(v) &&
@@ -1283,6 +1283,7 @@ export function state(d, raw) {
       ? +v.toFixed(8)
       : initial;
   });
+  return d.normalize ? d.normalize(parsed) : parsed;
 }
 export { badge, fmt };
 // Fraction of a uniform stellar disc hidden by an opaque circular planet.
@@ -1766,3 +1767,382 @@ export function axisValue(d, x) {
   const value = min + step * Math.round((fraction * (max - min)) / step);
   return Math.abs(value) <= snap ? 0 : +value.toFixed(8);
 }
+
+import {
+  limit,
+  gates,
+  program,
+  presets,
+  bits,
+  evolve,
+  norm,
+  parity,
+  recovery,
+  correction,
+  logicalError,
+  transfer,
+  groverChance,
+  bestRound,
+} from "./quantum.mjs";
+const computing = "Quantum computing",
+  model = "Illustrative model";
+const percent = (x) => fmt(x * 100, 1) + "%";
+const fieldHeading = (x, y, t, c = ink) => txt(x, y, t, c, 17, "middle");
+const qLinks = (pairs) =>
+  "<p>" + pairs.map(([url, title]) => link(url, title)).join(" · ") + "</p>";
+const startCircuit = presets["First qubit"];
+demos.push({
+  slug: "quantum-computer",
+  short: "Quantum computer",
+  field: computing,
+  kind: model,
+  title: "Can you make three qubits agree?",
+  hook: "You have a tiny simulated quantum computer. Each qubit gives a 0 or 1 when measured. Try 100 shots, then link the qubits and watch which results disappear.",
+  tags: "quantum computer simulator circuits gates Hadamard Qubit CNOT GHZ Bell states interference measurement phase shots binary programming",
+  controls: [
+    ["Pause after gate", 0, limit, 1, 1, (x) => String(x)],
+    ...Array.from({ length: limit }, (_, i) => [
+      "Gate " + (i + 1),
+      0,
+      gates.length - 1,
+      1,
+      startCircuit[i + 1],
+      (id) => gates[id].label,
+    ]),
+  ],
+  normalize: (v) => program(v.slice(1), v[0]),
+  preset: ["Link A and B", ...presets["Entangled pair"]],
+  sweep: [0, 0, limit, limit, "Replay gates"],
+  question:
+    "After H on A and a controlled flip from A to B, which results can appear? Read the bits in order A, B, C.",
+  answers: ["000 or 110", "000 or 111", "All eight"],
+  correct: 0,
+  answer:
+    "C stays at zero. A and B are now entangled. Each looks random on its own, but their bits always match in this measurement. Matching counts alone cannot establish entanglement.",
+  related: ["error-correction", "teleportation", "grover", "bell"],
+  notes:
+    "<p>This browser simulates three ideal qubits starting in 000. Read A, B, C from left to right. Each column applies one reversible operation, called a gate. The eight complex amplitudes describe the joint state. Squaring each magnitude gives the probability of its bit string when measured in the computational basis. A phase arrow shows the angle of an amplitude. Only differences in phase affect later interference.</p><p>Each simulated shot prepares the circuit again up to the selected step and samples once. The counts fluctuate. The exact bars come from the calculated state. There is no device connection, environmental noise or automatic measurement between gates. Shared links store gates and the selected step. Counts stay in this tab and clear when the state changes.</p><p>The target is the positive GHZ state (|000⟩ + |111⟩)/√2. A 50/50 histogram alone cannot distinguish it from the version with a minus sign or from ordinary correlated bits. The simulator can inspect the full state and checks the squared overlap with that target. On hardware you would need additional measurement settings.</p><p>For a small search, load “Search for 11”. A and B encode four possibilities, C stays at zero. CZ marks 11 by changing its phase. The remaining gates implement inversion about the mean up to a global phase. Step through and watch 110 become certain.</p>" +
+    qLinks([
+      [
+        "https://cs.uwaterloo.ca/~watrous/Papers/IntroductionQuantumCircuits.pdf",
+        "John Watrous at Waterloo · quantum circuits (PDF)",
+      ],
+      [
+        "https://cs.uwaterloo.ca/~watrous/QC-notes/QC-notes.12.pdf",
+        "Grover search (PDF)",
+      ],
+    ]),
+  draw(v, counts) {
+    const s = evolve(v),
+      total = counts?.reduce((a, b) => a + b, 0) || 0;
+    let pic =
+      txt(14, 21, "ABC", muted, 16) +
+      txt(74, 21, "Exact chance", mint, 16) +
+      txt(397, 21, "Phase", muted, 16, "middle") +
+      txt(503, 21, "Counts", sun, 16, "end");
+    const possible = [];
+    s.forEach((a, i) => {
+      const p = norm(a),
+        y = 43 + 29 * i,
+        b = bits(i);
+      pic +=
+        txt(15, y + 6, b, ink, 18) +
+        rect(74, y - 8, 204, 15, grid, 4) +
+        txt(352, y + 5, percent(p), ink, 16, "end") +
+        txt(501, y + 5, total ? String(counts[i]) : "–", sun, 17, "end");
+      if (p > 1e-25) {
+        possible.push(b);
+        const angle = Math.atan2(a[1], a[0]),
+          x = 397 + 10 * Math.cos(angle),
+          dy = y - 10 * Math.sin(angle);
+        pic +=
+          rect(74, y - 8, 204 * p, 15, mint, 4) +
+          dot(397, y, 12, grid) +
+          line(397, y, x, dy, ice, 2.5) +
+          dot(x, dy, 3.3, ink);
+      }
+      if (total && counts[i])
+        pic += line(74, y + 10, 74 + (204 * counts[i]) / total, y + 10, sun, 3);
+    });
+    const last = v[0] ? gates[v[v[0]]].label : "Start";
+    return [
+      pic,
+      "<b>" +
+        last +
+        "</b> · " +
+        (possible.length === 1
+          ? possible[0] + " is certain."
+          : "Possible results include " +
+            possible.slice(0, 4).join(", ") +
+            (possible.length > 4
+              ? " and " + (possible.length - 4) + " more"
+              : "") +
+            ".") +
+        (total ? " Measured " + fmt(total, 0) + " times." : ""),
+      "Green bars predict the results. Gold marks show your sample. The little hands show phase. Try “Phase trick” and step through it.",
+    ];
+  },
+});
+const fixes = ["Do nothing", "Apply X", "Apply Z", "Apply X and Z"],
+  two = (i) => bits(i).slice(1);
+demos.push({
+  slug: "teleportation",
+  short: "Teleport a qubit",
+  field: computing,
+  kind: model,
+  title: "Can you teleport a state with just two ordinary bits?",
+  hook: "Alice and Bob already share an entangled pair. Alice measures her two qubits and sends two bits. Use her message to restore the original state on Bob’s side.",
+  tags: "quantum teleportation Bell pair classical communication no cloning Bloch sphere correction photons",
+  controls: [
+    ["Input tilt", 0, 180, 5, 65, (x) => x + "°"],
+    ["Input phase", 0, 355, 5, 35, (x) => x + "°"],
+    ["Alice’s message", 0, 3, 1, 1, two],
+    ["Bob’s correction", 0, 3, 1, 0, (x) => fixes[x]],
+  ],
+  preset: ["Decode 11", 65, 35, 3, 3],
+  sweep: [2, 0, 3, 3, "Try all messages"],
+  delay: 900,
+  question:
+    "If the two bits from Alice arrive late, can Bob read the unknown input state early?",
+  answers: ["Yes, instantly", "Only half the time", "No"],
+  correct: 2,
+  answer:
+    "Each message occurs with probability ¼. Until the message arrives, averaging over the four possibilities leaves Bob with no information about the input. Teleportation still needs ordinary communication.",
+  notes:
+    "<p>We assume a perfect shared Bell pair and the standard teleportation circuit. Alice’s measurement consumes the original state. The left bars are a reference kept by this simulator. The right bars show Bob’s state conditional on the selected message, information a real Bob lacks until that message arrives.</p><p>For input cos(θ/2)|0⟩ + exp(iφ) sin(θ/2)|1⟩, the Bloch vector is (sin θ cos φ, sin θ sin φ, cos θ). For bits a,b Bob receives Xᵇ Zᵃ applied to the input. Undo X for the second bit and Z for the first. Overall phase is irrelevant. The match is pure-state fidelity (1 + input · output)/2. Some special states can match by accident. Test another tilt and phase.</p>" +
+    qLinks([
+      [
+        "https://cs.uwaterloo.ca/~watrous/QC-notes/QC-notes.04.pdf",
+        "Waterloo lecture · teleportation (PDF)",
+      ],
+    ]),
+  related: ["quantum-computer", "bell", "error-correction"],
+  draw(v) {
+    const { input, output, fidelity } = transfer(v);
+    let s =
+      fieldHeading(120, 24, "Original reference", mint) +
+      fieldHeading(400, 24, "Bob after correction", ice) +
+      fieldHeading(260, 66, "Alice sends", muted) +
+      txt(260, 107, two(v[2]), sun, 34, "middle") +
+      line(221, 125, 299, 125, sun, 2) +
+      path(
+        [
+          [291, 119],
+          [299, 125],
+          [291, 131],
+        ],
+        sun,
+        2,
+      ) +
+      fieldHeading(260, 158, "1 in 4", muted);
+    for (const [arr, x, c] of [
+      [input, 120, mint],
+      [output, 400, ice],
+    ]) {
+      s +=
+        line(x, 42, x, 195, muted) +
+        txt(x - 75, 219, "−1", muted, 15, "middle") +
+        txt(x, 219, "0", muted, 15, "middle") +
+        txt(x + 75, 219, "+1", muted, 15, "middle");
+      arr.forEach((a, i) => {
+        const y = 68 + i * 49;
+        s +=
+          txt(x - 103, y + 6, "XYZ"[i], ink, 18) +
+          line(x - 75, y, x + 75, y, grid, 13) +
+          line(x, y, x + 75 * a, y, c, 13) +
+          dot(x + 75 * a, y, 5, ink);
+      });
+    }
+    return [
+      s + fieldHeading(260, 252, fixes[v[3]], sun),
+      "<b>" +
+        percent(fidelity) +
+        " match.</b> " +
+        (fidelity > 1 - 1e-9
+          ? "The state is restored for this input. Change the input to check your rule."
+          : "Use Alice’s bits to decide which correction to apply."),
+      "Match the three signed bars. They describe the qubit along three measurement axes. Bob’s bars show the branch you selected. Without Alice’s message all four branches average to zero.",
+    ];
+  },
+});
+const errors = [
+  "None",
+  "C",
+  "B",
+  "B and C",
+  "A",
+  "A and C",
+  "A and B",
+  "All three",
+];
+demos.push({
+  slug: "error-correction",
+  short: "Fix a quantum error",
+  field: computing,
+  kind: model,
+  title: "Can you fix a qubit without reading its value?",
+  hook: "One logical qubit is spread across three wires. Flip a wire, read the two agreement checks and choose a repair. Then try fooling the same checks with two flips.",
+  tags: "Sisi Zhou quantum computer noise repetition code parity error correction syndrome logical physical qubit",
+  controls: [
+    ["Injected bit flips", 0, 7, 1, 2, (x) => errors[x]],
+    ["Your repair", 0, 3, 1, 0, (x) => recovery[x]],
+    ["Flip chance per wire", 0, 100, 1, 10, (x) => x + "%"],
+  ],
+  preset: ["Two flips mimic one", 5, 2, 10],
+  sweep: [2, 0, 100, 80, "Compare error rates"],
+  question:
+    "If A and C both flip, which single flip produces the same disagreement pattern?",
+  answers: ["A", "B", "C"],
+  correct: 1,
+  answer:
+    "Both neighbouring pairs disagree in either case. The usual repair flips B. With A and C already flipped that swaps the two logical basis states. Try injecting just B and keep the same repair.",
+  notes:
+    "<p>The three-qubit repetition code encodes α|0⟩ + β|1⟩ as α|000⟩ + β|111⟩. The checks measure whether A and B agree and whether B and C agree. They reveal the error pattern up to a possible flip of all three wires, while leaving the logical amplitudes undisclosed. This is one encoded state. It does not create three independent copies.</p><p>The left side follows the errors you chose. The right side averages over independent bit flips of probability p, assuming ideal checks and the standard single-error repair. It ignores your manual choice. Two or three errors cause a logical flip, with probability 3p²(1−p) + p³. The code helps for 0 &lt; p &lt; ½. Phase errors, faulty checks and correlated noise need more sophisticated treatment.</p>" +
+    qLinks([
+      [
+        "https://cs.uwaterloo.ca/~watrous/QC-notes/QC-notes.16.pdf",
+        "Waterloo lecture · error correction (PDF)",
+      ],
+    ]),
+  related: ["quantum-computer", "teleportation", "grover"],
+  draw([mask, fix, r]) {
+    const syndrome = parity(mask),
+      after = mask ^ correction[fix],
+      p = r / 100,
+      q = logicalError(p);
+    let s =
+      txt(12, 23, "This trial", mint) +
+      txt(262, 23, "Many trials · usual repair", ice);
+    ["A", "B", "C"].forEach((w, i) => {
+      const x = 47 + 75 * i,
+        flip = mask & (4 >> i);
+      s +=
+        dot(x, 69, 24, flip ? sun : grid) +
+        txt(x, 76, w, flip ? "#142339" : ink, 20, "middle") +
+        txt(
+          x,
+          117,
+          flip ? "Flipped" : "Clear",
+          flip ? sun : muted,
+          15,
+          "middle",
+        );
+    });
+    for (const [i, label] of ["A vs B", "B vs C"].entries()) {
+      const fail = syndrome & (2 >> i),
+        y = 162 + 35 * i;
+      s +=
+        txt(16, y, label, muted) +
+        txt(111, y, fail ? "Different" : "Same", fail ? sun : mint);
+    }
+    s += txt(16, 243, recovery[fix], ink);
+    for (const [i, [label, v, c]] of [
+      ["Single wire", p, ice],
+      ["Encoded", q, mint],
+    ].entries()) {
+      const y = 73 + 83 * i;
+      s +=
+        txt(262, y, label, ink) +
+        txt(507, y, percent(v), c, 17, "end") +
+        rect(262, y + 13, 245, 20, grid);
+      if (v) s += rect(262, y + 13, 245 * v, 20, c);
+    }
+    s += txt(262, 243, "Chance of a bit flip", muted);
+    return [
+      s,
+      after === 0
+        ? "<b>Restored.</b> The error and your repair cancel."
+        : after === 7
+          ? "<b>The wires agree, but the logical bit flipped.</b> Zero and one have swapped. The checks can miss this."
+          : "<b>Still different.</b> At least one pair disagrees after your repair.",
+      "Left checks are taken before your repair. Right bars use the usual automatic repair over many trials. Changing the noise rate only changes those bars.",
+    ];
+  },
+});
+demos.push({
+  slug: "grover",
+  short: "Grover search",
+  field: computing,
+  kind: model,
+  title: "Can a quantum search run for too long?",
+  hook: "One answer is marked. Each round changes its chance of being measured. Find a bright peak, then take one more step.",
+  tags: "Grover algorithm amplitude amplification search oracle quantum speedup Gilles Brassard Montréal",
+  controls: [
+    [
+      "Possible answers",
+      2,
+      6,
+      1,
+      4,
+      (x) => 2 ** x + " answers · " + x + " qubits",
+    ],
+    ["Search rounds", 0, 16, 1, 0, String],
+  ],
+  preset: ["Try four rounds", 4, 4],
+  sweep: [1, 0, 16, 16, "Run the search"],
+  delay: 480,
+  drag: {
+    control: 1,
+    left: 48,
+    right: 492,
+    prompt: "Tap a round or drag across the curve.",
+  },
+  question:
+    "With 16 possibilities and one marked answer, what happens on going from three rounds to four?",
+  answers: ["It gets more likely", "It gets less likely", "It stays the same"],
+  correct: 1,
+  answer:
+    "Success falls from about 96% to 58%. Each round rotates the state. Continuing past a peak can rotate it away from the answer again.",
+  notes:
+    "<p>Start with equal amplitudes over N possibilities and exactly one marked item. An oracle changes the sign of the marked amplitude. Reflection about the mean then redistributes amplitude. With sin θ = 1/√N, the success probability after k rounds is sin²((2k+1)θ). Only integer rounds are possible. Lines connect those points for readability.</p><p>Each point represents a fresh run measured after that many rounds. In the ideal query model the first peak takes roughly π√N/4 oracle calls. Building the oracle and implementing the operations can also be expensive. This plot uses the exact formula. Try “Search for 11” in the circuit builder to step through the four-item version.</p>" +
+    qLinks([
+      [
+        "https://cs.uwaterloo.ca/~watrous/QC-notes/QC-notes.12.pdf",
+        "Waterloo lecture · Grover search (PDF)",
+      ],
+      [
+        "https://arxiv.org/abs/quant-ph/0005055",
+        "Brassard, Høyer, Mosca and Tapp · amplitude amplification",
+      ],
+    ]),
+  related: ["quantum-computer", "error-correction", "double-slit"],
+  draw([b, k]) {
+    const n = 2 ** b,
+      X = (i) => 48 + (444 * i) / 16,
+      Y = (p) => 210 - 159 * p,
+      P = (i) => groverChance(n, i),
+      pts = series(16, (i) => [X(i), Y(P(i))]);
+    let s = txt(48, 23, "Chance of measuring the marked answer", mint);
+    for (const v of [0, 0.5, 1])
+      s +=
+        line(48, Y(v), 492, Y(v)) +
+        txt(42, Y(v) + 5, 100 * v + "%", muted, 15, "end");
+    for (let i = 0; i <= 16; i += 2)
+      s += txt(X(i), 232, i, muted, 16, "middle");
+    s +=
+      line(48, Y(1 / n), 492, Y(1 / n), ice, 2, "4 5") +
+      path(pts, mint) +
+      pts.map(([x, y]) => dot(x, y, 4, mint)).join("") +
+      line(X(k), 43, X(k), 210, sun, 1.5) +
+      dot(X(k), Y(P(k)), 8, sun) +
+      fieldHeading(270, 258, "Search rounds", muted);
+    return [
+      s,
+      "<b>" +
+        percent(P(k)) +
+        " success</b> after " +
+        k +
+        " rounds. A single uniform guess gives " +
+        percent(1 / n) +
+        ".",
+      "Gold marks your stopping point. Green dots are possible stopping times. The dashed line is one random guess.",
+    ];
+  },
+});
+for (const [k, next] of [
+  ["bell", "quantum-computer"],
+  ["double-slit", "quantum-computer"],
+  ["polarizers", "teleportation"],
+  ["detour", "grover"],
+])
+  demos.find((d) => d.slug === k).related.unshift(next);

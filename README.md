@@ -3,14 +3,18 @@
 [Play Science Arcade](https://coolcode.ca/sciencearcade/) · By Jeffrey Dyer
 
 <!-- coolcode:guide -->
-Take the Canadian tour from BlackBerry and Stephen Hawking in Waterloo to the missing solar neutrinos in Sudbury. Try matching a black hole to the temperature of the microwave sky. Search by city, scientist or subject. Each challenge updates as you move the sliders. Drag directly on the lens, transit, black hole temperature or neutrino diagram. Use the small step buttons for precision, ask for a hint or reveal a working setup. Guess five gives you a daily round. Copy a setup to share your settings.
+Build a three-qubit circuit. Add a gate, replay each step and compare a hundred simulated measurements with the exact odds. Try correcting a bit flip, teleporting a state or stopping a quantum search at its first peak. Take the Canadian tour from BlackBerry and Stephen Hawking in Waterloo to the missing solar neutrinos in Sudbury. Try matching a black hole to the temperature of the microwave sky. Search by city, scientist or subject. Each challenge updates as you move the sliders. Drag directly on the lens, transit, black hole temperature or neutrino diagram. Use the small step buttons for precision, ask for a hint or reveal a working setup. Guess five gives you a daily round. Copy a setup to share your settings.
 <!-- /coolcode:guide -->
+
+The [quantum computer](https://coolcode.ca/sciencearcade/quantum-computer/) simulates three ideal qubits in ABC order with up to 16 gates. Shots are independent final measurements. Counts stay in memory and clear when the setup changes. The state inspector shows complex amplitudes, which would require additional measurements to infer on real hardware. The linked error model assumes independent bit flips. The teleportation model shows conditional states. Grover search uses one marked item. No hardware or account is required.
 
 The collection spans quantum interference, Bell correlations, polarizers, two kinds of time dilation, gravitational lensing, compact geometry, circle T-duality, orbital motion, exoplanet transits, chaos, light absorption, climate response, RC timing, screening probabilities, Monte Carlo sampling pathfinding, Hawking temperature and neutrino oscillations. The results are educational illustrations. No live measurements are downloaded. Sources and model limits accompany each experiment. Last model review, December 2026.
 
 The daily selection and the first five prediction questions change at midnight UTC. Open #five to start the round. Subsequent rounds shuffle. Scores stay in memory. Shuffle uses session storage. Favourites use local storage. Share links encode bounded controls in the fragment. No slider settings are sent to the site. The shared CoolCode page counter runs on public pages. External sources open when followed.
 
 ## Expand or customize
+
+Keep gate IDs stable in web/quantum.mjs. Append new gates, implement their action in evolve, expose them in web/composer.mjs and add state and browser tests. Update the shared link tests before changing the circuit length or wire order. The model stores the selected step followed by the ordered gate IDs. Zero pads unused slots.
 
 The [Canadian tour](https://coolcode.ca/sciencearcade/canada/) is an independent guide. Entries distinguish research, teaching and historical connections. The Waterloo timeline lives in web/tour.html. For each documented connection, add a slug in web/canada.json with place, kind, title, story and labelled HTTPS sources. Omit experiments without a supported connection. An optional setup pairs a button label with slider values in order. An optional observation holds fixed published bars, units, uncertainties and a source in the story links. Recheck primary sources when editing. The build derives the tour, search terms, next stops and experiment notes from these entries. No source is fetched at runtime.
 

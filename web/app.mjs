@@ -1,4 +1,6 @@
 import "./quiz.mjs";
+import { correction, parity, repairForSyndrome, presets } from "./quantum.mjs";
+import { composer } from "./composer.mjs";
 import { challenges } from "./challenges.mjs";
 import { demos, badge, state, axisValue } from "./model.mjs";
 const $ = (id) => document.getElementById(id),
@@ -99,15 +101,20 @@ if (challenge) {
   };
   $("another").href = $("next").href;
 }
+let updateCircuit = null;
+const controls =
+  d.slug === "quantum-computer" ? d.controls.slice(0, 1) : d.controls;
 function paint() {
   $("message").replaceChildren();
   document.getElementById("share-url")?.remove();
-  d.controls.forEach((c, i) => {
+  controls.forEach((c, i) => {
+    for (const b of document.querySelectorAll("#choices" + i + " button"))
+      b.setAttribute("aria-pressed", String(Number(b.value) === values[i]));
     $("k" + i).value = values[i];
     $("o" + i).textContent = c[5](values[i]);
     $("k" + i).setAttribute("aria-valuetext", c[5](values[i]));
   });
-  const [pic, summary, legend] = d.draw(values);
+  const [pic, summary, legend] = d.draw(values, updateCircuit?.(values));
   $("diagram").innerHTML = pic;
   $("caption").innerHTML = summary;
   $("legend").textContent = legend;
@@ -144,7 +151,7 @@ if (d.examples) {
   }
   $("controls").after(group);
 }
-d.controls.forEach(([name, min, max, step], i) => {
+controls.forEach(([name, min, max, step], i) => {
   const box = document.createElement("div");
   box.className = "knob";
   box.innerHTML =
@@ -184,6 +191,28 @@ d.controls.forEach(([name, min, max, step], i) => {
     strip.append(b);
     if (sign === -1) strip.append(slider);
   }
+  if (
+    (d.slug === "teleportation" && i >= 2) ||
+    (d.slug === "error-correction" && i <= 1)
+  ) {
+    strip.hidden = true;
+    const choices = document.createElement("div");
+    choices.id = "choices" + i;
+    choices.className = "choice-row";
+    choices.setAttribute("role", "group");
+    choices.setAttribute("aria-label", name);
+    for (let v = min; v <= max; v += step) {
+      const b = document.createElement("button");
+      b.textContent = controls[i][5](v);
+      b.value = String(v);
+      b.onclick = () => {
+        slider.value = v;
+        slider.dispatchEvent(new Event("input"));
+      };
+      choices.append(b);
+    }
+    box.append(choices);
+  }
   $("k" + i).oninput = (e) => {
     resetRun();
     clearAnswer();
@@ -191,6 +220,34 @@ d.controls.forEach(([name, min, max, step], i) => {
     paint();
   };
 });
+if (d.slug === "quantum-computer")
+  updateCircuit = composer(() => values, apply, resetRun, paint);
+if (d.slug === "error-correction") {
+  const b = document.createElement("button");
+  b.textContent = "Let the two checks choose the repair";
+  b.onclick = () =>
+    apply([
+      values[0],
+      correction.indexOf(repairForSyndrome[parity(values[0])]),
+      values[2],
+    ]);
+  $("choices1").after(b);
+}
+if (d.slug === "teleportation") {
+  const b = document.createElement("button");
+  b.textContent = "Draw a random message";
+  b.onclick = () =>
+    apply([values[0], values[1], Math.floor(4 * Math.random()), 0]);
+  $("choices2").after(b);
+}
+if (d.slug === "grover") {
+  const link = anchor(
+    "Step through a four-item search gate by gate →",
+    url("quantum-computer") + "#v=" + presets["Search for 11"].join(","),
+  );
+  link.className = "circuit-link";
+  $("controls").after(link);
+}
 if (d.drag) {
   const svg = $("diagram"),
     spec = d.drag;
@@ -235,6 +292,7 @@ $("run").onclick = () => {
   }
   clearAnswer();
   $("run").textContent = "Pause";
+  const last = updateCircuit ? values.slice(1).filter(Boolean).length : steps;
   const advance = () => {
     let [, min, , step] = d.controls[which];
     values[which] = +(
@@ -242,10 +300,10 @@ $("run").onclick = () => {
       step * Math.round((start + ((end - start) * tick) / steps - min) / step)
     ).toFixed(8);
     paint();
-    if (tick++ >= steps) resetRun();
+    if (tick++ >= last) resetRun();
   };
   if (d.slug === "polarizers") values[0] = 1;
-  timer = setInterval(advance, 55);
+  timer = setInterval(advance, d.delay || (updateCircuit ? 720 : 55));
   advance();
 };
 document.addEventListener("visibilitychange", () => {

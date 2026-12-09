@@ -1,4 +1,68 @@
 {
+  "quantum-computer": {
+    "place": "Waterloo, ON",
+    "kind": "Teaching",
+    "title": "Can you build a quantum computer in a classroom?",
+    "story": "Perimeter Institute offers a tabletop escape room about building a quantum computer. Nearby, the University of Waterloo’s Institute for Quantum Computing publishes teaching activities. Here you can build a small circuit in your browser. Try two Hadamard gates on the same wire. Why does the randomness disappear?",
+    "sources": [
+      [
+        "Perimeter’s classroom breakout activity",
+        "https://resources.perimeterinstitute.ca/products/can-you-build-a-quantum-computer-breakout-activity"
+      ],
+      [
+        "Waterloo quantum teaching resources",
+        "https://uwaterloo.ca/institute-for-quantum-computing/outreach/quantum-educators/teacher-resources"
+      ]
+    ]
+  },
+  "error-correction": {
+    "place": "Waterloo, ON",
+    "kind": "Related research",
+    "title": "How can a fragile qubit survive a mistake?",
+    "story": "At Perimeter, Sisi Zhou studies quantum error correction and sensing. One question is how to remove noise while keeping the signal you want to measure. This three-wire puzzle introduces the idea of checking for errors indirectly. Zhou’s work goes much further than this bit-flip example.",
+    "sources": [
+      [
+        "Perimeter’s November 2026 explanation",
+        "https://perimeterinstitute.ca/news/how-quantum-error-correction-turns-impossible-possible"
+      ],
+      [
+        "Sisi Zhou’s research",
+        "https://perimeterinstitute.ca/people/sisi-zhou"
+      ]
+    ]
+  },
+  "teleportation": {
+    "place": "Waterloo, ON · Canary Islands",
+    "kind": "Experiment",
+    "title": "A quantum state crossed 143 kilometres of open air",
+    "story": "In 2012 an international team including University of Waterloo researchers reported teleporting photon states between La Palma and Tenerife in the Canary Islands. The receiving photon was already at the destination. The state transfer required entanglement and an ordinary message. Here you can inspect every possible message in an ideal version.",
+    "sources": [
+      [
+        "Waterloo’s account of the island experiment",
+        "https://uwaterloo.ca/news/news/quantum-teleportation-goes-distance"
+      ],
+      [
+        "The research paper",
+        "https://doi.org/10.1038/nature11472"
+      ]
+    ]
+  },
+  "grover": {
+    "place": "Montréal, QC · Waterloo, ON",
+    "kind": "Theory",
+    "title": "A Canadian connection to a faster kind of search",
+    "story": "Lov Grover devised the search algorithm. Gilles Brassard, Peter Høyer, Michele Mosca and Alain Tapp developed a broader method called amplitude amplification. Their paper lists affiliations including Université de Montréal and the University of Waterloo. Here a single marked answer lets you see why the stopping time matters.",
+    "sources": [
+      [
+        "Amplitude amplification and estimation",
+        "https://arxiv.org/abs/quant-ph/0005055"
+      ],
+      [
+        "Grover’s original algorithm",
+        "https://arxiv.org/abs/quant-ph/9605043"
+      ]
+    ]
+  },
   "hawking": {
     "place": "Waterloo, ON",
     "kind": "History",

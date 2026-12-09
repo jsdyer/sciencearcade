@@ -1121,3 +1121,202 @@ dialog #quiz-options a {
   color: #aef7e6;
   font-weight: 650;
 }
+.composer,
+.shots {
+  font-size: 15px;
+  min-width: 0;
+}
+.play > div {
+  min-width: 0;
+}
+.composer p {
+  margin: 6px 0;
+}
+.composer button,
+.shots button,
+.composer select {
+  font-size: 14px;
+  min-height: 40px;
+  padding: 6px 11px;
+}
+.composer .row,
+.shots .row {
+  gap: 7px;
+}
+.composer .edit {
+  margin: 8px 0 15px;
+  font-size: 13px;
+}
+.composer label {
+  font-weight: 660;
+}
+.composer select {
+  max-width: 100%;
+}
+.composer details,
+.shots details {
+  margin: 10px 0;
+}
+.composer button:disabled,
+.under button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+.gates button {
+  background: #eae6ff;
+  font-weight: 750;
+}
+#gates-help,
+#gate-help {
+  color: #413a69;
+}
+.wire-scroll {
+  overflow-x: auto;
+  background: #12263b;
+  border-radius: 10px;
+  padding: 7px;
+  position: relative;
+}
+#wire {
+  display: flex;
+  width: max-content;
+}
+#wire button {
+  color: #edf6ff;
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 3px 0;
+  min-width: 51px;
+  border-radius: 6px;
+}
+#wire button[aria-pressed="true"] {
+  background: #244862;
+  border-color: #81efd3;
+}
+#wire button:hover {
+  border-color: white;
+}
+#wire span {
+  position: relative;
+  height: 33px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(
+    transparent 48%,
+    #7894ac 48% 52%,
+    transparent 52%
+  );
+}
+#wire span.vertical:after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 33px;
+  background: #a3bbd3;
+  top: 50%;
+  left: calc(50% - 1px);
+}
+#wire b {
+  z-index: 1;
+  background: #81efd3;
+  color: #11243f;
+  padding: 2px 5px;
+  min-width: 25px;
+  border-radius: 4px;
+}
+#wire button:first-child b {
+  background: #12263b;
+  color: white;
+}
+.shots {
+  margin: 14px 0;
+}
+.shots p {
+  margin: 8px 0;
+}
+.shots table {
+  width: 100%;
+  text-align: right;
+  font-size: clamp(11px, 2vw, 14px);
+  font-variant-numeric: tabular-nums;
+}
+.shots td,
+.shots th {
+  border-bottom: 1px solid var(--line);
+  padding: 4px 1px;
+}
+@media (max-width: 880px) {
+  .composer button,
+  .shots button,
+  .composer select {
+    min-height: 44px;
+  }
+}
+.quantum-path {
+  margin: 0 0 15px;
+  border-left: 3px solid var(--mint);
+  padding: 9px 14px;
+  background: #191d37;
+  border-radius: 0 9px 9px 0;
+}
+.quantum-path b {
+  color: var(--mint);
+  font-size: 14px;
+}
+.quantum-path a[aria-current] {
+  color: white;
+  font-weight: 750;
+  text-decoration: none;
+}
+.choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0;
+}
+.choice-row button {
+  font-size: 14px;
+  padding: 6px 10px;
+}
+
+.adjust[hidden],
+#quick:has(+ .quantum-path) {
+  display: none;
+}
+body[data-start="double-slit"] #quick {
+  display: flex;
+}
+#wire small {
+  color: #eef5ff;
+}
+.first-steps {
+  background: #e1f7f1;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.first-steps p {
+  font-size: 15px;
+}
+#measure button:first-of-type + button {
+  background: #006a58;
+  color: white;
+}
+@media screen and (min-width: 881px) and (min-height: 800px) {
+  body[data-start="quantum-computer"] .stage {
+    overflow: clip;
+  }
+  body[data-start="quantum-computer"] .left {
+    position: sticky;
+    top: 8px;
+    align-self: start;
+  }
+  body[data-start="quantum-computer"] .left:has(details[open]) {
+    position: static;
+  }
+}
+.circuit-link {
+  display: inline-block;
+  margin-bottom: 14px;
+  font-weight: 700;
+}

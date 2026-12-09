@@ -1,7 +1,7 @@
 {
   "id": "sciencearcade",
   "title": "Science Arcade",
-  "description": "Play with quantum interference, race Einstein’s clocks and shrink a black hole. Try a challenge or follow Canadian scientists from Waterloo to Sudbury.",
+  "description": "Build a quantum computer, teleport a qubit, make an Einstein ring or shrink a black hole. Play short challenges and explore the Canadian science behind them.",
   "category": "field-kit",
   "tags": [
     "physics",
@@ -32,7 +32,16 @@
     "Canadian science",
     "Arthur McDonald",
     "MOST telescope",
-    "string theory"
+    "string theory",
+    "quantum computer simulator",
+    "quantum circuits",
+    "qubits",
+    "quantum teleportation",
+    "quantum error correction",
+    "Grover search",
+    "Hadamard",
+    "CNOT",
+    "Sisi Zhou"
   ],
   "icon": "activity",
   "url": "/sciencearcade/",

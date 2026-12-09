@@ -36,7 +36,73 @@ const near =
   (target, tolerance = 0) =>
   (n) =>
     Math.abs(n - target) <= tolerance + 1e-9;
+import {
+  presets,
+  evolve,
+  ghzChance,
+  correction,
+  transfer,
+  groverChance,
+  bestRound,
+} from "./quantum.mjs";
 export const challenges = {
+  "quantum-computer": {
+    prompt: "Make 000 and 111 equally likely, with matching phase.",
+    hint: "Start with Reset. Add CX from A to B, then change the target to C and add CX from A to C. Measure 100 times.",
+    example: presets["Three linked"],
+    measure: (v) => {
+      const f = ghzChance(evolve(v));
+      return {
+        won: f > 1 - 1e-10,
+        reading: fmt(100 * f, 1) + "% match with the three-qubit GHZ state",
+      };
+    },
+  },
+  "error-correction": {
+    prompt: "Repair one injected flip, then see why two can fool the checks.",
+    hint: "If both checks disagree, the shared middle wire is the single-error suspect.",
+    example: [2, 2, 10],
+    measure: ([mask, fix]) => ({
+      won: !!mask && mask === correction[fix],
+      reading: !mask
+        ? "Inject one error first."
+        : mask === correction[fix]
+          ? "The encoded state is restored."
+          : "Compare the two checks before choosing your repair.",
+    }),
+  },
+  teleportation: {
+    prompt:
+      "Choose the correction that works for every input with this message.",
+    hint: "The first bit calls for Z when it is 1. The second calls for X when it is 1.",
+    example: [65, 35, 1, 1],
+    measure: (v) => ({
+      won: v[2] === v[3],
+      reading:
+        v[2] === v[3]
+          ? "Works for any input."
+          : transfer(v).fidelity > 1 - 1e-9
+            ? "This input matches by chance. Try another tilt."
+            : "Try a different correction.",
+    }),
+  },
+  grover: {
+    prompt: "Stop at the first peak in the chance of success.",
+    hint: "Follow the first rise. Stop just before the next round takes you downhill.",
+    example: [4, 3],
+    measure: ([b, k]) => ({
+      won: k === bestRound(2 ** b),
+      reading:
+        fmt(100 * groverChance(2 ** b, k), 1) +
+        "% success · " +
+        (k === bestRound(2 ** b)
+          ? "First peak."
+          : k < bestRound(2 ** b)
+            ? "Try another round."
+            : "You passed the first peak."),
+    }),
+  },
+
   "double-slit": goal(
     "Wash out the stripes while both slits stay open.",
     "Make the two path markers easier to tell apart. Try the left end of path similarity.",
