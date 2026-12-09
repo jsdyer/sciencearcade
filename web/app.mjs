@@ -1,4 +1,5 @@
 import "./quiz.mjs";
+import { walks } from "./walkthroughs.mjs";
 import { walkthrough } from "./guide.mjs";
 import { instruments } from "./play.mjs";
 import { correction, parity, repairForSyndrome, presets } from "./quantum.mjs";
@@ -428,6 +429,8 @@ addEventListener("hashchange", () => {
   if (location.hash.startsWith("#v="))
     apply(state(d, new URLSearchParams(location.hash.slice(1)).get("v")));
 });
+if (!location.hash.startsWith("#v=") && walks[d.slug][1][1])
+  values = walks[d.slug][1][1].slice();
 paint();
 filter();
 resetRun();

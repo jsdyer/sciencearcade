@@ -1,3 +1,4 @@
+import { basics } from "./basics.mjs";
 import { walks } from "./walkthroughs.mjs";
 import { state } from "./model.mjs";
 
@@ -10,6 +11,29 @@ export function walkthrough(d, apply) {
   box.setAttribute("aria-label", "Try it in three steps");
   box.innerHTML =
     '<div class="split"><strong id="walk-count"></strong><button id="walk-hide" aria-expanded="true" aria-controls="walk-main">Hide guide</button></div><div id="walk-main"><p id="walk-text" role="status"></p><div class="row"><button id="walk-prev">Back</button><button id="walk-next" class="primary"></button><button id="walk-try" hidden></button></div><p id="walk-result" hidden></p><details><summary>What do those words mean?</summary><p id="walk-words"></p></details></div>';
+  const [question, lesson] = basics[d.slug];
+  const originalTitle = $("title").textContent;
+  const end = document.createElement("section");
+  end.id = "takeaway";
+  end.setAttribute("aria-live", "polite");
+  box.querySelector("#walk-result").after(end);
+  const mode = document.createElement("button");
+  mode.type = "button";
+  mode.id = "more-controls";
+  box.append(mode);
+  function setFull(full) {
+    $("play").classList.toggle("simple", !full);
+    $("title").textContent = full ? originalTitle : question;
+    mode.setAttribute("aria-expanded", String(full));
+    mode.textContent = full
+      ? "Back to the simple view"
+      : "Try the controls yourself";
+  }
+  mode.onclick = () => setFull($("play").classList.contains("simple"));
+  setFull(location.hash.startsWith("#v="));
+  addEventListener("hashchange", () => {
+    if (location.hash.startsWith("#v=")) setFull(true);
+  });
   const narrow = matchMedia("(max-width:880px)");
   function place() {
     if (narrow.matches) document.querySelector(".visual").after(box);
@@ -84,6 +108,14 @@ export function walkthrough(d, apply) {
     const i = current === undefined && match > 0 ? -1 : match;
     if (i === current) return;
     current = i;
+    end.replaceChildren();
+    if (i === 2) {
+      const title = document.createElement("strong");
+      title.textContent = "What you just saw";
+      const body = document.createElement("p");
+      body.textContent = lesson;
+      end.append(title, body);
+    }
     $("walk-count").textContent =
       i < 0
         ? "Try it in three steps"

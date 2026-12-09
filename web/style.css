@@ -1525,3 +1525,14 @@ dialog #quiz-options a {
     min-height: 44px;
   }
 }
+
+/* Keep the live picture and the next action together on small screens. */
+.simple .stagehead h1{font-size:clamp(1.35rem,3vw,2.1rem);letter-spacing:-.025em;line-height:1.15;margin:.55rem 0}
+.simple .play>div:not(.left)>:not(.walk),
+.simple .left>:not(.board),.simple .board>:not(.visual,.walk),
+.simple .visual-tools,.simple .drag-help{display:none!important}
+.simple .visual svg.draggable{pointer-events:none;touch-action:auto}
+#more-controls{margin-top:.8rem;color:#103936;background:white;border:1px solid #27766d}
+#takeaway:not(:empty){padding:.85rem;margin-top:.8rem;background:#fff8da;border-radius:.7rem;border-left:4px solid #b37200}
+#takeaway p{margin-bottom:0}
+@media(max-width:880px){.simple .left,.simple .board{position:static!important}.simple .visual{position:static!important}.simple .walk{margin-top:12px}.simple .play{gap:0}}
