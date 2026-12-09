@@ -73,6 +73,7 @@ const kind = {
   "Tested result": "tested",
   "Illustrative model": "model",
   "Hypothetical physics": "idea",
+  "Theoretical prediction": "idea",
   "Open question": "idea",
   Mathematics: "",
   Algorithm: "",
@@ -186,6 +187,14 @@ const original = [
   },
   {
     slug: "lens",
+    drag: {
+      control: 0,
+      left: 67,
+      right: 191,
+      region: [0, 260],
+      snap: 0.05,
+      prompt: "Drag across the left circle to line up the light.",
+    },
     short: "Bend light",
     field: "Physics",
     kind: "Illustrative model",
@@ -657,7 +666,17 @@ const quantum = [
     tags: "quantum wave particle interference photon probability which way diffraction",
     controls: [
       ["Arrivals", 10, 3000, 10, 800, (v) => fmt(v, 0)],
-      ["Path overlap", 0, 100, 1, 100, (v) => v + "%"],
+      [
+        "Path similarity",
+        0,
+        100,
+        1,
+        100,
+        (v) =>
+          v +
+          "%" +
+          (v === 0 ? " · distinct" : v === 100 ? " · identical markers" : ""),
+      ],
       ["Slit spacing", 50, 180, 5, 100, (v) => v + " µm"],
       ["Wavelength", 400, 700, 10, 550, (v) => v + " nm"],
     ],
@@ -668,7 +687,7 @@ const quantum = [
     answers: ["They vanish", "They get sharper", "Nothing changes"],
     correct: 0,
     answer:
-      "The stripes wash out. The broad diffraction envelope remains. Nobody has to read the marker. Move path overlap back to 100% to recover interference.",
+      "The stripes wash out. The broad diffraction envelope remains. Nobody has to read the marker. Move path similarity back to 100% to recover interference.",
     notes:
       "<p><strong>Observed effect, simulated dots.</strong> Each arrival samples a far-field distribution for equally illuminated slits 20 µm wide, one metre from a screen. In the small-angle approximation the weight is sinc²(πax/λL) × [1 + V cos(2πdx/λL)], with sinc(z) = sin(z)/z. The width is a, spacing d, wavelength λ, screen distance L and horizontal position x. V is the overlap magnitude of two ideal marker states with zero relative phase. Orthogonal markers give V = 0. This is a conditional distribution over the displayed window. The vertical spread and colours aid visibility.</p><p>The same seeded random stream lets you replay the buildup. The experiment tests interference. Several interpretations of quantum mechanics agree on this pattern.</p><p>" +
       link(
@@ -1283,6 +1302,14 @@ export function depth(r, d) {
 }
 demos.push({
   slug: "transit",
+  drag: {
+    control: 2,
+    left: 269,
+    right: 497,
+    region: [250, 520],
+    snap: 0.03,
+    prompt: "Drag across the light curve to move the planet.",
+  },
   short: "Hide a planet",
   field: "Astronomy",
   kind: "Illustrative model",
@@ -1290,7 +1317,7 @@ demos.push({
   hook: "Slide a planet across a star. The blue curve shows how much light goes missing along its path. Move the path towards the edge until the dip disappears.",
   tags: "exoplanet astronomy transit planet papers Kepler discovery brightness orbit",
   controls: [
-    ["Planet radius / star radius", 1, 30, 1, 10, (v) => v + "%"],
+    ["Planet radius / star radius", 1, 30, 0.01, 10, (v) => v + "%"],
     ["Path offset", 0, 1.4, 0.01, 0.25, (v) => fmt(v, 2) + " radii"],
     ["Position along path", -1.5, 1.5, 0.01, 0, (v) => fmt(v, 2)],
   ],
@@ -1326,7 +1353,7 @@ demos.push({
         line(269, 52, 497, 52) +
         line(269, 197, 497, 197) +
         txt(269, 47, "0%", muted, 14) +
-        txt(269, 216, fmt((p * p) / 100, 2) + "%", muted, 14) +
+        txt(269, 216, fmt((p * p) / 100, 3) + "%", muted, 14) +
         path(
           series(300, (i) => [X(i / 100 - 1.5), y(i / 100 - 1.5)]),
           ice,
@@ -1335,7 +1362,9 @@ demos.push({
         txt(383, 245, "Position −1.5 to +1.5", muted, 16, "middle"),
       "<b>" +
         fmt(100 * f(x), 3) +
-        "%</b> blocked here. Deepest dip along this path is " +
+        "%</b> blocked here (" +
+        fmt(1e6 * f(x), 0) +
+        " parts per million). Deepest dip along this path is " +
         fmt(100 * f(0), 3) +
         "%.",
       "Green marks the current position on the simulated light curve. A deeper dip means less starlight reaches the observer.",
@@ -1530,3 +1559,210 @@ demos.push({
   },
 });
 demos.find((d) => d.slug === "polarizers").related.push("absorption");
+
+// Schwarzschild temperature at infinity. The slider spans twenty orders of magnitude.
+export const backgroundK = 2.725;
+export const hawkingK = (logMass) => 6.17e-8 * 10 ** -logMass;
+const powers = (n) =>
+  String(n)
+    .split("")
+    .map((c) => (c === "-" ? "⁻" : "⁰¹²³⁴⁵⁶⁷⁸⁹"[Number(c)]))
+    .join("");
+const scaleNumber = (v) => {
+  if (v >= 0.01 && v < 10000)
+    return Number(v.toPrecision(4)).toLocaleString("en-CA", {
+      maximumSignificantDigits: 4,
+    });
+  const [m, e] = v.toExponential(2).split("e");
+  return Number(m) + " × 10" + powers(+e);
+};
+demos.push({
+  slug: "hawking",
+  drag: {
+    control: 0,
+    left: 82,
+    right: 482,
+    prompt: "Drag across the graph to change the mass.",
+  },
+  short: "Hawking radiation",
+  field: "Frontier physics",
+  kind: "Theoretical prediction",
+  title: "Can a black hole be warmer than the night sky?",
+  hook: "Shrink the black hole. Watch its predicted temperature climb past the faint microwave glow left over from the Big Bang.",
+  tags: "Stephen Hawking radiation thermodynamics cosmic microwave background evaporation quantum gravity black holes",
+  controls: [["Mass in Suns", -10, 10, 0.01, 0, (x) => scaleNumber(10 ** x)]],
+  examples: [
+    ["Sun’s mass", 0],
+    ["Earth’s mass", -5.52],
+    ["Moon’s mass", -7.43],
+  ],
+  preset: ["Try a tiny black hole", -9],
+  sweep: [0, 2, -10, 110, "Shrink the black hole"],
+  question:
+    "A hypothetical hole has one billionth of the Sun’s mass. How warm does Hawking’s formula predict it will be?",
+  answers: ["Almost zero", "About 62 K", "Millions of kelvin"],
+  correct: 1,
+  answer:
+    "About 62 kelvin. Halve the mass and the temperature doubles. Even this tiny example is still very cold by everyday standards.",
+  notes:
+    "<p>Hawking predicted thermal radiation from a black hole. For an isolated, uncharged, non-spinning hole, a distant observer gets T = ℏc³/(8πGkᵦM), about 6.17 × 10⁻⁸ kelvin divided by mass in Suns. The temperature describes the radiation from the hole itself. Gas around it can be much hotter.</p><p>Both scales are logarithmic. Equal steps multiply by the same factor. The animation compares hypothetical masses, with no elapsed time. The dashed line is today’s cosmic microwave background, about 2.725 K. Comparing temperatures alone leaves out incoming matter and other light. Hawking radiation from an astronomical black hole has yet to be directly detected. The small masses here are hypothetical. The comparison buttons round to the nearest slider step. One lunar mass is about 3.70 × 10⁻⁸ Suns.</p><p>" +
+    link("https://doi.org/10.1007/BF02345020", "Hawking’s 1975 calculation") +
+    " · " +
+    link(
+      "https://science.nasa.gov/svs/cobe-celebrates-35th-launch-anniversary/",
+      "NASA’s COBE measurement",
+    ) +
+    " · " +
+    link(
+      "https://science.nasa.gov/wp-content/uploads/2023/09/Modeling-the-Sun-Earth-Moon-System.pdf",
+      "NASA mass comparisons (PDF)",
+    ) +
+    "</p>",
+  related: ["gravity-clock", "lens", "string-duality"],
+  draw([m]) {
+    const T = hawkingK(m),
+      X = (v) => 82 + 20 * v + 200,
+      Y = (t) => 42 + (3 - Math.log10(t)) * 8.2;
+    let s = txt(82, 23, "Predicted temperature (K)", ink, 17);
+    for (const e of [2, -3, -8, -13, -17])
+      s +=
+        line(82, Y(10 ** e), 482, Y(10 ** e)) +
+        txt(70, Y(10 ** e) + 5, "10" + powers(e), muted, 17, "end");
+    for (const e of [-10, -5, 0, 5, 10])
+      s +=
+        line(X(e), 40, X(e), 211) +
+        txt(X(e), 231, e === 0 ? "1" : "10" + powers(e), muted, 17, "middle");
+    const y = Y(backgroundK);
+    s +=
+      line(82, y, 482, y, sun, 2, "7 5") +
+      txt(480, y - 8, "Microwave sky · 2.725 K", sun, 16, "end") +
+      line(82, Y(hawkingK(-10)), 482, Y(hawkingK(10)), mint, 3) +
+      line(X(m), Y(T), X(m), 211, ice, 1.5, "3 4") +
+      dot(X(m), Y(T), 10, "#142339") +
+      dot(X(m), Y(T), 7, mint) +
+      txt(282, 258, "Mass in Suns", ink, 17, "middle");
+    return [
+      s,
+      "<b>" +
+        scaleNumber(T) +
+        " K</b> · " +
+        (Math.abs(T / backgroundK - 1) < 0.02
+          ? "Almost the same temperature as the microwave sky."
+          : T > backgroundK
+            ? "Warmer than the microwave sky."
+            : "Colder than the microwave sky.") +
+        (m < -5
+          ? " This hole has about " +
+            scaleNumber(10 ** m / 3.7e-8) +
+            " times the Moon’s mass."
+          : ""),
+      "Move left for a smaller mass. Each labelled step to the right multiplies mass by 100,000. The dot marks your black hole.",
+    ];
+  },
+});
+
+// Two flavours in vacuum. Distance in km, energy in GeV, mass splitting in eV².
+export const changed = (km, energy, angle) =>
+  Math.sin((2 * angle * pi) / 180) ** 2 *
+  Math.sin((1.267 * 0.0025 * km) / energy) ** 2;
+demos.push({
+  slug: "neutrinos",
+  drag: {
+    control: 0,
+    left: 48,
+    right: 320,
+    region: [0, 334],
+    prompt: "Drag across the curves to move the detector.",
+  },
+  short: "Changing neutrinos",
+  field: "Quantum physics",
+  kind: "Illustrative model",
+  title: "Where did the missing neutrinos go?",
+  hook: "Imagine a beam that starts with one kind of neutrino. Slide the detector farther away. A second kind appears, then fades again.",
+  tags: "neutrino oscillations solar flavour flavor particle physics quantum mixing",
+  controls: [
+    ["Detector distance", 0, 1000, 1, 200, (x) => fmt(x, 0) + " km"],
+    ["Beam energy", 0.5, 2, 0.05, 1, (x) => fmt(x, 2) + " GeV"],
+    ["Mixing angle", 0, 45, 1, 45, (x) => x + "°"],
+  ],
+  preset: ["Look at 500 km", 500, 1, 45],
+  sweep: [0, 0, 1000, 120, "Move the detector"],
+  question:
+    "At 500 km with 1 GeV energy and a 45° mixing angle, which flavour would you mostly detect?",
+  answers: ["The original", "The other one", "An even split"],
+  correct: 1,
+  answer:
+    "Nearly all would be the other flavour. Move on to 1,000 km and the original comes back. Double the energy and the peaks move twice as far apart.",
+  notes:
+    "<p>Experiments have established that neutrinos change flavour. Here each detection gives one of two outcomes. The dots show rounded expected shares across many trials. The curves give probabilities at different possible detector locations. They do not track an individual particle between measurements.</p><p>For two flavours travelling in vacuum the chance of a change is sin²(2θ) × sin²(1.267 Δm² L/E). The mixing angle θ sets the height. The ratio of distance L (km) to energy E (GeV) sets the phase. We fix an illustrative squared mass difference Δm² of 0.0025 eV². Real neutrinos have three active flavours. Solar neutrinos span energies, travel much farther and experience matter effects. This teaching beam uses different conditions from Sudbury’s solar observations.</p><p>" +
+    link(
+      "https://webhome.phy.duke.edu/~schol/sk_intro/sk_intro4_06.pdf",
+      "Duke lecture on oscillations (PDF)",
+    ) +
+    " · " +
+    link("https://www.snolab.ca/about/about-snolab/", "SNOLAB history") +
+    "</p>",
+  related: ["double-slit", "bell", "hawking"],
+  draw([km, E, a]) {
+    const P = (l) => changed(l, E, a),
+      n = Math.round(100 * P(km)),
+      X = (l) => 48 + l * 0.272,
+      Y = (p) => 211 - 162 * p;
+    let s =
+      txt(16, 24, "Chance at each distance", ink, 17) +
+      txt(419, 24, "Out of 100", ink, 17, "middle");
+    for (let v of [0, 0.5, 1])
+      s +=
+        line(48, Y(v), 320, Y(v)) +
+        txt(43, Y(v) + 5, 100 * v + "%", muted, 14, "end");
+    for (let l of [0, 250, 500, 750, 1000])
+      s += txt(X(l), 231, l, muted, 15, "middle");
+    s +=
+      txt(184, 255, "Detector distance (km)", muted, 16, "middle") +
+      path(
+        series(300, (i) => [X((i * 10) / 3), Y(1 - P((i * 10) / 3))]),
+        ice,
+        2.5,
+        "6 5",
+      ) +
+      path(
+        series(300, (i) => [X((i * 10) / 3), Y(P((i * 10) / 3))]),
+        sun,
+        3,
+      ) +
+      line(X(km), 42, X(km), 213, ink, 1.5) +
+      dot(X(km), Y(P(km)), 6, sun);
+    for (let i = 0; i < 100; i++) {
+      let x = 352 + 15 * (i % 10),
+        y = 54 + 16 * Math.floor(i / 10);
+      s += i < n ? dot(x, y, 5.7, sun) : rect(x - 5, y - 5, 10, 10, ice, 1);
+    }
+    s +=
+      txt(419, 230, n + " other", sun, 16, "middle") +
+      txt(419, 251, 100 - n + " original", ice, 16, "middle");
+    return [
+      s,
+      "At <b>" +
+        fmt(km, 0) +
+        " km</b>, the chance of detecting the other flavour is <b>" +
+        fmt(100 * P(km), 1) +
+        "%</b>.",
+      "Gold circles and the solid curve show the other flavour. Blue squares and the dashed curve show the original. Counts are expected averages rounded to 100 detections.",
+    ];
+  },
+});
+for (const [slug, more] of [
+  ["gravity-clock", "hawking"],
+  ["double-slit", "neutrinos"],
+  ["bell", "neutrinos"],
+])
+  demos.find((d) => d.slug === slug).related.unshift(more);
+
+// Axis positions are in the diagram's own viewBox, including when the SVG is letterboxed.
+export function axisValue(d, x) {
+  const { control, left, right, snap = 0 } = d.drag;
+  const [, min, max, step] = d.controls[control];
+  const fraction = Math.min(1, Math.max(0, (x - left) / (right - left)));
+  const value = min + step * Math.round((fraction * (max - min)) / step);
+  return Math.abs(value) <= snap ? 0 : +value.toFixed(8);
+}

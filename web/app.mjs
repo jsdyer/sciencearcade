@@ -1,5 +1,6 @@
 import "./quiz.mjs";
-import { demos, badge, state } from "./model.mjs";
+import { challenges } from "./challenges.mjs";
+import { demos, badge, state, axisValue } from "./model.mjs";
 const $ = (id) => document.getElementById(id),
   base = new URL(document.body.dataset.base, location.href);
 const d = demos.find((x) => x.slug === document.body.dataset.start) || demos[0],
@@ -18,7 +19,16 @@ const anchor = (title, target) => {
   a.href = target;
   return a;
 };
-for (let item of demos.slice(0, 6)) {
+for (let item of [
+  "double-slit",
+  "hawking",
+  "neutrinos",
+  "lens",
+  "bell",
+  "clocks",
+]
+  .map((k) => demos.find((x) => x.slug === k))
+  .filter(Boolean)) {
   let a = anchor(item.short, url(item.slug));
   if (item === d) a.setAttribute("aria-current", "page");
   $("quick").append(a);
@@ -66,6 +76,29 @@ function clearAnswer() {
   for (const b of $("answers").children)
     b.setAttribute("aria-pressed", "false");
 }
+$("pin").onclick = () => {
+  const pin = $("pin").getAttribute("aria-pressed") !== "true";
+  $("pin").setAttribute("aria-pressed", String(pin));
+  $("pin").textContent = pin ? "Unpin diagram" : "Pin diagram";
+  $("play").classList.toggle("unpinned", !pin);
+};
+const challenge = challenges[d.slug];
+let won = false;
+if (challenge) {
+  $("challenge").hidden = false;
+  $("goal").textContent = challenge.prompt;
+  $("clue").textContent = challenge.hint;
+  $("hint").onclick = () => {
+    $("clue").hidden = !$("clue").hidden;
+    $("hint").setAttribute("aria-expanded", String(!$("clue").hidden));
+    $("hint").textContent = $("clue").hidden ? "Hint" : "Hide hint";
+  };
+  $("solve").onclick = () => {
+    apply(challenge.example);
+    $("play").scrollIntoView({ block: "start" });
+  };
+  $("another").href = $("next").href;
+}
 function paint() {
   $("message").replaceChildren();
   document.getElementById("share-url")?.remove();
@@ -78,12 +111,38 @@ function paint() {
   $("diagram").innerHTML = pic;
   $("caption").innerHTML = summary;
   $("legend").textContent = legend;
+  if (challenge) {
+    const result = challenge.measure(values);
+    $("reading").textContent =
+      (result.won ? "✓ Target reached · " : "") + result.reading;
+    $("challenge").classList.toggle("won", result.won);
+    $("board-win").hidden = !result.won;
+    $("another").hidden = !result.won;
+    if (won !== result.won)
+      $("success").textContent = result.won
+        ? "Target reached. " + result.reading
+        : "Try again.";
+    won = result.won;
+  }
 }
 function apply(v) {
   resetRun();
   clearAnswer();
   values = v.slice();
   paint();
+}
+if (d.examples) {
+  const group = document.createElement("div");
+  group.className = "examples row";
+  group.setAttribute("role", "group");
+  group.setAttribute("aria-label", "Compare approximate masses");
+  for (const [label, ...v] of d.examples) {
+    const b = document.createElement("button");
+    b.textContent = label;
+    b.onclick = () => apply(v);
+    group.append(b);
+  }
+  $("controls").after(group);
 }
 d.controls.forEach(([name, min, max, step], i) => {
   const box = document.createElement("div");
@@ -107,12 +166,68 @@ d.controls.forEach(([name, min, max, step], i) => {
     step +
     '">';
   $("controls").append(box);
+  const slider = $("k" + i);
+  const strip = document.createElement("div");
+  strip.className = "adjust";
+  box.append(strip);
+  for (const sign of [-1, 1]) {
+    const b = document.createElement("button");
+    b.textContent = sign === 1 ? "+" : "−";
+    b.setAttribute(
+      "aria-label",
+      (sign === 1 ? "Increase " : "Decrease ") + name + " one step",
+    );
+    b.onclick = () => {
+      sign === 1 ? slider.stepUp() : slider.stepDown();
+      slider.dispatchEvent(new Event("input"));
+    };
+    strip.append(b);
+    if (sign === -1) strip.append(slider);
+  }
   $("k" + i).oninput = (e) => {
     resetRun();
+    clearAnswer();
     values[i] = +e.target.value;
     paint();
   };
 });
+if (d.drag) {
+  const svg = $("diagram"),
+    spec = d.drag;
+  const help = document.createElement("div");
+  help.className = "drag-help";
+  help.textContent = spec.prompt;
+  svg.after(help);
+  svg.classList.add("draggable");
+  let active = null;
+  const xOf = (e) =>
+    new DOMPoint(e.clientX, e.clientY).matrixTransform(
+      svg.getScreenCTM().inverse(),
+    ).x;
+  const choose = (e) => {
+    const slider = $("k" + spec.control);
+    slider.value = axisValue(d, xOf(e));
+    slider.dispatchEvent(new Event("input"));
+  };
+  svg.addEventListener("pointerdown", (e) => {
+    if (!e.isPrimary || e.button !== 0) return;
+    const x = xOf(e);
+    if (spec.region && (x < spec.region[0] || x > spec.region[1])) return;
+    active = { id: e.pointerId, x: e.clientX };
+    svg.setPointerCapture(e.pointerId);
+  });
+  svg.addEventListener("pointermove", (e) => {
+    if (active?.id === e.pointerId && Math.abs(e.clientX - active.x) > 3)
+      choose(e);
+  });
+  svg.addEventListener("pointerup", (e) => {
+    if (active?.id === e.pointerId) choose(e);
+    active = null;
+  });
+  svg.addEventListener("lostpointercapture", () => {
+    active = null;
+  });
+}
 $("run").onclick = () => {
   if (timer) {
     stop();
@@ -172,7 +287,8 @@ $("share").onclick = async () => {
 function filter() {
   $("save").textContent = saved.has(d.slug) ? "★ Saved" : "☆ Save favourite";
   $("save").setAttribute("aria-pressed", String(saved.has(d.slug)));
-  const words = $("find").value.toLowerCase().trim().split(/\s+/);
+  const fold = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  const words = fold($("find").value).trim().split(/\s+/);
   let count = 0;
   demos.forEach((x) => {
     const show =
@@ -181,9 +297,17 @@ function filter() {
       ($("saved").getAttribute("aria-pressed") !== "true" ||
         saved.has(x.slug)) &&
       words.every((w) =>
-        [x.title, x.short, x.field, x.tags, x.hook, x.kind]
+        [
+          x.title,
+          x.short,
+          x.field,
+          x.tags,
+          x.hook,
+          x.kind,
+          $("card-" + x.slug).dataset.canada,
+        ]
+          .map(fold)
           .join(" ")
-          .toLowerCase()
           .includes(w),
       );
     $("card-" + x.slug).hidden = !show;
@@ -221,6 +345,19 @@ $("clear").onclick = () => {
   $("saved").setAttribute("aria-pressed", "false");
   filter();
 };
+document.querySelector(".setup")?.addEventListener("click", (event) => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const hash = event.currentTarget.hash;
+  // Reapply even when the address already contains this setup and the sliders moved.
+  if (event.currentTarget.pathname === location.pathname) {
+    event.preventDefault();
+    if (location.hash !== hash) history.pushState(null, "", hash);
+    apply(state(d, new URLSearchParams(hash.slice(1)).get("v")));
+    $("title").tabIndex = -1;
+    $("title").focus();
+    $("play").scrollIntoView();
+  }
+});
 addEventListener("hashchange", () => {
   if (location.hash.startsWith("#v="))
     apply(state(d, new URLSearchParams(location.hash.slice(1)).get("v")));

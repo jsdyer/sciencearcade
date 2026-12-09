@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-CA" data-theme="cobalt"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{DESCRIPTION}}"><title>{{TITLE}} · CoolCode</title>
+<link rel="icon" href="{{ASSET_PREFIX}}favicon.svg"><link rel="stylesheet" href="{{ASSET_PREFIX}}style.css">
+<script type="module" src="{{ASSET_PREFIX}}tour.mjs"></script>{{VISIT_COUNTER}}</head>
+<body class="tour" data-tool-id="{{TOOL_ID}}">
+<header><a class="brand" href="https://coolcode.ca/"><img src="../favicon.svg" alt="" width="32" height="32">CoolCode</a>
+<nav><a href="../">Science Arcade</a><a href="#stops">Canadian stories</a><a href="{{SOURCE_URL}}">GitHub</a></nav></header>
+<main>
+<section class="intro"><div><a class="eyebrow" href="../">Science Arcade / Canada</a>
+<h1>Where does Canada fit in?</h1><p>Follow a scientist, a telescope or an idea. Each stop opens an experiment you can change.</p>{{COMMITMENTS}}</div></section>
+<section class="waterloo">
+<div><div class="eyebrow">Waterloo, Ontario</div><h2>From BlackBerry to black holes</h2>
+<p>The link is Mike Lazaridis, co-founder of Research In Motion (RIM), the company behind BlackBerry. He helped build two different places to do physics in Waterloo.</p>
+<ol class="history">
+<li><b>1999</b><span>Lazaridis gives $100 million to establish the <a href="https://perimeterinstitute.ca/news/perimeter-institute-founder-marks-anniversary-announces-new-research-chair">Perimeter Institute for Theoretical Physics</a>.</span></li>
+<li><b>2002</b><span>He helps the University of Waterloo launch its separate Institute for Quantum Computing. Try the <a href="../bell/">photon challenge</a>.</span></li>
+<li><b>2008</b><span>Stephen Hawking becomes Perimeter’s first Distinguished Visiting Research Chair.</span></li>
+<li><b>2010</b><span>Hawking spends six weeks at Perimeter. The <a href="https://perimeterinstitute.ca/about-us/our-story">institute’s timeline</a> records another visit in 2012.</span></li>
+<li><b>2011</b><span>Perimeter opens its <a href="https://perimeterinstitute.ca/news/grand-opening-plans-stephen-hawking-centre-perimeter-institute-0">Stephen Hawking Centre</a>.</span></li>
+</ol></div>
+<a class="feature" href="../hawking/"><span class="mini">Try Hawking’s prediction</span>
+<img src="../pictures/hawking.svg" alt="As black hole mass falls, the predicted temperature rises past the microwave background.">
+<h3>Would a black hole with the mass of the Moon be warmer than the microwave sky?</h3>
+<span class="playlink">Shrink a black hole →</span></a>
+</section>
+<section id="stops" class="section"><div class="eyebrow">Pick a stop</div><h2>Explore the connections</h2>
+<p>Some stops lead to a Canadian discovery. Others connect a classroom demonstration or a theoretical idea to people who study or teach it here. Each experiment links to the original work. CoolCode made the simulations independently.</p>
+<div id="tour-controls" hidden><div class="row filters"><input id="where" type="search" placeholder="Try Waterloo, Halifax, quantum, telescope…" aria-label="Search Canadian stories">
+<select id="type" aria-label="Connection type"><option value="">All connections</option></select><button id="any">Surprise me</button><button id="all">Clear</button></div>
+<p id="matches" role="status"></p></div>
+<div class="grid">CANADIAN_STOPS</div></section>
+</main><footer>By Jeffrey Dyer · <a href="../">All experiments</a> · <a href="{{SOURCE_URL}}">Code and sources</a> · {{ISSUE_LINK}}
+<p>Search runs in this browser. CoolCode counts visits. Source links open the publishers’ websites.</p></footer></body></html>

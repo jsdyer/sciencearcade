@@ -1,0 +1,285 @@
+{
+  "hawking": {
+    "place": "Waterloo, ON",
+    "kind": "History",
+    "title": "When Stephen Hawking came to Waterloo",
+    "story": "In 2008 Stephen Hawking became the first Distinguished Visiting Research Chair at Perimeter Institute for Theoretical Physics. He visited Waterloo in 2010. His prediction that black holes radiate goes back to the 1970s, decades before that visit. Mike Lazaridis, co-founder of BlackBerry maker Research In Motion (RIM), established Perimeter in 1999. The Canadian tour follows that history.",
+    "sources": [
+      [
+        "Perimeter timeline",
+        "https://perimeterinstitute.ca/about-us/our-story"
+      ],
+      [
+        "Hawking’s Waterloo visit",
+        "https://perimeterinstitute.ca/news/hawking-at-the-perimeter"
+      ],
+      [
+        "His 1975 paper",
+        "https://doi.org/10.1007/BF02345020"
+      ]
+    ]
+  },
+  "neutrinos": {
+    "place": "Sudbury, ON · Halifax, NS",
+    "kind": "Discovery",
+    "title": "The Sun’s missing neutrinos turned up underground",
+    "story": "Deep in a Sudbury mine, the Sudbury Neutrino Observatory compared electron neutrinos from the Sun with the total arriving in all three active flavours. The results showed that neutrinos change flavour on the way. Arthur McDonald, from Sydney, Nova Scotia, studied at Dalhousie in Halifax, led the SNO team and shared the 2015 physics Nobel with Takaaki Kajita. Try the simpler two-flavour beam here.",
+    "sources": [
+      [
+        "SNO Collaboration, 2002 · original measurements",
+        "https://arxiv.org/abs/nucl-ex/0204008"
+      ],
+      [
+        "Inside SNOLAB",
+        "https://www.snolab.ca/about/about-snolab/"
+      ],
+      [
+        "Dalhousie on McDonald and the discovery",
+        "https://www.dal.ca/news/2015/10/07/dal-alum-arthur-mcdonald-wins-nobel-prize-in-physics.html"
+      ]
+    ],
+    "observation": {
+      "title": "What Sudbury measured in 2002",
+      "unit": "Millions of solar boron-8 neutrinos per square centimetre per second",
+      "bars": [
+        [
+          "Electron flavour",
+          1.76
+        ],
+        [
+          "Muon and tau flavours combined",
+          3.41
+        ]
+      ],
+      "detail": "These fixed bars show the central estimates from SNO’s fit assuming the standard boron-8 spectrum and a 5 MeV kinetic energy threshold. Statistical and systematic uncertainties were ±0.05 and ±0.09 for electron flavour, and ±0.45 and +0.48/−0.45 for the other flavours combined. The sliders above control a separate imaginary beam."
+    }
+  },
+  "transit": {
+    "place": "Canada · MOST satellite",
+    "kind": "Observation",
+    "title": "A Canadian satellite caught a planet crossing its star",
+    "story": "In 2011 researchers using Canada’s MOST space telescope reported a planet-to-star radius ratio of 0.0195 ± 0.0013 for 55 Cancri e. Try that size with a central crossing. Squaring 0.0195 gives a dip of about 380 parts per million on our evenly lit star. The published fit accounts for the star growing dimmer toward its edge.",
+    "sources": [
+      [
+        "2011 transit paper and fitted parameters",
+        "https://doi.org/10.1088/2041-8205/737/1/L18"
+      ],
+      [
+        "Canadian Space Agency on MOST",
+        "https://www.asc-csa.gc.ca/eng/satellites/most/"
+      ]
+    ],
+    "setup": [
+      "Try the size of 55 Cancri e",
+      [
+        1.95,
+        0,
+        0
+      ]
+    ]
+  },
+  "bell": {
+    "place": "Waterloo, ON",
+    "kind": "Experiment",
+    "title": "Three photons across Waterloo",
+    "story": "In 2014 a University of Waterloo Institute for Quantum Computing team reported a three-photon test of quantum nonlocality. Here you can try the simpler two-party Bell test and see why the choice of angles matters.",
+    "sources": [
+      [
+        "Waterloo’s three-photon experiment",
+        "https://uwaterloo.ca/news/news/experiment-opens-door-multi-party-quantum-communication"
+      ]
+    ]
+  },
+  "double-slit": {
+    "place": "Toronto, ON",
+    "kind": "Experiment",
+    "title": "Can you trace a photon through two slits?",
+    "story": "University of Toronto researchers used weak measurements on many photons to reconstruct average paths through an interference pattern. A path averaged over many trials cannot tell you the exact journey of a single dot on this screen. Try making the two path markers distinct and watch what happens to the stripes.",
+    "sources": [
+      [
+        "Toronto’s photon experiment",
+        "https://www.physics.utoronto.ca/news-and-events/news/physics-news/the-secret-lives-of-photons-revealed/"
+      ]
+    ]
+  },
+  "gravity-clock": {
+    "place": "Waterloo, ON",
+    "kind": "Related research",
+    "title": "A real image of a black hole",
+    "story": "Avery Broderick, a researcher at Perimeter and the University of Waterloo, helped the international Event Horizon Telescope collaboration image the bright ring around M87’s black hole. The ring comes from glowing material. The two clocks here are an imagined comparison near a non-spinning black hole.",
+    "sources": [
+      [
+        "Perimeter on Broderick and the telescope",
+        "https://perimeterinstitute.ca/news/what-can-artificial-intelligence-tell-us-about-black-holes"
+      ]
+    ]
+  },
+  "polarizers": {
+    "place": "Waterloo, ON",
+    "kind": "Teaching",
+    "title": "Try the same puzzle with real filters",
+    "story": "The Institute for Quantum Computing at the University of Waterloo has a hands-on lesson about slipping a third polarizer between two crossed filters. Predict the brightest angle here, then compare with the worksheet.",
+    "sources": [
+      [
+        "Waterloo polarization activity (PDF)",
+        "https://uwaterloo.ca/institute-for-quantum-computing/sites/default/files/uploads/files/01-2gr-activity-student.pdf"
+      ]
+    ]
+  },
+  "lens": {
+    "place": "Canada · Observatory in Hawaiʻi",
+    "kind": "Observation",
+    "title": "Find the arcs in real telescope images",
+    "story": "The Canada–France–Hawaii Telescope Legacy Survey found galaxies stretched into arcs by gravitational lensing. Centre the source here to make a perfect ring, then look for the less symmetrical shapes in the survey gallery.",
+    "sources": [
+      [
+        "Telescope gallery of gravitational arcs",
+        "https://www.cfht.hawaii.edu/News/StrongLensing/PRIm.html"
+      ]
+    ]
+  },
+  "string-duality": {
+    "place": "Montréal, QC · Waterloo, ON",
+    "kind": "Theory",
+    "title": "What if a big circle and a small circle agree?",
+    "story": "McGill physicist Robert Brandenberger explains how a string can wrap around a compact direction. Swap the winding and momentum numbers as you invert the radius here. The matching terms illustrate a symmetry in a theoretical model. Whether nature uses these extra dimensions remains open.",
+    "sources": [
+      [
+        "McGill slides on winding and duality (PDF)",
+        "https://www.physics.mcgill.ca/~rhb/sample/Calgary2012c.pdf"
+      ],
+      [
+        "Perimeter lectures on fields and strings",
+        "https://pirsa.org/c22015"
+      ]
+    ]
+  },
+  "circle": {
+    "place": "Montréal, QC",
+    "kind": "Theory",
+    "title": "How could a direction be too small to see?",
+    "story": "One idea in string cosmology is that a direction of space loops back on itself. McGill’s Robert Brandenberger discusses compact dimensions in his lectures. Here you can count ordinary waves that fit around a loop before trying strings that wind around it. The extra direction is hypothetical.",
+    "sources": [
+      [
+        "Brandenberger’s string cosmology slides (PDF)",
+        "https://www.physics.mcgill.ca/~rhb/sample/Calgary2012c.pdf"
+      ]
+    ]
+  },
+  "warming": {
+    "place": "Victoria, BC",
+    "kind": "Related research",
+    "title": "How much warming is still to come?",
+    "story": "Environment and Climate Change Canada’s climate modelling centre at the University of Victoria develops global and regional models. Our one-temperature example isolates a single idea. Turn up the response time and see how much warming is still ahead at year 50.",
+    "sources": [
+      [
+        "The Victoria centre",
+        "https://www.canada.ca/en/environment-climate-change/services/science-technology/centres/british-columbia.html"
+      ],
+      [
+        "Canadian climate models",
+        "https://www.canada.ca/en/environment-climate-change/services/climate-change/science-research-data/modeling-projections-analysis/centre-modelling-analysis/models.html"
+      ]
+    ]
+  },
+  "absorption": {
+    "place": "Toronto, ON",
+    "kind": "Instrument",
+    "title": "How much ozone is above your head?",
+    "story": "Environment Canada and the University of Toronto developed the Brewer spectrophotometer. It compares ultraviolet light at several wavelengths to estimate the ozone column. Here you can isolate what happens to one beam with an assumed absorption rate.",
+    "sources": [
+      [
+        "Japan Meteorological Agency on the Canadian instrument",
+        "https://www.data.jma.go.jp/kousou/obs_third_div/uv/uv_bre-e.html"
+      ]
+    ]
+  },
+  "orbit": {
+    "place": "Canada · Alouette 1",
+    "kind": "Spaceflight",
+    "title": "Canada’s first satellite nearly drew a circle",
+    "story": "In 1962 Alouette 1 entered a nearly circular orbit roughly 1,000 km above Earth to study the ionosphere. Set the speed ratio to one to see the ideal shape. The drawing uses relative distances and leaves out the details of Alouette’s flight.",
+    "sources": [
+      [
+        "Canadian Space Agency flight history",
+        "https://www.asc-csa.gc.ca/eng/satellites/alouette.asp"
+      ]
+    ]
+  },
+  "clocks": {
+    "place": "Toronto, ON",
+    "kind": "Teaching",
+    "title": "A clock that lasts only microseconds",
+    "story": "In a University of Toronto physics lab, students stop cosmic-ray muons and time their decays. Their average lifetime at rest gives a reference clock. Imagine those particles moving as fast as your ship. In Earth’s frame their average lifetime stretches by the same factor as the time between ticks.",
+    "sources": [
+      [
+        "Toronto’s muon lifetime lab",
+        "https://www.physics.utoronto.ca/apl/muon/"
+      ]
+    ]
+  },
+  "chaos": {
+    "place": "Vancouver, BC",
+    "kind": "Teaching",
+    "title": "Two nearby starts can have very different futures",
+    "story": "A University of British Columbia physics project by D. C. Mackay explores the same logistic map. Find a setting where the two traces split apart, then lower the multiplier and compare with the branching diagrams in the paper.",
+    "sources": [
+      [
+        "UBC project on the logistic map (PDF)",
+        "https://phas.ubc.ca/~berciu/TEACHING/PHYS349/Derek.pdf"
+      ]
+    ]
+  },
+  "pi": {
+    "place": "Burnaby, BC",
+    "kind": "Related research",
+    "title": "Can you skip straight to a distant digit of π?",
+    "story": "Throwing dots gives a rough estimate. Simon Fraser University’s Peter Borwein worked with David Bailey and Simon Plouffe on a very different method. Their formula lets you calculate hexadecimal digits of π deep into its expansion without working out all the earlier digits.",
+    "sources": [
+      [
+        "The Bailey–Borwein–Plouffe paper at SFU (PDF)",
+        "https://www.cecm.sfu.ca/~pborwein/PAPERS/P123.pdf#page=1"
+      ]
+    ]
+  },
+  "charge": {
+    "place": "Toronto, ON",
+    "kind": "Teaching",
+    "title": "Put the charging curve on a lab screen",
+    "story": "The University of Toronto describes a classroom demonstration of a capacitor charging and discharging through a resistor. Try doubling the resistance here. Watch how long the voltage takes to reach the gold line.",
+    "sources": [
+      [
+        "Toronto’s circuit demonstration",
+        "https://ugdemos.physics.utoronto.ca/db/demos/charge-and-discharge-of-an-rc-circuit"
+      ]
+    ]
+  },
+  "test": {
+    "place": "Hamilton, ON",
+    "kind": "Teaching",
+    "title": "Why the same test can mean different things",
+    "story": "McMaster University’s research catalogue includes a guide to evaluating diagnostic tests. In this invented population, keep the test performance fixed and change how common the condition is. Watch the mix of true and false positives shift.",
+    "sources": [
+      [
+        "McMaster research record on appraising a test",
+        "https://experts.mcmaster.ca/scholarly-works/53545"
+      ]
+    ]
+  },
+  "detour": {
+    "place": "Edmonton, AB",
+    "kind": "Related research",
+    "title": "How do game characters find their way?",
+    "story": "University of Alberta researcher Nathan Sturtevant studies search and pathfinding. His Moving AI Lab shares grids that researchers can use to compare algorithms. Our small invented map lets you compare counting steps with counting minutes.",
+    "sources": [
+      [
+        "University of Alberta researcher profile",
+        "https://apps.ualberta.ca/directory/person/nathanst"
+      ],
+      [
+        "Moving AI grid maps",
+        "https://movingai.com/benchmarks/grids.html"
+      ]
+    ]
+  }
+}

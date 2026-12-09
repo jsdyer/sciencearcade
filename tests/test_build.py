@@ -23,6 +23,27 @@ class BuildTests(unittest.TestCase):
         tool.update(changes)
         (self.root / "tool.json").write_text(json.dumps(tool))
 
+    def test_canadian_tour_is_static_linked_and_optional_per_experiment(self):
+        stories = json.loads((self.root / 'web/canada.json').read_text())
+        del stories['charge']
+        (self.root / 'web/canada.json').write_text(json.dumps(stories))
+        build(self.root)
+        out = self.root / 'dist'
+        tour = (out / 'canada/index.html').read_text()
+        self.assertIn('https://coolcode.ca/sciencearcade/canada/', tour)
+        self.assertIn('sciencearcade/canada/', (out / 'sitemap.xml').read_text())
+        self.assertIn('href="../transit/#v=1.95,0,0"', tour)
+        self.assertNotIn('id="canadian"', (out / 'charge/index.html').read_text())
+        self.assertNotIn('CANADIAN_STOPS', tour)
+        for slug, story in stories.items():
+            page = (out / slug / 'index.html').read_text()
+            self.assertIn('id="canadian"', page)
+            self.assertIn('href="../canada/', page)
+            self.assertIn(f'../pictures/{slug}.svg', tour)
+            for _, href in story['sources']:
+                self.assertIn(href, page)
+        self.assertIn('3.41', (out / 'neutrinos/index.html').read_text())
+
     def test_build_is_scoped_to_web_and_escapes_metadata(self):
         (self.root / "private.txt").write_text("must not publish")
         self.edit(title='<img src=x onerror="bad()">')
