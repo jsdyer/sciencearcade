@@ -1,16 +1,34 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "sciencearcade",
+  "title": "Science Arcade",
+  "description": "Play with quantum interference, bend light around a mass, race Einstein’s clocks and test your predictions in interactive science experiments.",
+  "category": "field-kit",
+  "tags": [
+    "physics",
+    "quantum mechanics",
+    "Einstein",
+    "relativity",
+    "science games",
+    "simulation",
+    "double slit",
+    "entanglement",
+    "gravity",
+    "climate",
+    "circuits",
+    "chaos",
+    "probability",
+    "polarization",
+    "extra dimensions",
+    "orbits",
+    "computer science"
+  ],
+  "icon": "activity",
+  "url": "/sciencearcade/",
+  "source": "https://github.com/jsdyer/sciencearcade",
   "hosting": "project",
   "access": "browser",
   "data_info": {
     "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "detail": "Equations and simulated observations run in your browser. Each experiment explains its assumptions and links to the science."
   }
 }

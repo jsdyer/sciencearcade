@@ -1,21 +1,74 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import { cleanLines } from '../web/model.mjs';
-test('trims, removes blanks and preserves first-seen order', () => {
-  assert.deepEqual(cleanLines('  Halifax\nLangley\nHalifax\n\nVancouver  '), {
-    text: 'Halifax\nLangley\nVancouver', count: 3, removed: 1,
-  });
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  demos,
+  state,
+  depth,
+  hits,
+  intensity,
+  bell,
+  light,
+  orbit,
+  shortest,
+  terrain,
+} from "../web/model.mjs";
+const close = (x, y) => assert.ok(Math.abs(x - y) < 1e-8);
+test("interference minima fill when distinguishable, replay is nested", () => {
+  close(intensity(2.75, 550, 100, 1), 0);
+  assert.ok(intensity(2.75, 550, 100, 0) > 0.8);
+  assert.deepEqual(hits(550, 100, 1, 100).slice(0, 10), hits(550, 100, 1, 10));
 });
-test('supports Windows and old Mac line endings', () => {
-  assert.equal(cleanLines('a\r\nb\ra').text, 'a\nb');
+test("Bell bound, filters, escape and transit limits", () => {
+  const [a, b, c, d] = bell(22.5);
+  close(a + b + c - d, 2 * Math.SQRT2);
+  close(light(45, 1), 0.125);
+  close(light(45, 0), 0);
+  assert.equal(orbit(Math.SQRT2).bound, false);
+  close(orbit(1).e, 0);
+  close(depth(0.1, 0), 0.01);
+  close(depth(0.2, 1.2), 0);
+  assert.ok(depth(0.2, 1) > 0.01 && depth(0.2, 1) < 0.02);
 });
-test('empty text and whitespace produce an empty result', () => {
-  assert.deepEqual(cleanLines(' \n\t'), { text: '', count: 0, removed: 0 });
+test("weighted detour and malformed links", () => {
+  assert.equal(
+    shortest(terrain(12), false).cost - shortest(terrain(12), true).cost,
+    14,
+  );
+  assert.deepEqual(state(demos[0], "Infinity,-2,51.5,<img>"), state(demos[0]));
+  assert.deepEqual(state(demos[0], "100,0,120,500"), [100, 0, 120, 500]);
 });
-test('preserves case and Unicode', () => {
-  assert.equal(cleanLines('Québec\nquébec\n東京\nQuébec').text, 'Québec\nquébec\n東京');
+test("known reference cases", () => {
+  for (const [slug, v, t] of [
+    ["clocks", [86.6], "5.00"],
+    ["gravity-clock", [1.01], "5.97"],
+    ["lens", [0, 0.12], "Perfect alignment"],
+    ["charge", [10, 100], "0.916"],
+    ["warming", [560, 3, 50], "1.90"],
+    ["test", [1], "15.4%"],
+    ["chaos", [0, 4], "at or below"],
+  ])
+    assert.ok(
+      demos
+        .find((x) => x.slug === slug)
+        .draw(v)[1]
+        .includes(t),
+      slug,
+    );
 });
-test('treats markup as ordinary text', () => {
-  assert.equal(cleanLines('<script>alert(1)</script>\n<script>alert(1)</script>').text, '<script>alert(1)</script>');
+test("all presets, extremes, links, metadata and a new control", () => {
+  assert.deepEqual(
+    state({ controls: [["example", 1, 100, 1, 50]] }, "91"),
+    [91],
+  );
+  for (const d of demos) {
+    assert.ok(d.answers[d.correct] && d.notes.includes("https://") && d.sweep);
+    for (const k of d.related) assert.ok(demos.some((x) => x.slug === k));
+    assert.deepEqual(state(d, d.preset.slice(1).join(",")), d.preset.slice(1));
+    for (const v of [
+      state(d),
+      d.preset.slice(1),
+      ...[1, 2].map((i) => d.controls.map((c) => c[i])),
+    ])
+      assert.doesNotMatch(d.draw(v).join(""), /NaN|Infinity|undefined/);
+  }
 });
-test('rejects non-text input', () => { assert.throws(() => cleanLines(null), TypeError); });
