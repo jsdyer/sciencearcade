@@ -764,4 +764,42 @@ select:focus-visible {
     print-color-adjust: exact;
   }
 }
-.intro p[data-coolcode-commitments] small{color:#cfc9e7;font-size:12px}
+.intro p[data-coolcode-commitments] small {
+  color: #cfc9e7;
+  font-size: 12px;
+}
+dialog {
+  color: var(--ink);
+  background: #fafaff;
+  width: min(94%, 610px);
+  max-height: 90dvh;
+  border: 0;
+  border-radius: 18px;
+  padding: clamp(16px, 3vw, 28px);
+}
+dialog::backdrop {
+  background: #09081cce;
+}
+dialog h2 {
+  font-size: clamp(23px, 4vw, 32px);
+  line-height: 1.16;
+}
+dialog #quiz-options {
+  margin: 14px 0;
+}
+dialog button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+dialog #advance {
+  margin-top: 16px;
+}
+dialog .board {
+  margin: 12px 0;
+}
+dialog .board svg {
+  max-height: 230px;
+}
+dialog #quiz-options a {
+  width: 100%;
+}

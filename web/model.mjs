@@ -1343,3 +1343,122 @@ demos.push({
   },
 });
 demos.find((d) => d.slug === "orbit").related.unshift("transit");
+
+// One compact circle of a closed string, in units where alpha-prime = 1.
+// Only the radius-dependent part of the squared mass is drawn.
+export function circleTerms(r, n, w) {
+  return [(n / r) ** 2, (w * r) ** 2];
+}
+demos.push({
+  slug: "string-duality",
+  short: "String theory",
+  field: "Frontier physics",
+  kind: "Hypothetical physics",
+  title: "Could a large circle and a tiny one give the same answer?",
+  hook: "Imagine a closed string that can wrap around an extra circular direction. Change its radius. The second model flips the radius and exchanges momentum with winding. Watch the two totals.",
+  tags: "string theory T duality winding compact dimensions quantum gravity momentum Kaluza Klein hypothetical",
+  controls: [
+    ["Radius in string lengths", 0.25, 4, 0.05, 2, (v) => fmt(v, 2)],
+    ["Momentum number n", 0, 5, 1, 1, String],
+    ["Winding number w", 0, 5, 1, 2, String],
+  ],
+  preset: ["Compare 4 and ¼", 4, 2, 1],
+  sweep: [0, 0.25, 4, 75, "Change the radius"],
+  question:
+    "In this model, replace radius 4 by ¼ and exchange n and w. What happens to the sum of these two terms?",
+  answers: ["It grows", "It shrinks", "It stays equal"],
+  correct: 2,
+  answer:
+    "The two contributions exchange places. Here 0.25 + 16 and 16 + 0.25 both give 16.25. Try changing the numbers or setting one to zero.",
+  notes:
+    "<p><strong>The assumption.</strong> Consider a free closed string with one direction compactified on a circle. Momentum around it comes in integer units. A closed string can also wind around it an integer number of times. Here only nonnegative labels are needed because the terms are squared.</p><p><strong>The calculation.</strong> Write the radius R in units of the string length √α′. The displayed dimensionless part of α′M² is (n/R)² + (wR)². Sending R to 1/R and interchanging n and w preserves that sum. At R = 1 the two radii coincide. The bars normalize to the common total so the proportions are easy to see. Read the numbers to compare magnitudes across runs.</p><p><strong>Where it stops.</strong> This is one piece of circle T-duality. A full physical spectrum also includes oscillator terms and constraints such as level matching. The controls illustrate the two contributions without constructing complete allowed states. Equal totals here follow from the assumed equations. They supply no observational evidence that nature has a compact dimension or fundamental strings. Other approaches to quantum gravity can start with entirely different assumptions.</p><p>" +
+    link(
+      "https://www.damtp.cam.ac.uk/user/dt281/string/string8.pdf",
+      "David Tong · string theory lecture notes (PDF)",
+    ) +
+    " · " +
+    link(
+      "https://www.cambridge.org/core/books/abs/dbranes/strings-on-circles-and-tduality/A19D1E48A658E3E9C245C17D0478FA65",
+      "Cambridge · strings on circles and T-duality",
+    ) +
+    "</p>",
+  related: ["circle", "double-slit", "bell"],
+  draw([r, n, w]) {
+    const [a, b] = circleTerms(r, n, w),
+      sum = a + b;
+    let s = "";
+    for (const [i, R, N, W] of [
+      [0, r, n, w],
+      [1, 1 / r, w, n],
+    ]) {
+      const [p, q] = circleTerms(R, N, W),
+        y = 65 + 128 * i,
+        rad = 12 + 9 * R;
+      s +=
+        '<circle cx="61" cy="' +
+        y +
+        '" r="' +
+        rad +
+        '" fill="none" stroke="' +
+        ice +
+        '" stroke-width="2" stroke-dasharray="5 4"/>';
+      if (W > 0)
+        s += path(
+          series(240, (j) => {
+            const t = (j * pi) / 120;
+            return [
+              61 + rad * Math.cos(W * t),
+              y + rad * Math.sin(W * t) + 6 * Math.cos(t),
+            ];
+          }),
+          sun,
+          2,
+        );
+      s += txt(
+        125,
+        y - 32,
+        "R = " + fmt(R, 3) + "    ·    n = " + N + "    ·    w = " + W,
+        ink,
+        18,
+      );
+      s +=
+        rect(125, y - 14, 369, 21, grid) +
+        rect(125, y - 14, sum ? (369 * p) / sum : 0, 21, mint, 0) +
+        rect(
+          125 + (sum ? (369 * p) / sum : 0),
+          y - 14,
+          sum ? (369 * q) / sum : 0,
+          21,
+          sun,
+          0,
+        );
+      s += txt(
+        125,
+        y + 36,
+        fmt(p, 3) + " + " + fmt(q, 3) + " = " + fmt(p + q, 3),
+        ink,
+        17,
+      );
+    }
+    return [
+      s,
+      "Both sums are <b>" +
+        fmt(sum, 4) +
+        "</b>. " +
+        (r === 1
+          ? "You found the radius that maps to itself."
+          : "Try a radius of 1."),
+      "Green = momentum term. Gold = winding term. Each bar shows shares of its own sum. The loop sketches exaggerate small radii. Values are dimensionless and rounded.",
+    ];
+  },
+});
+demos.find((d) => d.slug === "circle").related.unshift("string-duality");
+export function deal(items, seed, size = 5) {
+  const pool = items.slice(),
+    rand = random(seed);
+  for (let i = pool.length - 1; i > 0; i--) {
+    let j = Math.floor(rand() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool.slice(0, size);
+}

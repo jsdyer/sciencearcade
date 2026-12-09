@@ -72,3 +72,20 @@ test("all presets, extremes, links, metadata and a new control", () => {
       assert.doesNotMatch(d.draw(v).join(""), /NaN|Infinity|undefined/);
   }
 });
+import { circleTerms, deal } from "../web/model.mjs";
+test("circle dual swaps the separate contributions, including zero winding", () => {
+  for (const r of [0.25, 1, 2.35, 4])
+    for (const n of [0, 1, 5])
+      for (const w of [0, 2, 4]) {
+        const [a, b] = circleTerms(r, n, w),
+          [x, y] = circleTerms(1 / r, w, n);
+        close(a, y);
+        close(b, x);
+      }
+});
+test("daily deal is repeatable, unique and accepts added experiments", () => {
+  const items = [...demos, { slug: "new" }];
+  assert.deepEqual(deal(items, 7), deal(items, 7));
+  assert.equal(new Set(deal(items, 7)).size, 5);
+  assert.equal(deal(items, 2, 100).length, items.length);
+});

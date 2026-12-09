@@ -1,3 +1,4 @@
+import "./quiz.mjs";
 import { demos, badge, state } from "./model.mjs";
 const $ = (id) => document.getElementById(id),
   base = new URL(document.body.dataset.base, location.href);

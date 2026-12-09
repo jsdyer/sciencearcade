@@ -43,6 +43,13 @@ with sync_playwright() as p:
             page.click('#reset')
         page.goto(base+'lens/#v=0,0.12')
         page.wait_for_function("document.querySelector('#caption').textContent.includes('Perfect alignment')")
+        page.goto(base+'#five')
+        for i in range(5):
+            page.locator('#quiz-options button').first.click()
+            assert page.locator('#reveal svg').count()==1
+            page.click('#advance')
+        assert 'of 5' in page.inner_text('#quiz-title')
+        page.click('#quiz-close')
         assert not errors,errors
         page.close()
     b.close()
