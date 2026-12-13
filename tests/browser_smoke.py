@@ -24,6 +24,8 @@ with sync_playwright() as p:
         page.goto(base)
         page.click('a[href="./kepler/"]')
         page.wait_for_selector('#lab')
+        for selector in ['#message','#result','#next']:
+            assert page.locator(selector).evaluate("node=>getComputedStyle(node).color==='rgb(23, 32, 55)'")
         for kic in ['11446443','10874614','5780885']:
             page.select_option('#stars',kic)
             page.wait_for_function("id => document.querySelector('#copy').hash==='#'+id",arg=kic)

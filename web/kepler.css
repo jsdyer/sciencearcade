@@ -27,3 +27,10 @@ main{max-width:980px}h1{font-size:clamp(2.2rem,5vw,4rem)}
   .scope .split{gap:4px}
   #instructions{font-size:.93rem}
 }
+/* Keep the pale instrument card distinct from the dark Arcade background. */
+#lab,#lab .pill{color:var(--ink)}
+#lab .scope{color:white}
+.intro .eyebrow,.notes a{color:var(--mint)}
+#lab :focus-visible{outline:3px solid #9c3b00}
+#lab .scope :focus-visible{outline-color:var(--sun)}
+@media print{.intro .eyebrow,.notes a{color:var(--ink)}}
