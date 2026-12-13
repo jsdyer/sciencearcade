@@ -1,7 +1,7 @@
 {
   "id": "sciencearcade",
   "title": "Science Arcade",
-  "description": "Try 28 guided science experiments. Explore quantum computers, black holes and everyday physics. Each picture comes with a hint and a question you can try.",
+  "description": "Try 28 guided science experiments. Find an exoplanet in real Kepler observations, build a quantum circuit or listen to two black holes spiral together.",
   "category": "field-kit",
   "tags": [
     "physics",
@@ -58,7 +58,10 @@
     "three-step experiments",
     "science quiz",
     "high school science",
-    "beginner physics"
+    "beginner physics",
+    "exoplanet transit",
+    "Kepler",
+    "light curves"
   ],
   "icon": "activity",
   "url": "/sciencearcade/",
@@ -67,6 +70,6 @@
   "access": "browser",
   "data_info": {
     "mode": "reference",
-    "detail": "Equations, audio and simulations run in your browser. Galaxy rotation uses a fixed copy of the 2016 SPARC measurements. Each experiment links to its sources and assumptions."
+    "detail": "Browser simulations with fixed observations from NASA’s Kepler mission, the NASA Exoplanet Archive and the 2016 SPARC galaxy study."
   }
 }

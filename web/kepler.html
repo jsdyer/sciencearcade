@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-CA" data-theme="cobalt"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{DESCRIPTION}}"><title>{{TITLE}} · Science Arcade · CoolCode</title>
+<link rel="icon" href="{{ASSET_PREFIX}}favicon.svg">
+<link rel="stylesheet" href="{{ASSET_PREFIX}}style.css">
+<link rel="stylesheet" href="{{ASSET_PREFIX}}kepler.css">
+<script type="module" src="{{ASSET_PREFIX}}kepler.mjs"></script>{{VISIT_COUNTER}}</head>
+<body data-tool-id="{{TOOL_ID}}">
+<header><a class="brand" href="https://coolcode.ca/"><img src="../favicon.svg" alt="" width="32" height="32">CoolCode</a>
+<nav><a href="../">Science Arcade</a><a href="../transit/">Transit simulator</a><a href="{{SOURCE_URL}}">GitHub</a></nav></header>
+<main>
+<section class="intro">
+<div class="eyebrow">Real observations · NASA’s Kepler mission</div>
+<h1>Find a planet in the dips</h1>
+<p>A planet crossing a star blocks a little light. Can you spot two crossings and work out how long one orbit takes?</p>
+{{COMMITMENTS}}
+</section>
+<p id="loading" role="status">Opening the Kepler light curves…</p>
+<noscript>Enable JavaScript to inspect the measurements.</noscript>
+<section id="lab" aria-label="Transit finder" hidden>
+<div class="split tools">
+<label>Star <select id="stars"></select></label>
+<div class="row"><button id="hint">Hint</button><button id="show" aria-pressed="false">Mark all dips</button><button id="reset">Start over</button></div>
+</div>
+<div class="scope">
+<div class="split"><strong>Starlight · % of median</strong><span id="progress"></span></div>
+<p id="instructions">Tap a dip in the month below, then choose a neighbouring dip.</p>
+<canvas id="chart" role="img" aria-label="Kepler light measurements. Use the slider below or choose Hint to find dips."></canvas>
+<p id="clock"></p>
+<label for="inspect">Inspect a measurement</label>
+<input id="inspect" type="range" min="0" value="0">
+<div class="split"><span id="reading"></span><button id="mark">Check this time</button></div>
+</div>
+<div class="analysis">
+<div>
+<div class="eyebrow" id="step"></div>
+<h2 id="message"></h2>
+<p id="result" role="status"></p>
+<a id="try" class="primary" href="../transit/">Try the model</a>
+</div>
+<div>
+<strong id="detail">Close-up around your cursor</strong>
+<canvas id="zoom" role="img" aria-label="Close-up of the observed brightness in hours around the selected sample"></canvas>
+<p id="zoom-info"></p>
+</div>
+</div>
+<div class="row"><a id="next" class="pill">Try another star →</a><a id="copy" href="#">Link to this star</a><a id="csv" download>Download measurements (CSV)</a></div>
+</section>
+<section class="notes"><h2>What do the dots tell us?</h2>
+<p>Kepler recorded each of these stars roughly every 29 minutes from May 13 to June 15, 2009. A dot is a corrected brightness reading. Missing or flagged measurements leave gaps. Days start at the first retained sample for each star.</p>
+<p>Each marked dip needs at least two nearby measurements at least 0.28% below the median. A tap within about 5½ hours selects the lowest reading in that dip. A pair of these times gives an approximate interval. If you skip a dip, you can measure more than one orbit. Real crossings can also fall in a gap.</p>
+<p>In the <a href="../transit/">simulator</a>, the blocked fraction is the square of the ratio of the planet’s radius to the star’s radius for a full crossing on a uniformly bright disc. Real stars are dimmer at the edge. Sampling, the path across the star and noise affect the depth. Brightness alone cannot confirm a planet.</p>
+<details><summary>Data, sources and credits</summary>
+<p id="record"></p>
+<p><a id="fits">Original light curve (FITS)</a> · <a id="catalogue">Published planet record</a> · <a href="../kepler.json">All plotted samples</a></p>
+<p>These measurements come from NASA’s Kepler mission, funded by NASA’s Science Mission Directorate and archived at the <a href="https://archive.stsci.edu/missions-and-data/kepler">Mikulski Archive for Space Telescopes (MAST)</a> at STScI. We used Quarter 1 long-cadence PDCSAP_FLUX with SAP_QUALITY zero. Time is in barycentric Julian days minus 2,454,833. The CSV includes that clock as well as elapsed days.</p>
+<p>The reference periods come from the <a href="https://exoplanetarchive.ipac.caltech.edu/">NASA Exoplanet Archive</a> at Caltech’s IPAC under contract with NASA’s Exoplanet Exploration Program. See <a href="https://doi.org/10.3847/PSJ/ade3c2">Christiansen et al. (2025)</a>. We checked these historical files and catalogue entries on December 13, 2026.</p>
+<p>All calculations use files on CoolCode. Your selections stay in this page. A star link includes only its public catalogue number.</p>
+</details></section>
+</main>
+<footer>By Jeffrey Dyer · <a href="../">All 28 experiments</a> · {{ISSUE_LINK}}</footer>
+</body></html>

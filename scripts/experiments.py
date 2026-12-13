@@ -10,7 +10,7 @@ FEATURED = [('tunnelling','Cross a barrier'),('starflight','Fly near light speed
             ('bb84','Catch a listener'),('quantum-computer','Build a circuit')]
 
 CROSS = {
-    'chirp': [('chirproom/','Compare with real gravitational wave signals in Chirp Room')],
+    'chirp': [('chirproom/#challenge','Try a blind listening challenge with real LIGO signals'),('chirproom/','Compare with real gravitational wave signals in Chirp Room')],
     'bb84': [('datadrawer/?card=perimeter-talks','Explore physics talks in Waterloo')],
     'quantum-computer': [('datadrawer/?card=perimeter-talks','How many talks does Perimeter host?')],
     'error-correction': [('datadrawer/?card=perimeter-papers','Explore Perimeter research counts')],
@@ -78,6 +78,13 @@ def generate(stage,page,tool,render):
         raise ValueError('Invalid experiment slugs')
     stories=read_stories(stage,by)
     tour(stage,tool,by,stories,render)
+    template = stage / 'kepler.html'
+    info = dict(tool, title='Find a real exoplanet transit', url=tool['url']+'kepler/',
+                description='Mark dips in Kepler measurements for three stars. Time the orbit and try the depth in the transit simulator.')
+    out = stage / 'kepler'
+    out.mkdir()
+    (out/'index.html').write_text(render(template.read_text(),info,'../'))
+    template.unlink()
     shelf = dict.fromkeys([k for k,_ in FEATURED if k in by] + list(by))
     export = dict(schema="coolcode.science.v1", items=[feed_item(by[k]) for k in shelf])
     (stage / "feed.json").write_text(
@@ -100,6 +107,8 @@ def generate(stage,page,tool,render):
         chip,story=panel(prefix,d["slug"],stories)
         body=body.replace("CANADA_CHIP",chip).replace("CANADA_STORY",story)
         links=[(prefix+k+'/',by[k]['short']) for k in d['related']]
+        if slug == 'transit':
+            links.insert(0,('../kepler/', 'Try this with real Kepler observations'))
         links.extend(('https://coolcode.ca/'+path,label) for path,label in CROSS.get(d['slug'],[]))
         body=body.replace('EXPERIMENT_SLUG',d['slug']).replace('EXPERIMENT_CARDS',cards).replace('EXPERIMENT_NOTES',d['notes']).replace('EXPERIMENT_HOOK',escape(d['hook'])).replace('EXPERIMENT_LINKS',''.join(f'<a href="{escape(href)}">{escape(label)}</a>' for href,label in links))
         trail = ''
@@ -125,5 +134,5 @@ def generate(stage,page,tool,render):
         (out/'index.html').write_text(body)
     if tool['source'].startswith('https://github.com/jsdyer/'):
         base='https://coolcode.ca'+tool['url']
-        urls=[base,base+"canada/"]+[base+k+'/' for k in by]
+        urls=[base,base+"canada/",base+"kepler/"]+[base+k+'/' for k in by]
         (stage/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+u+'</loc></url>' for u in urls)+'</urlset>')

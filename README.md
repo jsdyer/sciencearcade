@@ -3,6 +3,7 @@
 [Play Science Arcade](https://coolcode.ca/sciencearcade/) · By Jeffrey Dyer
 
 <!-- coolcode:guide -->
+Start with Find a real transit. Tap two neighbouring dips for TrES-2 to measure an orbit of about 2.47 days. Send the depth back to the model to see how much of the star a planet that size can hide.
 Each of the 28 experiments starts with one question and a hint about where to look. At the end, try the idea in a different situation. Either answer gives an explanation and you can change your mind. A short reading under the picture explains the result. Jump between any two steps to compare them. The third step explains what you saw. Select Try the controls yourself to open the full experiment. Start with the three-step guide on each picture. The big button changes the experiment and explains what to watch. Back lets you compare. Open the word guide for unfamiliar terms or hide the guide to use the full controls. Try Two clocks first.
 Try quantum tunnelling, fly near light speed or listen to two black holes spiral together. Fit a halo to real measurements from 175 galaxies. Switch on a listener in the BB84 photon exchange. Use Hold for comparison, change a setting, then Swap setups to see what moved. Comparisons last until you leave the page.
 Build a three-qubit circuit. Add a gate, replay each step and compare a hundred simulated measurements with the exact odds. Try correcting a bit flip, teleporting a state or stopping a quantum search at its first peak. Take the Canadian tour from BlackBerry and Stephen Hawking in Waterloo to the missing solar neutrinos in Sudbury. Try matching a black hole to the temperature of the microwave sky. Search by city, scientist or subject. Each challenge updates as you move the sliders. Drag directly on the lens, transit, black hole temperature or neutrino diagram. Use the small step buttons for precision, ask for a hint or reveal a working setup. Guess five gives you a daily round. Copy a setup to share your settings.
@@ -24,7 +25,20 @@ To reproduce the extract, download MassModels_Lelli2016c.mrt from that release a
 
 [Black hole chirps](https://coolcode.ca/sciencearcade/chirp/) use synthesized audio only after a click. No microphone or audio upload is involved. Held comparisons keep settings and the previous caption in memory. Swapping restores controls and recalculates the diagram. Random trials, sound playback and comparison history are excluded from shared links. BB84 batches are deliberately reproducible public teaching examples.
 
+## [Find a real transit](https://coolcode.ca/sciencearcade/kepler/)
+
+The observing lab is a companion to the existing transit model. It preserves all 28 experiments. Each target has a stable KIC fragment. The hint moves the slider to a dip, then to a neighbour. A second selection measures the elapsed days. A gap of multiple published periods is labelled with the inferred number of orbits. The simple radius ratio uses the square root of the fractional depth. Finite exposures, stellar limb darkening, path geometry and noise all affect the result. These are observations of known systems, not new detections.
+
+[Kepler at MAST](https://archive.stsci.edu/missions-and-data/kepler) supplies the NASA Kepler Quarter 1 long-cadence FITS files from 13 May to 15 June 2009. Files, field names and SHA-256 hashes are pinned by the importer. We retain finite, positive PDCSAP_FLUX at finite TIME and SAP_QUALITY zero. We divide each by the retained median and keep 5 decimal places of percent and 6 decimal places of BKJD. The fixed comparison periods are from the [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/), operated at Caltech/IPAC for NASA, [Christiansen et al. (2025)](https://doi.org/10.3847/PSJ/ade3c2). On 13 December 2026 the default Planetary Systems rows were Stassun et al. (2017) for TrES-2 b and Esteves et al. (2015) for Kepler-6 b and Kepler-7 b. To review, run this query at the [TAP service](https://exoplanetarchive.ipac.caltech.edu/TAP/sync) with format=json.
+
+```sql
+SELECT pl_name, pl_orbper, pl_refname FROM ps WHERE default_flag=1
+AND pl_name IN ('TrES-2 b','Kepler-6 b','Kepler-7 b')
+```
+
 ## Expand or customize
+
+To reproduce these historical observations run `python3 scripts/import_kepler.py` or add `--folder PATH` for downloaded files named with nine-digit KIC numbers and the .fits suffix. The importer uses only the standard library. To add a star, check the target ID, published period, Q1 file hash and transit timings, append its tuple in STARS, regenerate and review the graph and tests. Select quiet stars with isolated deep dips and review the settings in web/kepler-model.mjs, including minimum depth, gap and tap radius. Verify the new period against clean adjacent dips and check for skipped crossings. Preserve old IDs. There is no recurring request for these historical observations. Follow the build and deployment steps below.
 
 The normal Pages build also publishes [feed.json](https://coolcode.ca/sciencearcade/feed.json).
 The CoolCode catalogue refresh reads this file for [The Feed](https://coolcode.ca/feed/).
@@ -50,6 +64,7 @@ Run Node 22+ and Python 3.11+. Run `node --test tests/*.test.mjs`, `python3 -m u
 
 ### Starting with the picture
 
+Start with Find a real transit. Tap two neighbouring dips for TrES-2 to measure an orbit of about 2.47 days. Send the depth back to the model to see how much of the star a planet that size can hide.
 Each of the 28 experiments opens with an everyday question and three guided changes. The last step explains what happened. **Try the controls yourself** opens the sliders, challenges and extra readings without changing the picture. A shared setup opens with all controls visible. The maths, sources, Canadian connections and model limits remain available below. Keep the questions and takeaways in web/basics.mjs in step with the examples in web/walkthroughs.mjs.
 
 Guided readings in web/readings.mjs describe only the fixed examples in web/walkthroughs.mjs. Check all three captions against the model when changing a preset. Custom settings use the calculated caption. In the Bell game the four independent, equally likely card pairs give a win probability of one half plus the signed CHSH sum divided by eight. The sum is nonnegative in these examples.

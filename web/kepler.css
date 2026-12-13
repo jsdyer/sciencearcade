@@ -1,0 +1,29 @@
+main{max-width:980px}h1{font-size:clamp(2.2rem,5vw,4rem)}
+.tools,.analysis,.scope{padding:clamp(12px,2vw,22px)}
+#lab{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.scope{color:#fff;background:var(--navy)}
+.scope button{background:var(--mint);color:var(--navy)}
+.scope #progress,.scope #clock,.scope #reading{font-size:.88rem;color:#c5e4ff;font-variant-numeric:tabular-nums}
+#instructions{margin:6px 0;color:var(--sun);font-weight:620}
+#chart,#zoom{width:100%;display:block;height:230px}
+#chart{cursor:crosshair;touch-action:pan-y}
+#inspect{width:100%;min-height:28px;accent-color:var(--mint);margin:0}
+#zoom{height:154px}
+#lab>.row{padding:12px 20px;border-top:1px solid var(--line)}
+.analysis{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+.analysis>div{min-width:0}
+.analysis h2{font-size:1.85rem}
+#zoom-info{font-size:.88rem;color:var(--grey)}
+.tools .row{gap:6px}.tools label{font-weight:bold}
+.notes{margin:2.3rem auto 1rem}
+.notes details{margin-top:1rem}
+.notes summary{cursor:pointer;font-weight:700;margin-bottom:1rem}
+@media(max-width:640px){
+  .analysis{grid-template-columns:1fr}
+  .tools button{padding:5px 7px;font-size:.86rem;flex:auto}
+  .tools .row{width:100%}
+  #chart{height:194px}
+  .intro{padding:16px 0}
+  .scope .split{gap:4px}
+  #instructions{font-size:.93rem}
+}
