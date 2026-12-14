@@ -1,8 +1,11 @@
-import {detect,nearest,hit,comparison,radius,settings} from './kepler-model.mjs';
+import {detect,nearest,hit,comparison,radius,settings,challenges,challengeHash} from './kepler-model.mjs?v=2';
+import {mountChallenge} from './kepler-challenge.mjs';
 
 const el=id=>document.getElementById(id);
 const f=(n,d=2)=>n.toFixed(d);
 const left=44,right=10;
+const heading=el('heading').textContent, opening=el('opening').textContent;
+let rounds,redrawPuzzle;
 let rows, star, points, dips, selected, cursor, first, last, floor, csv;
 
 function draw(id){
@@ -81,6 +84,10 @@ function check(t){
     return;
   }
   selected.push(dip);
+  const puzzle=selected.length===2&&rounds.find(p=>p.star===star&&
+    [p.round.a.i,p.round.b.i].every(i=>selected.some(sel=>sel.i===i)));
+  el('test-pair').hidden=!puzzle;
+  if(puzzle)el('test-pair').href=challengeHash(star,puzzle.round);
   el('progress').textContent=selected.length+' of 2 crossings';
   const r=radius(dip.depth);
   el('try').href='../transit/#v='+f(r)+',0,0';
@@ -102,6 +109,7 @@ function check(t){
 }
 
 function reset(){
+  el('test-pair').hidden=true;
   selected=[];
   el('show').setAttribute('aria-pressed','false');
   el('show').textContent='Mark all dips';
@@ -115,11 +123,24 @@ function reset(){
   inspect(0);
 }
 
-function load(){
-  const index=Math.max(0,rows.findIndex(s=>s.kic===Number(location.hash.slice(1))));
+function load(event){
+  const puzzle=rounds.find(p=>challengeHash(p.star,p.round)===location.hash);
+  const index=puzzle?rows.indexOf(puzzle.star):Math.max(0,rows.findIndex(s=>s.kic===Number(location.hash.slice(1))));
+  el('lab').hidden=!!puzzle;
+  el('prediction').hidden=!puzzle;
+  el('heading').textContent=puzzle?'When will the next dip come?':heading;
+  el('opening').textContent=puzzle?'A planet blocks a little light each time it crosses its star. Two dips are visible. Guess when the third one happened.':opening;
+  if(event&&(puzzle||redrawPuzzle)){
+    el('heading').focus({preventScroll:true});
+    el('heading').scrollIntoView({block:'start'});
+  }
+  redrawPuzzle=null;
   star=rows[index];points=star.points;dips=detect(points);
   first=points[0][0];last=points.at(-1)[0];
   floor=Math.floor((Math.min(...points.map(p=>p[1]))-.06)*2)/2;
+  const game=rounds.find(p=>p.star===star);
+  el('predict').hidden=!game;
+  if(game)el('predict').href=challengeHash(star,game.round);
   el('stars').value=star.kic;
   el('next').href='#'+rows[(index+1)%rows.length].kic;
   el('copy').href='#'+star.kic;
@@ -131,7 +152,8 @@ function load(){
   if(csv)URL.revokeObjectURL(csv);
   csv=URL.createObjectURL(new Blob(['BKJD,days_since_first,percent_of_median\n'+points.map(([t,v])=>[t,f(t-first,6),v].join(',')).join('\n')+'\n'],{type:'text/csv'}));
   el('csv').href=csv;el('csv').download=star.star+'-Kepler-Q1.csv';
-  reset();
+  if(puzzle)redrawPuzzle=mountChallenge(star,puzzle.round,rounds);
+  else reset();
 }
 
 async function init(){
@@ -139,7 +161,7 @@ async function init(){
   if(!response.ok)throw Error();
   rows=await response.json();
   el('stars').replaceChildren(...rows.map(s=>new Option(s.star,s.kic)));
-  el('lab').hidden=false;
+  rounds=rows.flatMap(star=>challenges(star).map(round=>({star,round})));
   el('loading').hidden=true;
   load();
   el('stars').onchange=e=>{location.hash=e.target.value};
@@ -165,7 +187,10 @@ async function init(){
     draw('chart');
   };
   el('next').onclick=()=>el('stars').focus();
-  new ResizeObserver(()=>{draw('chart');draw('zoom')}).observe(el('lab'));
+  new ResizeObserver(()=>{
+    if(redrawPuzzle)redrawPuzzle();
+    else{draw('chart');draw('zoom');}
+  }).observe(document.querySelector('main'));
 }
 init().catch(()=>{
   el('lab').hidden=true;el('loading').hidden=false;

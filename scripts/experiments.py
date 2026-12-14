@@ -80,7 +80,7 @@ def generate(stage,page,tool,render):
     tour(stage,tool,by,stories,render)
     template = stage / 'kepler.html'
     info = dict(tool, title='Find a real exoplanet transit', url=tool['url']+'kepler/',
-                description='Mark dips in Kepler measurements for three stars. Time the orbit and try the depth in the transit simulator.')
+                description='Mark dips in Kepler measurements for three stars. Predict a third dip, compare it with NASA readings and try its depth in the simulator.')
     out = stage / 'kepler'
     out.mkdir()
     (out/'index.html').write_text(render(template.read_text(),info,'../'))

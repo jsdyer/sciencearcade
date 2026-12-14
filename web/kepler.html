@@ -4,23 +4,79 @@
 <meta name="description" content="{{DESCRIPTION}}"><title>{{TITLE}} · Science Arcade · CoolCode</title>
 <link rel="icon" href="{{ASSET_PREFIX}}favicon.svg">
 <link rel="stylesheet" href="{{ASSET_PREFIX}}style.css">
-<link rel="stylesheet" href="{{ASSET_PREFIX}}kepler.css">
-<script type="module" src="{{ASSET_PREFIX}}kepler.mjs"></script>{{VISIT_COUNTER}}</head>
+<link rel="stylesheet" href="{{ASSET_PREFIX}}kepler.css?v=2">
+<script type="module" src="{{ASSET_PREFIX}}kepler.mjs?v=2"></script>{{VISIT_COUNTER}}</head>
 <body data-tool-id="{{TOOL_ID}}">
 <header><a class="brand" href="https://coolcode.ca/"><img src="../favicon.svg" alt="" width="32" height="32">CoolCode</a>
 <nav><a href="../">Science Arcade</a><a href="../transit/">Transit simulator</a><a href="{{SOURCE_URL}}">GitHub</a></nav></header>
 <main>
 <section class="intro">
 <div class="eyebrow">Real observations · NASA’s Kepler mission</div>
-<h1>Find a planet in the dips</h1>
-<p>A planet crossing a star blocks a little light. Can you spot two crossings and work out how long one orbit takes?</p>
+<h1 tabindex="-1" id="heading">Find a planet in the dips</h1>
+<p id="opening">A planet crossing a star blocks a little light. Can you spot two crossings and work out how long one orbit takes?</p>
 {{COMMITMENTS}}
 </section>
 <p id="loading" role="status">Opening the Kepler light curves…</p>
-<noscript>Enable JavaScript to inspect the measurements.</noscript>
+<noscript>Enable JavaScript to inspect two measured dips and predict where a third crossing falls. Use the sources below to inspect the mission data.</noscript>
+<section id="prediction" aria-label="Predict a transit" hidden>
+  <div class="split tools">
+    <label for="round">Choose a puzzle</label>
+    <select id="round"></select>
+    <a id="whole" href="#">Explore the full month</a>
+  </div>
+  <div class="scope">
+    <div class="dip-grid">
+      <div>First dip<strong id="dip-a"></strong></div>
+      <div>Second dip<strong id="dip-b"></strong></div>
+      <div>Third dip<strong id="dip-c">Hidden</strong></div>
+    </div>
+    <p id="axes"></p>
+    <canvas id="forecast" role="img" aria-label="Two dips in Kepler brightness. Mark the third with the slider or day input."></canvas>
+    <div id="control">
+      <label for="guess">Tap the shaded area or move the slider.</label>
+      <input type="range" step="0.01" id="guess">
+      <div class="row">
+        <label for="day">My guess · day</label> <input type="number" step="0.01" inputmode="decimal" id="day">
+        <button id="answer">Reveal Kepler’s data</button>
+      </div>
+      <p role="status" id="prompt"></p>
+      <details id="assist"><summary>Give me a hint</summary><p id="math"></p></details>
+    </div>
+    <div id="key" hidden><span>Your guess</span> · <span>Kepler’s lowest reading</span></div>
+  </div>
+  <div id="answer-card" hidden>
+    <h2 id="verdict" tabindex="-1"></h2>
+    <p id="outcome"></p>
+    <p id="spacing"></p>
+    <div class="next-steps">
+      <div>
+        <h3>How big could this planet be?</h3>
+        <p id="depth"></p>
+        <a id="simulate" class="primary">Try that size in the simulator →</a>
+      </div>
+      <div>
+        <h3>What did astronomers measure?</h3>
+        <p id="published"></p>
+        <a id="papers">Compare studies in Planet Papers →</a>
+      </div>
+    </div>
+    <details><summary>Check the three measurements</summary>
+      <p id="readings"></p>
+      <p><a id="data-link">Download this star’s measurements (CSV)</a> · <a id="source-link">Original Kepler file (FITS)</a></p>
+      <p>Day zero is the first retained sample. Each time marks the lowest reading in a dip. A guess counts if the closest reading belongs to that dip. We leave a guess unscored if no reading is within about 15 minutes.</p>
+    </details>
+  </div>
+  <div class="row round-links">
+    <a id="another" class="pill">Next puzzle →</a>
+    <button id="retry" hidden>Try again</button>
+    <a id="challenge-link">Share without my answer</a>
+    <input type="text" id="link-box" aria-label="Copy the puzzle link" readonly hidden>
+  </div>
+</section>
 <section id="lab" aria-label="Transit finder" hidden>
 <div class="split tools">
 <label>Star <select id="stars"></select></label>
+<a id="predict" class="primary" hidden>Predict a third dip →</a>
 <div class="row"><button id="hint">Hint</button><button id="show" aria-pressed="false">Mark all dips</button><button id="reset">Start over</button></div>
 </div>
 <div class="scope">
@@ -37,6 +93,7 @@
 <div class="eyebrow" id="step"></div>
 <h2 id="message"></h2>
 <p id="result" role="status"></p>
+<p><a id="test-pair" hidden>Predict the next dip from these two →</a></p>
 <a id="try" class="primary" href="../transit/">Try the model</a>
 </div>
 <div>
@@ -56,7 +113,7 @@
 <p><a id="fits">Original light curve (FITS)</a> · <a id="catalogue">Published planet record</a> · <a href="../kepler.json">All plotted samples</a></p>
 <p>These measurements come from NASA’s Kepler mission, funded by NASA’s Science Mission Directorate and archived at the <a href="https://archive.stsci.edu/missions-and-data/kepler">Mikulski Archive for Space Telescopes (MAST)</a> at STScI. We used Quarter 1 long-cadence PDCSAP_FLUX with SAP_QUALITY zero. Time is in barycentric Julian days minus 2,454,833. The CSV includes that clock as well as elapsed days.</p>
 <p>The reference periods come from the <a href="https://exoplanetarchive.ipac.caltech.edu/">NASA Exoplanet Archive</a> at Caltech’s IPAC under contract with NASA’s Exoplanet Exploration Program. See <a href="https://doi.org/10.3847/PSJ/ade3c2">Christiansen et al. (2025)</a>. We checked these historical files and catalogue entries on December 13, 2026.</p>
-<p>All calculations use files on CoolCode. Your selections stay in this page. A star link includes only its public catalogue number.</p>
+<p>All calculations use files on CoolCode. Your selections stay in this page. A puzzle link includes the public star number and the starting dip. Your guess stays on this page.</p>
 </details></section>
 </main>
 <footer>By Jeffrey Dyer · <a href="../">All 28 experiments</a> · {{ISSUE_LINK}}</footer>

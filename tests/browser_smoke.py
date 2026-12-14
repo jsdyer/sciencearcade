@@ -26,6 +26,37 @@ with sync_playwright() as p:
         page.wait_for_selector('#lab')
         for selector in ['#message','#result','#next']:
             assert page.locator(selector).evaluate("node=>getComputedStyle(node).color==='rgb(23, 32, 55)'")
+        for _ in range(2):
+            page.click('#hint')
+            page.click('#mark')
+        page.click('#test-pair')
+        page.wait_for_selector('#prediction')
+        assert page.url.endswith('/kepler/#predict=11446443-1')
+        assert page.inner_text('#dip-c')=='Hidden'
+        assert not page.is_visible('#answer-card')
+        page.press('#guess','ArrowRight')
+        assert page.input_value('#day')
+        page.fill('#day','6.07')
+        page.press('#day','Enter')
+        page.wait_for_selector('#answer-card')
+        assert 'caught' in page.inner_text('#verdict')
+        assert page.inner_text('#dip-c')=='Day 6.069'
+        assert page.get_attribute('#papers','href')=='https://coolcode.ca/planetpapers/?planet=TrES-2+b&metric=orbital-period#measurements'
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        page.click('#challenge-link')
+        assert page.input_value('#link-box')==page.url
+        page.click('#retry')
+        assert page.inner_text('#dip-c')=='Hidden' and not page.input_value('#day')
+        page.fill('#day','6.07')
+        page.click('#answer')
+        page.click('#simulate')
+        page.wait_for_selector('#k0')
+        assert page.input_value('#k0')=='11.89' and '1.414%' in page.inner_text('#caption')
+        page.goto(base+'kepler/#predict=11446443-1')
+        page.wait_for_selector('#prediction')
+        assert page.inner_text('#dip-c')=='Hidden' and not page.input_value('#day')
+        page.click('#whole')
+        page.wait_for_selector('#lab')
         for kic in ['11446443','10874614','5780885']:
             page.select_option('#stars',kic)
             page.wait_for_function("id => document.querySelector('#copy').hash==='#'+id",arg=kic)

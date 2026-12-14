@@ -34,3 +34,57 @@ main{max-width:980px}h1{font-size:clamp(2.2rem,5vw,4rem)}
 #lab :focus-visible{outline:3px solid #9c3b00}
 #lab .scope :focus-visible{outline-color:var(--sun)}
 @media print{.intro .eyebrow,.notes a{color:var(--ink)}}
+
+#prediction { background:#fff;color:var(--ink);border-radius:15px;overflow:hidden;border:1px solid var(--line) }
+#prediction [hidden], #lab [hidden] { display:none }
+#prediction .tools { justify-content:flex-start;gap:.5rem 1rem }
+#prediction .tools a { margin-left:auto }
+#prediction .tools label { font-weight:650 }
+#prediction .scope { color:white }
+#prediction .scope :focus-visible { outline:3px solid var(--sun);outline-offset:2px }
+#prediction select { min-width:0;max-width:100% }
+#prediction .dip-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid #507392;padding-bottom:12px }
+.dip-grid div { color:#bcd8ef;font-size:.88rem;text-align:center }
+.dip-grid div+div { border-left:1px solid #507392 }
+.dip-grid strong { display:block;color:white;font-variant-numeric:tabular-nums;font-size:clamp(1rem,3.2vw,1.6rem);line-height:1.3 }
+#dip-c,#key span:first-child { color:var(--sun) }
+#forecast { display:block;width:100%;height:clamp(168px,28vw,245px);cursor:crosshair;touch-action:pan-y }
+#axes,#prompt { font-size:.88rem;color:#c5e4ff;margin:.5rem 0 0 }
+#guess { width:100%;margin:.3rem 0;min-height:30px;accent-color:var(--sun);cursor:pointer }
+#control { margin-top:.5rem }
+#control label:first-child { font-weight:650 }
+#control summary { font-weight:640;color:var(--sun);cursor:pointer;margin-top:.55rem }
+#control summary+ p { color:white }
+#day, #link-box { border:1px solid var(--line);border-radius:7px;padding:9px;font:inherit;background:white;color:var(--ink);width:7rem;min-height:44px }
+#link-box { width:100% }
+#answer-card,.round-links { padding:clamp(13px,2vw,22px) }
+.round-links { border-top:1px solid var(--line) }
+#key { text-align:center;font-weight:bold;margin-top:.5rem }
+#key span:last-child { color:var(--mint) }
+#prediction a:not(.primary),#lab #test-pair { color:#065f50;font-weight:650 }
+#prediction .pill { background:white }
+#prediction details { margin-top:.8rem }
+#prediction summary { cursor:pointer;font-weight:700 }
+#verdict { font-size:clamp(1.7rem,4vw,2.5rem);outline:none }
+#prediction .next-steps { display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem }
+#prediction .next-steps>div { background:#edf7f6;border-radius:10px;padding:1rem }
+#prediction .next-steps>div+div { background:#f3eefa }
+#prediction .next-steps p { font-size:.95rem;line-height:1.45 }
+#prediction #papers { color:#523885 }
+#prediction .scope #answer { background:var(--mint);color:var(--navy) }
+#heading:focus { outline:none }
+#lab .tools #predict { background:#076657;color:white;text-decoration:none }
+@media (max-width:660px) {
+  #prediction .next-steps { grid-template-columns:1fr }
+  #prediction .tools a { margin:0 }
+  .dip-grid div { font-size:.77rem }
+  .dip-grid strong { font-size:clamp(.85rem,3vw,1rem) }
+  #prediction .tools label { font-size:.9rem }
+  #prediction .tools { gap:6px }
+  #prediction .tools select { flex:1;max-width:100%;font-size:.92rem;padding:5px }
+  #control .row { gap:8px }
+  #answer { flex:1 }
+  #day { width:6rem }
+  #heading { font-size:2.1rem }
+  #opening { font-size:1rem }
+}
