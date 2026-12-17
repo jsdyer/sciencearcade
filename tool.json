@@ -1,7 +1,7 @@
 {
   "id": "sciencearcade",
   "title": "Science Arcade",
-  "description": "Try 28 guided science experiments. Find an exoplanet in real Kepler observations, build a quantum circuit or listen to two black holes spiral together.",
+  "description": "Try 28 science experiments and three field challenges. Hunt for an exoplanet, compare bones after spaceflight, follow a seal or decode Québec rock samples.",
   "category": "field-kit",
   "tags": [
     "physics",
@@ -61,7 +61,13 @@
     "beginner physics",
     "exoplanet transit",
     "Kepler",
-    "light curves"
+    "light curves",
+    "space biology",
+    "animal tracking",
+    "geochemistry",
+    "Québec rocks",
+    "seals",
+    "NASA OSDR"
   ],
   "icon": "activity",
   "url": "/sciencearcade/",
@@ -70,6 +76,6 @@
   "access": "browser",
   "data_info": {
     "mode": "reference",
-    "detail": "Browser simulations with fixed observations from NASA’s Kepler mission, the NASA Exoplanet Archive and the 2016 SPARC galaxy study."
+    "detail": "Simulations and fixed observations from Kepler, the NASA Exoplanet Archive, SPARC, a NASA spaceflight study, aniMotum animal tracks and Québec SIGÉOM."
   }
 }

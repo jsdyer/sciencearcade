@@ -1,0 +1,60 @@
+<!doctype html><html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spaceflight, seal tracks and rock chemistry · Science Arcade · CoolCode</title>
+<meta name="description" content="Predict a spaceflight result, trace four tagged animals in the Southern Ocean and compare real rock chemistry from Québec. Check every answer against the original studies.">
+<link rel="canonical" href="https://coolcode.ca/sciencearcade/field-lab/">
+<link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="lab.css"><script type="module" src="lab.mjs"></script>
+</head><body>
+<header><a href="https://coolcode.ca/"><img alt="" width="30" height="30" src="../favicon.svg"> CoolCode</a><a href="../">← Science Arcade</a><a href="../kepler/">Planet hunt</a></header>
+<main><div class="kicker">Science Arcade &nbsp; / &nbsp; Field lab</div>
+<h1>What do the measurements say?</h1>
+<p>Explore three real studies. No account or tracking. Your answers stay here.</p>
+<nav aria-label="Study"><a href="#flight">Spaceflight</a><a href="#track">Seal tracks</a><a href="#rock">Rock chemistry</a></nav>
+<p id="loading" role="status">Loading the studies…</p>
+<noscript>Enable JavaScript to try these activities.</noscript>
+<section id="flight" hidden>
+<div class="eyebrow">01 &nbsp; / &nbsp; NASA Rodent Research-1</div>
+<h2>Which end of a thigh bone changed more?</h2>
+<p>After 37 days in space, researchers compared female mice with a group kept on Earth in similar housing. Where would you expect a larger drop in the fraction of spongy tissue filled by bone?</p>
+<div class="bone">
+<svg viewBox="0 0 420 116" role="img" aria-label="Mouse femur diagram, the rounded head at the hip on the left and the wider end at the knee on the right">
+<defs><pattern id="mesh" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 2L8 8M0 6L9 0" stroke="#0d2351" stroke-width="2"/></pattern></defs>
+<path d="M90 34 Q82 4 56 17Q33 38 64 53L83 56Q94 101 121 78Q240 53 321 87Q350 110 369 84Q372 69 363 57Q379 23 354 18Q337 12 313 35Q211 60 115 36Q105 20 90 34" fill="#cbdffb"/>
+<circle cx="67" cy="34" r="17" fill="#66eed3"/><circle cx="67" cy="34" r="17" fill="url(#mesh)"/>
+<rect x="331" y="31" width="24" height="51" rx="11" fill="#ffca74"/><rect x="331" y="31" width="24" height="51" rx="11" fill="url(#mesh)"/>
+<g fill="white" font-size="15" font-weight="bold"><text x="16" y="86">Hip</text><text x="309" y="112">Knee</text></g></svg>
+</div>
+<div class="actions"><button id="hip">Hip end</button><button id="knee">Knee end</button><button id="same">Equal drop</button></div>
+<div class="result" id="boneResult" role="status"></div>
+<details><summary>What did the researchers measure?</summary>
+<p>They measured bone volume divided by the total volume of a small region (BV/TV) in the femoral head and distal epiphysis. Each region has its own ground comparison. A 27% relative drop would take a hypothetical fraction of 20% to 14.6%.</p>
+<p>Ten mice per group were assigned. The flight and ground animals were female C57BL/6J mice, 16 weeks old at launch. The paper also includes two other comparison groups. Housing affected some results, and flight involves several environmental changes. This comparison cannot isolate gravity or tell us the effect in people.</p>
+</details>
+<p class="sources"><a href="https://doi.org/10.1371/journal.pone.0317307">PLOS ONE · figures 2A and 3A</a> · <a href="https://doi.org/10.26030/yh5h-h706">NASA OSD-804</a> · <a href="https://coolcode.ca/researchledger/?paper=10.1371%2Fjournal.pone.0317307#detail">Look up the paper in Research Ledger</a></p>
+</section>
+<section id="track" hidden>
+<div class="eyebrow">02 &nbsp; / &nbsp; Southern Indian Ocean · 2021</div>
+<h2>How far did this seal go?</h2>
+<p>Scrub through satellite fixes. See how much of the trip you would miss if you only had the first and last points.</p>
+<div class="actions"><label>Seal tag <select id="tag"></select></label><button id="play">Play</button><button id="restart">Start over</button></div>
+<canvas id="map" width="1140" height="480" role="img" aria-label="Map of positions with sampled and direct distances below"></canvas>
+<div class="legend"><b>● Sampled path</b> · Dashes span more than a day · <em>Direct</em></div>
+<label for="step" id="day"></label><input id="step" type="range" min="0" value="0">
+<div class="metrics"><div>Between samples<strong id="legs"></strong></div><div>Direct<strong id="direct"></strong></div></div>
+<p id="gap"></p>
+<details><summary>Why these distances are approximate</summary><p>These are southern elephant seals. We kept one Argos location per recorded day at or east of 76°E, preferring class 3, then 2, then 1 and the earliest time within class. Positions are rounded to a whole degree. The distances add shortest paths on a sphere between those rounded fixes. The map uses a simple latitude and longitude grid.</p><p>Each step is one sample, so long gaps replay as fast as short ones. Measurement errors and rounding can increase or decrease the estimate. A line between dots gives no evidence of the precise route, speed or full migration distance.</p></details>
+<p class="sources"><a href="https://doi.org/10.5281/zenodo.7478650">Jonsen et al. · aniMotum data · sese_extra.csv · CC0</a> · <a href="https://coolcode.ca/oceanobservatory/">Explore ocean conditions</a></p>
+</section>
+<section id="rock" hidden><div class="eyebrow">03 &nbsp; / &nbsp; Northern Québec · GM 65659</div>
+<h2>Can you predict the other oxide?</h2>
+<p>Each pair shows one measurement. Guess which sample has more of the hidden compound. Then check whether both measurements tell the same story.</p>
+<label>Reveal first <select id="oxide"><option value="0">Silica (SiO₂)</option><option value="1">Magnesium oxide (MgO)</option></select></label>
+<p id="challenge"></p><div class="pair" id="pair"></div>
+<div class="actions"><button id="tie">Same displayed value</button><button id="next">Another pair →</button></div>
+<div class="result" role="status" id="rockResult"></div>
+<details><summary>How to read the scale</summary>
+<p>1× means the median for that oxide among 11,799 selected records in one report. 2× means twice that value. Compare A and B within each oxide. The two scales have different baselines. The cards round to two decimals.</p>
+<p>These 48 examples come from two rock codes (I1B and I1G) in the northern rock file. We use sample type C and positive values within the documented selection in the code. Coordinates are approximate. The extract alone cannot establish identical laboratory methods, detection limits, safety or the extent of a deposit.</p></details>
+<p class="sources"><a href="https://www.donneesquebec.ca/recherche/dataset/geochimie">Gouvernement du Québec · SIGÉOM · Geochemistry</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Selected, normalized and rounded by CoolCode</p>
+</section>
+<footer>By Jeffrey Dyer · <a href="https://github.com/jsdyer/sciencearcade/blob/main/scripts/field_lab.py">How these records were selected</a> · <a href="../#shelf">All experiments</a></footer></main></body></html>

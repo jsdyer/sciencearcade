@@ -22,6 +22,25 @@ with sync_playwright() as p:
             if page.get_attribute('#more-controls','aria-expanded')=='false':
                 page.click('#more-controls')
         page.goto(base)
+        page.click('a[href="./field-lab/"]')
+        page.click('#knee')
+        assert '55%' in page.inner_text('#boneResult')
+        page.click('nav a[href="#track"]')
+        page.select_option('#tag','307')
+        page.click('#restart')
+        assert page.inner_text('#legs')=='0 km'
+        page.click('#play')
+        page.wait_for_function("Number(document.querySelector('#step').value) > 2")
+        page.click('#play')
+        assert page.inner_text('#direct')!='0 km'
+        page.click('nav a[href="#rock"]')
+        page.select_option('#oxide','1')
+        page.click('#sampleA')
+        assert 'SiO₂' in page.inner_text('#rockResult')
+        page.click('#next')
+        assert page.inner_text('#rockResult')==''
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        page.goto(base)
         page.click('a[href="./kepler/"]')
         page.wait_for_selector('#lab')
         for selector in ['#message','#result','#next']:
