@@ -134,5 +134,5 @@ def generate(stage,page,tool,render):
         (out/'index.html').write_text(body)
     if tool['source'].startswith('https://github.com/jsdyer/'):
         base='https://coolcode.ca'+tool['url']
-        urls=[base,base+"canada/",base+"kepler/"]+[base+k+'/' for k in by]
+        urls=[base,base+"canada/",base+"kepler/",base+"field-lab/"]+[base+k+'/' for k in by]
         (stage/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+u+'</loc></url>' for u in urls)+'</urlset>')

@@ -5,6 +5,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from xml.etree import ElementTree
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from build import ROOT, build, metadata
 from experiments import feed_item
@@ -23,6 +24,17 @@ class BuildTests(unittest.TestCase):
         tool = json.loads((self.root / "tool.json").read_text())
         tool.update(changes)
         (self.root / "tool.json").write_text(json.dumps(tool))
+
+    def test_sitemap_lists_the_field_lab_and_each_published_page_once(self):
+        build(self.root)
+        out = self.root / "dist"
+        base = "https://coolcode.ca/sciencearcade/"
+        expected = [base + page.relative_to(out).as_posix().removesuffix("index.html")
+                    for page in out.rglob("index.html")]
+        sitemap = ElementTree.parse(out / "sitemap.xml")
+        links = [loc.text for loc in sitemap.findall(".//{*}loc")]
+        self.assertIn(base + "field-lab/", links)
+        self.assertCountEqual(links, expected)
 
     def test_feed_follows_the_published_models(self):
         build(self.root)

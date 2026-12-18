@@ -75,7 +75,9 @@ Guided readings in web/readings.mjs describe only the fixed examples in web/walk
 
 ### Reproduce the field lab
 
-Open `/field-lab/` or link directly with `#flight`, `#track` or `#rock`. These are three independent fixed-data exercises outside the 28 simulation cards. They run offline after loading the bundled measurements.
+Open the [field lab](https://coolcode.ca/sciencearcade/field-lab/) or link directly with `#flight`, `#track` or `#rock`. These are three independent fixed-data exercises outside the 28 simulation cards. They run offline after loading the bundled measurements.
+
+The sitemap lists the field lab once for all three exercises. When adding a companion page outside the simulation cards, register its directory in `scripts/experiments.py`. The build tests compare the sitemap with every published directory containing an `index.html`.
 
 Save these inputs in a local directory outside Git, then run `python3 scripts/field_lab.py /path/to/inputs`. The importer checks SHA-256 before writing any results. For a changed edition, confirm the source rights, paper contrasts, column definitions, record counts, keys and display ranges again before updating the pinned hashes, data and tests together. Run the normal checks and build before publishing.
 
