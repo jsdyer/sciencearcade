@@ -39,6 +39,27 @@ with sync_playwright() as p:
         assert 'SiO₂' in page.inner_text('#rockResult')
         page.click('#next')
         assert page.inner_text('#rockResult')==''
+        page.click('nav a[href="#tide"]')
+        page.wait_for_selector("#tide-game")
+        assert page.inner_text('#tide-forecast')=='4.688 m'
+        assert page.locator('#tide-hours tr').count()==72
+        assert page.locator('#tide-hours td',has_text='Hidden').count()==24
+        assert '4.831 m' not in page.text_content('#tide')
+        page.locator('#tide-slider').press('ArrowRight')
+        assert page.inner_text('#tide-guess')=='4.698 m'
+        page.click('#tide-reveal')
+        assert '4.831 m' in page.inner_text('#tide-result')
+        assert page.locator('#tide-hours td',has_text='Hidden').count()==0
+        assert page.is_disabled('#tide-slider')
+        page.click('#tide-next')
+        assert 'gauge=00065' in page.url
+        assert page.inner_text('#tide-result')=='' and page.is_enabled('#tide-slider')
+        page.reload()
+        page.wait_for_selector('#tide-game')
+        assert page.input_value('#tide-station')=='00065'
+        page.click('#tide-table summary')
+        assert page.get_attribute('#tide-observation','href').startswith('/tidereceipt/archive/')
+        assert page.locator('#tide-plot polyline').count()==2
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         page.goto(base)
         page.click('a[href="./kepler/"]')

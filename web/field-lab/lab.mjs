@@ -6,8 +6,8 @@ let timer;
 function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
 function view(){
   stop();
-  const active=['flight','track','rock'].includes(location.hash.slice(1))?location.hash.slice(1):'flight';
-  for(const a of document.querySelectorAll('nav a')){
+  const active=['flight','track','rock','tide'].includes(location.hash.slice(1))?location.hash.slice(1):'flight';
+  for(const a of document.querySelectorAll('nav[aria-label=Study] a')){
     const key=a.hash.slice(1);
     $(key).hidden=key!==active;
     if(key===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
@@ -104,6 +104,10 @@ function chemistry(rows){
   $('next').onclick=()=>{index=(index+7)%rows.length;load()};
   pick.onchange=load;load();
 }
+// A damaged tide capture must not disable the other studies.
+import("./tide.mjs").then(m=>m.tide()).catch(()=>{
+  $("tide-status").textContent="These saved tide records could not be opened. Reload to try again.";
+});
 try{
   const r=await fetch('studies.json');if(!r.ok)throw Error();
   const data=await r.json();bone(data.flight);tracking(data.seals);chemistry(data.rocks);

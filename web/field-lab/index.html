@@ -1,15 +1,15 @@
 <!doctype html><html lang="en-CA"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Spaceflight, seal tracks and rock chemistry · Science Arcade · CoolCode</title>
-<meta name="description" content="Predict a spaceflight result, trace four tagged animals in the Southern Ocean and compare real rock chemistry from Québec. Check every answer against the original studies.">
+<title>Canadian tides, spaceflight, seal tracks and rock chemistry · Science Arcade · CoolCode</title>
+<meta name="description" content="Guess the next high water mark at a Canadian tide gauge, trace Southern Ocean seal tracks, compare Québec rocks and check a spaceflight study.">
 <link rel="canonical" href="https://coolcode.ca/sciencearcade/field-lab/">
 <link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="lab.css"><script type="module" src="lab.mjs"></script>
 </head><body>
 <header><a href="https://coolcode.ca/"><img alt="" width="30" height="30" src="../favicon.svg"> CoolCode</a><a href="../">← Science Arcade</a><a href="../kepler/">Planet hunt</a></header>
 <main><div class="kicker">Science Arcade &nbsp; / &nbsp; Field lab</div>
 <h1>What do the measurements say?</h1>
-<p>Explore three real studies. No account or tracking. Your answers stay here.</p>
-<nav aria-label="Study"><a href="#flight">Spaceflight</a><a href="#track">Seal tracks</a><a href="#rock">Rock chemistry</a></nav>
+<p>Explore four challenges with real measurements. No account or tracking. Your answers stay here.</p>
+<nav aria-label="Study"><a href="#flight">Spaceflight</a><a href="#track">Seal tracks</a><a href="#rock">Rock chemistry</a><a href="#tide">Tide challenge</a></nav>
 <p id="loading" role="status">Loading the studies…</p>
 <noscript>Enable JavaScript to try these activities.</noscript>
 <section id="flight" hidden>
@@ -56,5 +56,43 @@
 <p>1× means the median for that oxide among 11,799 selected records in one report. 2× means twice that value. Compare A and B within each oxide. The two scales have different baselines. The cards round to two decimals.</p>
 <p>These 48 examples come from two rock codes (I1B and I1G) in the northern rock file. We use sample type C and positive values within the documented selection in the code. Coordinates are approximate. The extract alone cannot establish identical laboratory methods, detection limits, safety or the extent of a deposit.</p></details>
 <p class="sources"><a href="https://www.donneesquebec.ca/recherche/dataset/geochimie">Gouvernement du Québec · SIGÉOM · Geochemistry</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Selected, normalized and rounded by CoolCode</p>
+</section>
+<section id="tide" hidden>
+<div class="eyebrow">04 &nbsp; / &nbsp; Canadian tide gauges</div>
+<h2>Can you beat the tide prediction?</h2>
+<p id="tide-status" role="status">Loading saved readings…</p>
+<div id="tide-game" hidden>
+<div class="actions">
+  <label>Station <select id="tide-station"></select></label>
+  <a id="tide-link">Link to this round</a>
+</div>
+<p>Two days of gauge readings are visible. Guess the highest hourly reading on day 3. Move the dotted line to your estimate.</p>
+<div class="tide-key"><span>Prediction</span><b>Gauge</b><span>Your guess</span></div>
+<svg id="tide-plot" role="img" aria-label="Hourly water level in metres above local chart datum. The table below lists the plotted readings." xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="tide-units">Metres above local chart datum</div>
+<p id="tide-last"></p>
+<div class="metrics"><div>Predicted high<strong id="tide-forecast"></strong></div><div><label for="tide-slider">Your high</label><strong id="tide-guess"></strong></div></div>
+<input type="range" id="tide-slider" min="-100" max="100" value="0" step="1">
+<div id="tide-offset"></div>
+<div class="actions"><button id="tide-reveal">Reveal day 3</button><button id="tide-next">Next station →</button><button id="tide-reset" hidden>Try again</button></div>
+<div id="tide-result" class="result" role="status"></div>
+<p id="tide-period"></p>
+<details id="tide-table"><summary>Read the hourly values</summary>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Hourly values">
+<table><thead><tr><th>UTC time</th><th>Prediction</th><th>Gauge</th></tr></thead><tbody id="tide-hours"></tbody></table>
+</div></details>
+<details><summary>Why might the two lines differ?</summary>
+<p>A tide prediction describes a repeating pattern. A gauge also picks up changes from wind and air pressure. The graph alone cannot tell us which caused a particular gap.</p>
+<p>Each day is a block of 24 hours starting at 09:00 UTC. We compare the highest hourly samples on day 3, even if they happened at different times. The water may have risen higher between readings. Smallest absolute error wins. The gauge values come from a later, reviewed archive. This is a historical exercise.</p>
+<p>Chart datum is a local reference level. Use each station’s scale on its own. The guess starts at the predicted maximum. Each step moves it by one centimetre.</p>
+<p id="tide-captures"></p>
+<p class="sources"><a id="tide-prediction">Saved prediction (.json.gz)</a> · <a id="tide-observation">Saved observations (.json.gz)</a> · <a href="https://github.com/jsdyer/sciencearcade/blob/main/scripts/field_tides.py">Matching method</a></p>
+</details>
+<p class="sources">Source · Canadian Hydrographic Service via <a id="tide-receipt">Tide Receipt</a>. Explore the latest saved predictions for this station.</p>
+</div>
+<aside class="chs-notice"><strong>This product is not to be used for navigation.</strong>
+<p>This product was made by or for Jeffrey Dyer and contains intellectual property (Data) of the Canadian Hydrographic Service of the Department of Fisheries and Oceans.</p>
+<p>The copyrights in the Data are and remain the property of His Majesty the King in Right of Canada and shall not be sold, licensed, leased, assigned or given to a third party.</p>
+<p>The incorporation of the Data in this product does not constitute an endorsement or an approval of this product by the Canadian Hydrographic Service, the Department of Fisheries and Oceans or His Majesty the King in Right of Canada.</p><a href="https://tides.gc.ca/en/licence-agreement">CHS licence agreement</a></aside>
 </section>
 <footer>By Jeffrey Dyer · <a href="https://github.com/jsdyer/sciencearcade/blob/main/scripts/field_lab.py">How these records were selected</a> · <a href="../#shelf">All experiments</a></footer></main></body></html>
