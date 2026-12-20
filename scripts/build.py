@@ -116,6 +116,8 @@ def build(root=ROOT):
         if common and marker not in page:
             raise ValueError("Add the common-use-links marker to the main page")
         page = page.replace(marker, f'<nav aria-label="Common uses">{links}</nav>' if common else "")
+        from planet_years import health
+        health(stage)
         generate(stage, page, tool, render_page)
         for entry in common:
             directory = stage / entry["slug"]

@@ -85,6 +85,13 @@ def generate(stage,page,tool,render):
     out.mkdir()
     (out/'index.html').write_text(render(template.read_text(),info,'../'))
     template.unlink()
+    from planet_years import reference
+    out = stage/'planet-years'
+    _, edition = reference(out)
+    info = dict(tool, title='Compare years on the eight planets', url=tool['url']+'planet-years/',
+                description='Choose an Earth time span, then compare complete orbits and partial years on each planet. See how two sources compare for year lengths.')
+    template = out/'index.html'
+    template.write_text(render(template.read_text().replace('PERIOD_EDITION', edition), info, '../'))
     shelf = dict.fromkeys([k for k,_ in FEATURED if k in by] + list(by))
     export = dict(schema="coolcode.science.v1", items=[feed_item(by[k]) for k in shelf])
     (stage / "feed.json").write_text(
@@ -107,6 +114,8 @@ def generate(stage,page,tool,render):
         chip,story=panel(prefix,d["slug"],stories)
         body=body.replace("CANADA_CHIP",chip).replace("CANADA_STORY",story)
         links=[(prefix+k+'/',by[k]['short']) for k in d['related']]
+        if slug in ('orbit','transit'):
+            links.insert(0,('../planet-years/', 'Compare the lengths of planetary years'))
         if slug == 'transit':
             links.insert(0,('../kepler/', 'Try this with real Kepler observations'))
         links.extend(('https://coolcode.ca/'+path,label) for path,label in CROSS.get(d['slug'],[]))
@@ -134,5 +143,5 @@ def generate(stage,page,tool,render):
         (out/'index.html').write_text(body)
     if tool['source'].startswith('https://github.com/jsdyer/'):
         base='https://coolcode.ca'+tool['url']
-        urls=[base,base+"canada/",base+"kepler/",base+"field-lab/"]+[base+k+'/' for k in by]
+        urls=[base,base+"canada/",base+"kepler/",base+"field-lab/",base+"planet-years/"]+[base+k+'/' for k in by]
         (stage/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+u+'</loc></url>' for u in urls)+'</urlset>')

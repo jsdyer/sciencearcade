@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}} · Science Arcade · CoolCode</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>{{VISIT_COUNTER}}</head>
+<body data-tool-id="{{TOOL_ID}}" data-edition="PERIOD_EDITION">
+<header><a href="../"><img width="30" height="30" src="../favicon.svg" alt="">Science Arcade</a><a href="https://coolcode.ca/">CoolCode.ca</a></header>
+<main>
+<div class="kicker">The orbit challenge</div>
+<h1>How long is a planet’s year?</h1>
+<p>One trip around the Sun makes a year. Try 30 Earth years. Which planets finish a lap? Which are still on their first?</p>
+{{COMMITMENTS}}
+<noscript>Enable JavaScript to compare orbits. The reference table is linked below.</noscript>
+<p id="loading" role="status">Reading the reference periods…</p>
+<section id="lab" hidden>
+ <div class="controls">
+   <label class="select">Outer track<select id="choice"></select></label>
+   <label for="years">Elapsed Earth years</label>
+   <input type="number" min="0" max="200" step="any" id="years" value="30" aria-describedby="hint">
+   <input type="range" min="0" max="200" step="0.1" value="30" id="slider" aria-label="Elapsed Earth years in tenths">
+   <div id="hint">Choose 0 to 200 years. Your input stays in this tab.</div>
+   <div class="shortcuts"><button data-years="1">1 year</button><button data-years="12">12 years</button><button data-years="30">30 years</button><button data-years="84">84 years</button></div>
+ </div>
+ <div class="dial">
+   <svg id="orbit" viewBox="0 0 300 300" role="img" aria-labelledby="orbit-label">
+    <title id="orbit-label">Progress around the Sun</title>
+    <defs>
+     <radialGradient id="sun" cx=".32" cy=".3" r=".8"><stop stop-color="#fff9c4"/><stop offset=".65" stop-color="#ffcd61"/><stop offset="1" stop-color="#ff913b"/></radialGradient>
+     <radialGradient id="halo"><stop stop-color="#ffe192" stop-opacity=".32"/><stop offset="1" stop-color="#ffb438" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g fill="none" stroke="#627393">
+     <circle cx="150" cy="150" r="79"/><circle cx="150" cy="150" r="120"/>
+     <path d="M150 14V86" stroke-dasharray="3 4"/>
+     <path d="M157 20Q184 22 207 36l-4-9m4 9-10 2" stroke="#b8c6db" stroke-width="1.5"/>
+    </g>
+    <g fill="none" stroke-width="6" stroke-linecap="round" transform="rotate(-90,150,150)">
+      <circle cx="150" cy="150" r="79" pathLength="1" stroke="#5ae6e6" id="earth-track"/>
+      <circle cx="150" cy="150" r="120" pathLength="1" stroke="#ffc37c" id="planet-track"/>
+    </g>
+    <circle cx="150" cy="150" r="61" fill="url(#halo)"/>
+    <circle cx="150" cy="150" r="28" fill="url(#sun)"/>
+    <circle id="earth-dot" cx="150" cy="71" r="8" fill="#5ae6e6" stroke="#101d38" stroke-width="2"/>
+    <circle id="planet-dot" cx="150" cy="30" r="10" fill="#ffc37c" stroke="#101d38" stroke-width="2"/>
+   </svg>
+   <p><span>Earth</span> · <strong id="planet-caption"></strong></p>
+   <small>Both start at the top. Each arc shows time through the current lap. Track sizes are illustrative.</small>
+ </div>
+ <div id="detail" aria-live="polite" aria-atomic="true">
+   <h2 id="planet"></h2>
+   <strong id="laps"></strong>
+   <p id="part"></p>
+   <p id="length"></p>
+   <small id="agreement"></small>
+ </div>
+</section>
+<section aria-labelledby="compare" id="choices" hidden>
+<h2 id="compare">Compare the planets</h2>
+<p>Choose a planet to put it on the outer track. The numbers include partial years and are rounded to three decimal places.</p>
+<div id="planets"></div>
+</section>
+<section class="data">
+<h2>Where the numbers come from</h2>
+<p>We use <a href="https://ssd.jpl.nasa.gov/planets/phys_par.html">NASA/JPL’s sidereal orbital periods</a> from the 1992 Explanatory Supplement to the Astronomical Almanac. Our <a href="periods.json">saved reference</a> was retrieved <span id="retrieved"></span>. A sidereal year measures one orbit relative to distant stars.</p>
+<p>Multiply elapsed Earth years by Earth’s period, then divide by the selected planet’s period. We use <a href="https://ssd.jpl.nasa.gov/astro_par.html">365.25 days per Julian year</a> to convert the table to days. The dial assumes steady progress and a shared start. It cannot show actual sky positions or predict calendar dates.</p>
+<h3>Weekly cross-check</h3>
+<p>We compare each period in days with <a href="https://api.le-systeme-solaire.net/en/">Solar System OpenData</a>. Different reference editions and rounding can give slightly different figures. Only the comparison result is saved. All calculations use the JPL table.</p>
+<p id="status" role="status">Reading the last check…</p>
+<a href="check.json">View the saved check</a>
+</section>
+<footer><a href="../orbit/">Change an orbit</a><a href="../kepler/">Find a real transit</a><a href="{{SOURCE_URL}}">GitHub</a>{{ISSUE_LINK}}</footer>
+</main></body></html>

@@ -22,6 +22,25 @@ with sync_playwright() as p:
             if page.get_attribute('#more-controls','aria-expanded')=='false':
                 page.click('#more-controls')
         page.goto(base)
+        page.click('a[href="./planet-years/"]')
+        page.wait_for_selector('#lab')
+        assert page.locator('#planets button').count() >= 8
+        assert page.inner_text('#laps') == '0 complete orbits'
+        page.click('[data-years="84"]')
+        assert '99.9%' in page.inner_text('#part')
+        page.select_option('#choice','Earth')
+        assert page.inner_text('#laps') == '84 complete orbits'
+        page.click('[data-years="1"]')
+        page.locator('#planets button').filter(has_text='Mercury').click()
+        assert page.inner_text('#laps') == '4 complete orbits'
+        page.fill('#years', '201')
+        assert not page.is_visible('#detail')
+        page.fill('#years', '12')
+        page.locator('#planets button').filter(has_text='Jupiter').click()
+        assert page.inner_text('#laps') == '1 complete orbit'
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        page.screenshot(path=str(shots/f'years-{width}.png'),full_page=True)
+        page.goto(base)
         page.click('a[href="./field-lab/"]')
         page.click('#knee')
         assert '55%' in page.inner_text('#boneResult')

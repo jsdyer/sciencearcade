@@ -4,13 +4,21 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '41 8 * * 2'
+concurrency:
+  group: sciencearcade-${{ github.ref }}
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
   build:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
+      check_failed: ${{ steps.planets.outputs.failed }}
       publish: ${{ steps.identity.outputs.publish }}
     steps:
       - uses: actions/checkout@v7
@@ -26,6 +34,12 @@ jobs:
         run: node --test tests/*.test.mjs
       - name: Test the builder
         run: python3 -m unittest discover -s tests -v
+      - name: Check planet years against Solar System OpenData
+        id: planets
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'jsdyer/sciencearcade'
+        env:
+          SOLAR_SYSTEM_API_KEY: ${{ secrets.SOLAR_SYSTEM_API_KEY }}
+        run: python3 scripts/planet_years.py
       - name: Build the static application
         run: python3 scripts/build.py
       - name: Check whether the tool has been initialized
@@ -60,6 +74,16 @@ jobs:
           path: dist/
           include-hidden-files: true
           retention-days: 7
+      - name: Save only the validated period check
+        if: steps.planets.outcome == 'success' && steps.identity.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- web/planet-years/check.json
+          git commit -m 'Record the Solar System OpenData period check' -- web/planet-years/check.json
+          git -c 'credential.https://github.com.helper=!gh auth git-credential' push origin HEAD:main
       - name: Package Pages site
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && steps.identity.outputs.publish == 'true'
         uses: actions/upload-pages-artifact@v5
@@ -82,3 +106,14 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v5
         id: publish
+
+  period-health:
+    needs: [build, deploy]
+    if: needs.build.outputs.check_failed == 'true'
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Flag access or period discrepancies after publishing the dated warning
+        run: |
+          echo "::error::Check the latest comparison at https://coolcode.ca/sciencearcade/planet-years/ and credential status in CoolCode Admin."
+          exit 1

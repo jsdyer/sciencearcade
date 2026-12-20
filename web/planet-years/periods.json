@@ -1,0 +1,15 @@
+{
+  "source": "https://ssd.jpl.nasa.gov/planets/phys_par.html",
+  "reference": "Explanatory Supplement to the Astronomical Almanac, 1992, via NASA/JPL",
+  "retrieved": "2026-12-19",
+  "periodYears": {
+    "Mercury": 0.2408467,
+    "Venus": 0.61519726,
+    "Earth": 1.0000174,
+    "Mars": 1.8808476,
+    "Jupiter": 11.862615,
+    "Saturn": 29.447498,
+    "Uranus": 84.016846,
+    "Neptune": 164.79132
+  }
+}

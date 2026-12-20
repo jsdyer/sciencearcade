@@ -73,7 +73,13 @@
     "Tide Receipt",
     "Vancouver",
     "Saint John",
-    "water level"
+    "water level",
+    "planet years",
+    "orbital periods",
+    "Solar System OpenData",
+    "NASA JPL",
+    "Uranus",
+    "planetary years"
   ],
   "icon": "activity",
   "url": "/sciencearcade/",
@@ -82,6 +88,7 @@
   "access": "browser",
   "data_info": {
     "mode": "reference",
-    "detail": "Simulations and saved data from Kepler, the NASA Exoplanet Archive, SPARC, NASA spaceflight research, aniMotum, Québec SIGÉOM and Canadian Hydrographic Service tide gauges."
+    "detail": "Simulations and saved data from NASA/JPL, Kepler, the NASA Exoplanet Archive, SPARC, NASA spaceflight research, aniMotum, Québec SIGÉOM and Canadian Hydrographic Service tide gauges. Planet years are cross-checked with Solar System OpenData.",
+    "cadence": "Weekly comparison of planetary periods. Reference data and historical challenges are reviewed separately."
   }
 }
