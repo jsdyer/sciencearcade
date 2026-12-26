@@ -1,0 +1,29 @@
+{
+  "id": "labnextdoor",
+  "title": "Lab Next Door",
+  "description": "Explore four Canadian research instruments. Try a measurement, meet the facility behind it and follow a real study or a visitor programme.",
+  "category": "field-kit",
+  "tags": [
+    "science",
+    "laboratories",
+    "research",
+    "tours",
+    "Canada",
+    "TRIUMF",
+    "Saskatoon",
+    "wind",
+    "tunnel",
+    "glider",
+    "physics",
+    "schools"
+  ],
+  "icon": "chart-no-axes-combined",
+  "url": "/sciencearcade/labnextdoor/",
+  "source": "https://github.com/jsdyer/sciencearcade/tree/main/merged/labnextdoor",
+  "hosting": "project",
+  "access": "browser",
+  "data_info": {
+    "mode": "reference",
+    "detail": "Reviewed facility descriptions, research reports and visitor information. Teaching diagrams use illustrative inputs."
+  }
+}

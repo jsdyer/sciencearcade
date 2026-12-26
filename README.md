@@ -4,11 +4,12 @@
 
 <!-- coolcode:guide -->
 Try Predict a third dip. The first two dips show how often a planet passes in front of its star. Mark when you think it crossed again, then reveal what Kepler saw. Try that planet’s size in the transit simulator or compare published orbit measurements in Planet Papers.
-Each of the 28 experiments starts with one question and a hint about where to look. At the end, try the idea in a different situation. Either answer gives an explanation and you can change your mind. A short reading under the picture explains the result. Jump between any two steps to compare them. The third step explains what you saw. Select Try the controls yourself to open the full experiment. Start with the three-step guide on each picture. The big button changes the experiment and explains what to watch. Back lets you compare. Open the word guide for unfamiliar terms or hide the guide to use the full controls. Try Two clocks first.
+Each of the 28 guided simulations starts with one question and a hint about where to look. At the end, try the idea in a different situation. Either answer gives an explanation and you can change your mind. A short reading under the picture explains the result. Jump between any two steps to compare them. The third step explains what you saw. Select Try the controls yourself to open the full experiment. Start with the three-step guide on each picture. The big button changes the experiment and explains what to watch. Back lets you compare. Open the word guide for unfamiliar terms or hide the guide to use the full controls. Try Two clocks first.
 Try quantum tunnelling, fly near light speed or listen to two black holes spiral together. Fit a halo to real measurements from 175 galaxies. Switch on a listener in the BB84 photon exchange. Use Hold for comparison, change a setting, then Swap setups to see what moved. Comparisons last until you leave the page.
 Build a three-qubit circuit. Add a gate, replay each step and compare a hundred simulated measurements with the exact odds. Try correcting a bit flip, teleporting a state or stopping a quantum search at its first peak. Take the Canadian tour from BlackBerry and Stephen Hawking in Waterloo to the missing solar neutrinos in Sudbury. Try matching a black hole to the temperature of the microwave sky. Search by city, scientist or subject. Each challenge updates as you move the sliders. Drag directly on the lens, transit, black hole temperature or neutrino diagram. Use the small step buttons for precision, ask for a hint or reveal a working setup. Guess five gives you a daily round. Copy a setup to share your settings.
 In the field lab, choose Tide challenge. Look at two days of gauge readings, move the dotted line to your guess for the highest hourly reading on day 3, then reveal the result. Try Vancouver and Saint John to see how differently two stations can behave.
 Open Compare planet years. Give Uranus 84 Earth years. Find out whether it has finished its first orbit and how long the remaining fraction takes.
+Choose Canadian labs. Keep a wind tunnel reading at 50 km/h, double the speed and compare the simulated drag. Check how researchers tested a truck, then read about facility access. The illustrated settings are hypothetical.
 <!-- /coolcode:guide -->
 
 The [quantum computer](https://coolcode.ca/sciencearcade/quantum-computer/) simulates three ideal qubits in ABC order with up to 16 gates. Shots are independent final measurements. Counts stay in memory and clear when the setup changes. The state inspector shows complex amplitudes, which would require additional measurements to infer on real hardware. The linked error model assumes independent bit flips. The teleportation model shows conditional states. Grover search uses one marked item. No hardware or account is required.
@@ -52,7 +53,24 @@ The Tuesday 08:41 UTC workflow queries [Solar System OpenData](https://api.le-sy
 
 Only dated outcomes, an edition fingerprint and agreement flags enter [check.json](https://coolcode.ca/sciencearcade/planet-years/check.json). [API health](https://coolcode.ca/sciencearcade/api-health.json) reports source access separately from scientific agreement. The provider table is never saved, served to a browser or used as an automatic replacement for JPL values.
 
+## Canadian labs
+
+[Lab Next Door](https://coolcode.ca/sciencearcade/labnextdoor/) joins the search shelf and the Canadian tour. Each illustration lets you compare readings and follow the real study, facility and visitor links. The labels identify hypothetical inputs. The studies supply the evidence. The [original source](https://github.com/jsdyer/labnextdoor/tree/f0bad8b4bb23edaa15209d482b46a5a31073bcf8) and the [bundled collection](merged/labnextdoor/) share the same reviewed data.
+
+| Try an instrument | Check against the source |
+| --- | --- |
+| [Ottawa wind tunnel](https://coolcode.ca/sciencearcade/labnextdoor/wind/) | Compare simulated drag with the test assumptions behind the fuel estimate. |
+| [Saskatoon X-ray imaging](https://coolcode.ca/sciencearcade/labnextdoor/plate/) | Reveal an invented portrait. Trace the tarnish research at Canadian Light Source and the recovery scans at Cornell. |
+| [Halifax Wave Glider](https://coolcode.ca/sciencearcade/labnextdoor/glider/) | Move the receiver out of range and read the Cape Breton mission report. |
+| [Vancouver muon counters](https://coolcode.ca/sciencearcade/labnextdoor/muon/) | Change the split between simulated detectors and read the TRIUMF study. |
+
+Copy view link saves the selected case, current value and optional retained reading in the fragment. [Earlier links](https://coolcode.ca/sciencearcade/labnextdoor/#case=glider&value=100&kept=-150) work on the collection page. Saving an exhibit stores its ID with existing Science Arcade favourites in this browser. Slider settings and comparisons stay in memory until you leave or share them. These four exhibits are separate from the 28 guided simulation records in the science feed.
+
 ## Expand or customize
+
+For a Canadian laboratory, edit `merged/labnextdoor/web/data/labs.json`. Keep existing IDs and source links. Follow the [instrument guide](merged/labnextdoor/README.md) to add the illustration, calculation and tests. Each case generates its own route, artwork, searchable shelf entry, tour stop and sitemap entry. Review access information and the source date manually. The bundle requires no credentials or new scheduled fetches.
+
+Run `node --test tests/*.test.mjs merged/labnextdoor/tests/*.test.mjs`, `python3 -m unittest discover -s tests -v` and `python3 -m unittest discover -s merged/labnextdoor/tests -v`. Build with `python3 scripts/build.py` and run both `python3 tests/browser_smoke.py` and `python3 merged/labnextdoor/tests/browser_smoke.py`. Push the reviewed changes to Science Arcade main. Verify the case links, source file and sitemap after the combined Pages release.
 
 To change the period reference, edit `web/planet-years/periods.json` with JPL sidereal years and the retrieval date, retain Earth and use exact English names supported by the comparison source. Update the page’s source note and the illustration order. For a new reference edition remove the previous `web/planet-years/check.json` from the current tree, keeping the older edition and its checks in Git history. The build rejects a comparison linked to a different edition. The ordinary offline build needs no key. Set the raw token as the `SOLAR_SYSTEM_API_KEY` repository Actions secret. Reviewed main pushes and the weekly run perform the check. For an immediate recheck use **Actions → Browser tool · Check and publish → Run workflow** on main. Verify the resulting period check and API health links after the build and publication steps below.
 
@@ -83,7 +101,7 @@ Run Node 22+ and Python 3.11+. Run `node --test tests/*.test.mjs`, `python3 -m u
 ### Starting with the picture
 
 Try Predict a third dip. The first two dips show how often a planet passes in front of its star. Mark when you think it crossed again, then reveal what Kepler saw. Try that planet’s size in the transit simulator or compare published orbit measurements in Planet Papers.
-Each of the 28 experiments opens with an everyday question and three guided changes. The last step explains what happened. **Try the controls yourself** opens the sliders, challenges and extra readings without changing the picture. A shared setup opens with all controls visible. The maths, sources, Canadian connections and model limits remain available below. Keep the questions and takeaways in web/basics.mjs in step with the examples in web/walkthroughs.mjs.
+Each of the 28 guided simulations opens with an everyday question and three guided changes. The last step explains what happened. **Try the controls yourself** opens the sliders, challenges and extra readings without changing the picture. A shared setup opens with all controls visible. The maths, sources, Canadian connections and model limits remain available below. Keep the questions and takeaways in web/basics.mjs in step with the examples in web/walkthroughs.mjs.
 
 Guided readings in web/readings.mjs describe only the fixed examples in web/walkthroughs.mjs. Check all three captions against the model when changing a preset. Custom settings use the calculated caption. In the Bell game the four independent, equally likely card pairs give a win probability of one half plus the signed CHSH sum divided by eight. The sum is nonnegative in these examples.
 

@@ -22,6 +22,47 @@ with sync_playwright() as p:
             if page.get_attribute('#more-controls','aria-expanded')=='false':
                 page.click('#more-controls')
         page.goto(base)
+        page.click("#labs")
+        labs = page.locator("#cards [data-lab]:visible")
+        assert labs.count() == 4
+        assert "4 of " in page.inner_text("#count")
+        for link in labs.evaluate_all("cards => cards.map(c => c.href)"):
+            case = link.rstrip("/").split("/")[-1]
+            page.goto(link)
+            page.wait_for_selector("#work")
+            assert page.get_attribute("body", "data-tool-id") == "labnextdoor"
+            assert page.get_attribute("#tabs [aria-pressed=true]", "data-id") == case
+            assert page.inner_text("#access") and page.inner_text("#finding")
+            assert "hypothetical" in page.inner_text(".frame .tag").lower()
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            page.click("#keep")
+            page.locator("#value").press("End")
+            page.click("#share")
+            assert "case=" + case in page.url and "kept=" in page.url
+            comparison = page.inner_text("#difference")
+            page.reload()
+            page.wait_for_selector("#difference")
+            assert page.inner_text("#difference") == comparison
+        page.goto(base + "labnextdoor/?source=saved#case=glider&value=100&kept=-150")
+        page.wait_for_selector("#work")
+        assert "Halifax" in page.text_content("#home") and "Kept at -150" in page.inner_text("#difference")
+        assert page.input_value("#value") == "100"
+        page.click("#favorite")
+        page.click("#arcade")
+        page.click("#saved")
+        assert page.is_visible("#card-lab-glider")
+        page.click("#clear")
+        page.fill("#find", "TRIUMF")
+        page.click("#card-lab-muon")
+        page.wait_for_selector("#work")
+        assert "TRIUMF" in page.text_content("#home")
+        page.click("[data-id=plate]")
+        page.click("#share")
+        assert "/labnextdoor/plate/#case=plate" in page.url
+        page.reload()
+        page.wait_for_selector("#work")
+        assert "Cornell" in page.inner_text("#finding")
+        page.goto(base)
         page.click('a[href="./planet-years/"]')
         page.wait_for_selector('#lab')
         assert page.locator('#planets button').count() >= 8
@@ -150,7 +191,7 @@ with sync_playwright() as p:
         page.click('#save')
         page.reload()
         page.wait_for_selector('#save[aria-pressed=true]')
-        paths=page.locator('.card').evaluate_all('els=>els.map(e=>e.href)')
+        paths=page.locator('.card:not([data-lab])').evaluate_all('els=>els.map(e=>e.href)')
         for path in paths:
             page.goto(path)
             page.wait_for_selector('#walk-next')
@@ -220,6 +261,8 @@ with sync_playwright() as p:
         page.fill('#where','Montreal')
         assert page.locator('.stop:visible').count()>=2
         page.fill('#where','Halifax')
+        assert page.locator('.stop:visible[href*="labnextdoor/glider/"]').count() == 1
+        page.fill('#where','Halifax neutrinos')
         page.click('#any')
         full()
         page.wait_for_selector('#k0')

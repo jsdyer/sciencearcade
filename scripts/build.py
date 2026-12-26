@@ -9,6 +9,7 @@ import tempfile
 from urllib.parse import urlsplit
 
 from experiments import generate
+from laboratories import publish as publish_labs
 from navigation import finish_navigation
 from search_metadata import add_search_metadata
 
@@ -118,7 +119,8 @@ def build(root=ROOT):
         page = page.replace(marker, f'<nav aria-label="Common uses">{links}</nav>' if common else "")
         from planet_years import health
         health(stage)
-        generate(stage, page, tool, render_page)
+        labs = publish_labs(root, stage)
+        generate(stage, page, tool, render_page, labs)
         for entry in common:
             directory = stage / entry["slug"]
             if directory.exists():

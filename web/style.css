@@ -1561,3 +1561,10 @@ dialog #quiz-options a {
 .walk .check-idea button{margin:.25rem .35rem .25rem 0;min-height:44px;height:auto;white-space:normal;background:white;color:#103936;border:1px solid #27766d}
 .walk .check-idea button[aria-pressed=true]{background:#103936;color:white;box-shadow:0 0 0 2px #fff8da,0 0 0 4px #103936}
 .check-idea p:empty{margin:0}
+
+#labs {padding:.25em .6em;color:var(--mint);background:#292451;border:1px solid #7569b2}
+.card[data-lab] p {margin:.6rem 0 0;padding:0 18px;color:#cdc9ee}
+.card[data-lab] img,.stop[data-kind="Research instrument"] img {
+  background:radial-gradient(ellipse at 45% 30%,#292652,#11112b);
+  object-fit:contain;
+}

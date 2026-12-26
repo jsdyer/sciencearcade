@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+from html import escape
 import re
 import shutil
 import sys
@@ -17,6 +18,8 @@ class BuildTests(unittest.TestCase):
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
         shutil.copytree(ROOT / "web", self.root / "web")
+        shutil.copytree(ROOT / "merged", self.root / "merged",
+                        ignore=shutil.ignore_patterns("dist", "browser-checks", "__pycache__"))
         shutil.copyfile(ROOT / "tool.json", self.root / "tool.json")
         shutil.copyfile(ROOT / "README.md", self.root / "README.md")
 
@@ -35,6 +38,33 @@ class BuildTests(unittest.TestCase):
         links = [loc.text for loc in sitemap.findall(".//{*}loc")]
         self.assertIn(base + "field-lab/", links)
         self.assertCountEqual(links, expected)
+
+    def test_laboratories_share_data_and_keep_independent_metrics(self):
+        build(self.root)
+        top = self.root / "dist"
+        labs = top / "labnextdoor"
+        source = self.root / "merged/labnextdoor/web/data/labs.json"
+        self.assertEqual((labs / "data/labs.json").read_bytes(), source.read_bytes())
+        data = json.loads(source.read_text())
+        root = (top / "index.html").read_text()
+        tour = (top / "canada/index.html").read_text()
+        self.assertIn('data-tool-id="sciencearcade"', root)
+        self.assertIn('data-tool-id="labnextdoor"', (labs / "index.html").read_text())
+        for item in data["cases"]:
+            slug = item["id"]
+            self.assertIn(f'href="./labnextdoor/{slug}/"', root)
+            self.assertIn(f'href="../labnextdoor/{slug}/"', tour)
+            page = (labs / slug / "index.html").read_text()
+            self.assertIn(f'data-exhibit="{slug}"', page)
+            self.assertIn('data-tool-id="labnextdoor"', page)
+            self.assertIn(f'rel="canonical" href="https://coolcode.ca/sciencearcade/labnextdoor/{slug}/"', page)
+            self.assertIn('href="../data/labs.json"', page)
+            self.assertIn('href="../../#shelf"', page)
+            self.assertEqual(page.count("/assets/tool-metrics.js"), 1)
+            self.assertEqual(page.count("data-coolcode-commitments"), 1)
+            self.assertIn(escape(item["access"]), page)
+            self.assertIn(escape(item["finding"]), page)
+            ElementTree.parse(labs / "pictures" / (slug + ".svg"))
 
     def test_feed_follows_the_published_models(self):
         build(self.root)

@@ -1,7 +1,7 @@
 {
   "id": "sciencearcade",
   "title": "Science Arcade",
-  "description": "Try 28 science experiments and four field challenges. Predict Canadian tides, find a planet, follow a seal or compare Québec rocks.",
+  "description": "Try 28 guided simulations, four Canadian research instruments and four field challenges. Test a wind tunnel or track a seal.",
   "category": "field-kit",
   "tags": [
     "physics",
@@ -79,7 +79,17 @@
     "Solar System OpenData",
     "NASA JPL",
     "Uranus",
-    "planetary years"
+    "planetary years",
+    "Lab Next Door",
+    "Canadian laboratories",
+    "research tours",
+    "TRIUMF",
+    "wind tunnel",
+    "Saskatoon",
+    "synchrotron",
+    "Ocean Tracking Network",
+    "snow crab",
+    "muon"
   ],
   "icon": "activity",
   "url": "/sciencearcade/",
@@ -88,7 +98,7 @@
   "access": "browser",
   "data_info": {
     "mode": "reference",
-    "detail": "Simulations and saved data from NASA/JPL, Kepler, the NASA Exoplanet Archive, SPARC, NASA spaceflight research, aniMotum, Québec SIGÉOM and Canadian Hydrographic Service tide gauges. Planet years are cross-checked with Solar System OpenData.",
+    "detail": "Simulations, Canadian facility and visitor guides, published studies and saved data from NASA/JPL, Kepler, the NASA Exoplanet Archive, SPARC, NASA spaceflight research, aniMotum, Québec SIGÉOM and Canadian Hydrographic Service tide gauges. Planet years are cross-checked with Solar System OpenData.",
     "cadence": "Weekly comparison of planetary periods. Reference data and historical challenges are reviewed separately."
   }
 }

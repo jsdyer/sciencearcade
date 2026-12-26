@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en-CA" data-theme="custom">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="{{DESCRIPTION}}" />
+    <meta name="referrer" content="no-referrer" />
+    <title>
+      Canadian research facilities, experiments and tours | Lab Next Door ·
+      CoolCode
+    </title>
+    <link rel="icon" href="{{ASSET_PREFIX}}mark.svg" />
+    <link rel="stylesheet" href="{{ASSET_PREFIX}}common.css" />
+    <link rel="stylesheet" href="{{ASSET_PREFIX}}style.css" />
+    <script type="module" src="{{ASSET_PREFIX}}app.mjs"></script>
+    {{VISIT_COUNTER}}
+  </head>
+  <body data-tool-id="{{TOOL_ID}}" data-exhibit="">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a href="https://coolcode.ca/"
+        ><img src="{{ASSET_PREFIX}}mark.svg" width="34" height="34" alt="" />CoolCode.ca</a
+      >
+      <nav>
+        <a id="arcade" href="{{ASSET_PREFIX}}../#shelf">← Science Arcade</a>
+        <a href="#sources">Sources &amp; method</a
+        ><a href="{{SOURCE_URL}}">GitHub</a>{{ISSUE_LINK}}
+      </nav>
+    </header>
+    <main id="main">
+      <div class="intro">
+        <div class="ticket">
+          <div class="kicker">Canadian science &nbsp; / &nbsp; Virtual exhibits</div>
+          <h1>{{TITLE}}</h1>
+          <p>{{DESCRIPTION}}</p>
+          {{COMMITMENTS}}
+        </div>
+        <img class="collision" src="{{ASSET_PREFIX}}collision.svg" alt="" width="520" height="272" />
+      </div>
+      <p id="loading" role="status">Opening the collection…</p>
+      <noscript
+        >Enable JavaScript to explore the data or follow the source links
+        below. <!-- case-evidence --></noscript
+      >
+      <div id="work" hidden>
+        <div id="tabs" class="tabs" role="group" aria-label="Pick an experiment"></div>
+        <section id="experiment" class="panel">
+          <p id="home" class="kicker"></p>
+          <h2 id="question"></h2>
+          <div class="split bench">
+            <div class="dials">
+              <label for="value" id="knob"></label>
+              <input type="range" id="value" />
+              <div class="row" id="presets"></div>
+              <p class="model-label">Hypothetical reading</p>
+              <p class="big" id="answer" aria-live="polite"></p>
+              <div class="row" id="capture">
+                <button type="button" id="keep">Keep this reading</button>
+                <button type="button" id="clear" hidden>Clear</button>
+              </div>
+              <p id="difference" role="status" hidden></p>
+            </div>
+            <figure class="frame">
+              <div class="tag">Simulated reading · hypothetical inputs</div>
+              <svg viewBox="0 0 500 310" id="diagram" aria-hidden="true"></svg>
+              <figcaption id="caption"></figcaption>
+            </figure>
+            <div class="explain">
+              <p class="challenge" id="try"></p>
+              <h3 id="name"></h3>
+              <p id="signal"></p>
+              <details>
+                <summary>Work through the maths</summary>
+                <p id="math"></p>
+              </details>
+            </div>
+          </div>
+        </section>
+        <div class="actions">
+          <button id="share">Copy view link</button>
+          <button id="favorite" aria-pressed="false">Save favourite</button>
+          <button id="print">Print</button>
+          <span id="shared" role="status"></span>
+        </div>
+        <section class="split gap">
+          <article class="panel">
+            <h2>What researchers found</h2>
+            <p id="finding"></p>
+            <div id="refs" class="links"></div>
+          </article>
+          <article class="panel">
+            <h2>Can I visit or use it?</h2>
+            <p id="access"></p>
+            <div id="visit" class="links"></div>
+            <h3 class="gap">Ask on a tour</h3>
+            <p id="ask"></p>
+          </article>
+        </section>
+      </div>
+      <!-- common-use-links -->
+      <section id="sources">
+        <h2>Sources and method</h2>
+        <p id="review"></p>
+        <p>
+          Each example separates the measured signal, the published finding and
+          a simplified exercise. CoolCode drew these diagrams with invented
+          inputs. They are schematic and may exaggerate distances. The published
+          studies and facility pages give the actual methods and limitations.
+        </p>
+        <p>
+          When a paper has a verified DOI here, Research Ledger can open its
+          saved record or prepare a Crossref lookup. Choose Search Crossref
+          there if prompted. Check current access with each facility before
+          travelling. None of these institutions sponsors CoolCode.
+        </p>
+        <a href="{{ASSET_PREFIX}}data/labs.json">Download the cases and sources</a>
+        <p>
+          CoolCode counts aggregate visits. Favourites stay in this browser. Searches and calculations run in
+          this browser. Following a source link opens that publisher’s site.
+        </p>
+        <nav class="row gap" aria-label="Related tools">
+          <a href="/measuredhere/">Measured Here</a
+          ><a href="/researchledger/">Research Ledger</a
+          ><a href="/researchgrants/">Research Grants</a
+          ><a href="/topics/how-canada-works/">How Canada Works</a>
+        </nav>
+      </section>
+    </main>
+    <footer>
+      By Jeffrey Dyer · <a href="https://coolcode.ca/">CoolCode.ca</a
+      ><a href="{{SOURCE_URL}}/web/data">Download data</a>
+    </footer>
+  </body>
+</html>

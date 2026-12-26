@@ -60,7 +60,7 @@ def panel(prefix, slug, stories):
     <a href="{prefix}{setup_path(following, stories[following])}">Next stop · {escape(stories[following]['place'])} →</a></div></section>"""
 
 
-def tour(stage, tool, catalogue, stories, render):
+def tour(stage, tool, catalogue, stories, render, labs):
     cards = []
     for slug, row in stories.items():
         d = catalogue[slug]
@@ -71,7 +71,7 @@ def tour(stage, tool, catalogue, stories, render):
         <p>{escape(row['kind'])} · {escape(d['short'])}</p>
         <span class="playlink">Try the experiment →</span></a>""")
     template = stage / 'tour.html'
-    page = template.read_text().replace('CANADIAN_STOPS', ''.join(cards))
+    page = template.read_text().replace('CANADIAN_STOPS', ''.join(cards) + labs)
     template.unlink()
     out = stage / 'canada'
     out.mkdir()

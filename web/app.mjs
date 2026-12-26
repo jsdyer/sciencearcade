@@ -15,9 +15,16 @@ let saved = new Set(),
   values = state(d, new URLSearchParams(location.hash.slice(1)).get("v")),
   timer = null,
   tick = 0;
-try {
-  saved = new Set(JSON.parse(localStorage.getItem(key) || "[]"));
-} catch {}
+function readSaved() {
+  try {
+    saved = new Set(JSON.parse(localStorage.getItem(key) || "[]"));
+  } catch {}
+}
+readSaved();
+window.addEventListener("pageshow", () => { readSaved(); filter(); });
+window.addEventListener("storage", event => {
+  if (event.key === key) { readSaved(); filter(); }
+});
 const anchor = (title, target) => {
   let a = document.createElement("a");
   a.textContent = title;
@@ -351,13 +358,25 @@ $("share").onclick = async () => {
     input.select();
   }
 };
+// The laboratory exhibits share search and favourites. Guided challenges
+// still use their own controls, checkpoints and daily sequence.
+const laboratoryCards = Array.from(document.querySelectorAll("#cards [data-lab]"), card => ({
+  slug: "lab-" + card.dataset.lab,
+  title: card.querySelector("h3").textContent,
+  short: card.dataset.instrument,
+  tags: card.dataset.lab,
+  field: "Canadian labs",
+  kind: "Teaching model",
+  hook: "Simulated measurement",
+}));
+const shelf = [...demos, ...laboratoryCards];
 function filter() {
   $("save").textContent = saved.has(d.slug) ? "★ Saved" : "☆ Save favourite";
   $("save").setAttribute("aria-pressed", String(saved.has(d.slug)));
   const fold = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
   const words = fold($("find").value).trim().split(/\s+/);
   let count = 0;
-  demos.forEach((x) => {
+  shelf.forEach((x) => {
     const show =
       (!$("field").value || x.field === $("field").value) &&
       (!$("kind").value || x.kind === $("kind").value) &&
@@ -383,7 +402,7 @@ function filter() {
   $("count").textContent =
     count +
     " of " +
-    demos.length +
+    shelf.length +
     " experiments" +
     (count ? "" : " · Try clearing the filters.");
 }
@@ -397,9 +416,16 @@ $("save").onclick = () => {
   filter();
 };
 for (const id of ["field", "kind"])
-  for (const v of [...new Set(demos.map((x) => x[id]))].sort())
+  for (const v of [...new Set(shelf.map((x) => x[id]))].sort())
     $(id).add(new Option(v, v));
 for (const id of ["find", "field", "kind"]) $(id).oninput = filter;
+$("labs").onclick = () => {
+  $("find").value = $("kind").value = "";
+  $("field").value = "Canadian labs";
+  $("saved").setAttribute("aria-pressed", "false");
+  filter();
+  $("cards").querySelector("[data-lab]")?.focus();
+};
 $("saved").onclick = () => {
   $("saved").setAttribute(
     "aria-pressed",
