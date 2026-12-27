@@ -1,0 +1,46 @@
+{
+  "id": "chirproom",
+  "title": "Chirp Room",
+  "description": "Hear two black hole mergers. Test your ear against real detector noise and a simulation, then explore Canada’s role in the discovery.",
+  "category": "field-kit",
+  "tags": [
+    "LIGO",
+    "gravitational waves",
+    "audio",
+    "black holes",
+    "spectrogram",
+    "GW150914",
+    "GW170814",
+    "Virgo",
+    "Canada",
+    "University of Toronto",
+    "numerical relativity",
+    "listening challenge",
+    "chirp quiz"
+  ],
+  "icon": "activity",
+  "url": "/sciencearcade/chirproom/",
+  "source": "https://github.com/jsdyer/sciencearcade/tree/main/merged/chirproom",
+  "hosting": "project",
+  "access": "browser",
+  "data_info": {
+    "mode": "snapshot",
+    "detail": "GWOSC supplies calibrated strain from LIGO and Virgo. The monthly check covers the 2015 pair. The separate 2017 comparison uses three fixed recordings.",
+    "cadence": "Monthly",
+    "probes": [
+      {
+        "label": "Data retrieved",
+        "url": "https://coolcode.ca/sciencearcade/chirproom/data/edition.json",
+        "path": [
+          "retrieved"
+        ],
+        "count_at": {
+          "path": [
+            "count"
+          ],
+          "unit": "detector records"
+        }
+      }
+    ]
+  }
+}

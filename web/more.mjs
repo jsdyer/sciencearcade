@@ -209,7 +209,7 @@ const chirp = {
   kind: model,
   title: "What does a pair of black holes sound like?",
   hook: "Turn a gravitational wave into a tone. Listen to two light black holes, then make them heavier. Watch how little time they spend in the same frequency range.",
-  tags: "Einstein general relativity gravitational waves binary inspiral merger LIGO frequency chirp mass audio sound",
+  tags: "Einstein general relativity gravitational waves binary inspiral merger LIGO Virgo frequency chirp mass audio sound Chirp Room GW150914 GW170814 detector listening challenge spectrogram Toronto",
   controls: [
     ["First black hole", 5, 40, 1, 10, (x) => x + " Suns"],
     ["Second black hole", 5, 40, 1, 10, (x) => x + " Suns"],

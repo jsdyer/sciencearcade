@@ -10,6 +10,7 @@ Build a three-qubit circuit. Add a gate, replay each step and compare a hundred 
 In the field lab, choose Tide challenge. Look at two days of gauge readings, move the dotted line to your guess for the highest hourly reading on day 3, then reveal the result. Try Vancouver and Saint John to see how differently two stations can behave.
 Open Compare planet years. Give Uranus 84 Earth years. Find out whether it has finished its first orbit and how long the remaining fraction takes.
 Choose Canadian labs. Keep a wind tunnel reading at 50 km/h, double the speed and compare the simulated drag. Check how researchers tested a truck, then read about facility access. The illustrated settings are hypothetical.
+Open the black hole chirp lesson. Listen to the simulation, switch to LIGO and compare the merger with an earlier signal. Choose Inspect this recording for a pitch map or try the blind listening challenge.
 <!-- /coolcode:guide -->
 
 The [quantum computer](https://coolcode.ca/sciencearcade/quantum-computer/) simulates three ideal qubits in ABC order with up to 16 gates. Shots are independent final measurements. Counts stay in memory and clear when the setup changes. The state inspector shows complex amplitudes, which would require additional measurements to infer on real hardware. The linked error model assumes independent bit flips. The teleportation model shows conditional states. Grover search uses one marked item. No hardware or account is required.
@@ -26,7 +27,15 @@ The daily selection and the first five prediction questions change at midnight U
 
 To reproduce the extract, download MassModels_Lelli2016c.mrt from that release and run `python scripts/import_sparc.py /path/to/MassModels_Lelli2016c.mrt`. The importer checks the exact digest. Preserve the order of galaxy IDs in shared links if adding a later edition. Verify the source, column definitions and units again before changing the digest.
 
-[Black hole chirps](https://coolcode.ca/sciencearcade/chirp/) use synthesized audio only after a click. No microphone or audio upload is involved. Held comparisons keep settings and the previous caption in memory. Swapping restores controls and recalculates the diagram. Random trials, sound playback and comparison history are excluded from shared links. BB84 batches are deliberately reproducible public teaching examples.
+The [black hole chirp lesson](https://coolcode.ca/sciencearcade/chirp/) offers a simulation and two measured excerpts. Press play to create audio. No microphone or audio upload is involved. Held comparisons keep settings and the previous caption in memory. Swapping restores controls and recalculates the diagram. Random trials, sound playback and comparison history are excluded from shared links. BB84 batches are deliberately reproducible public teaching examples.
+
+## Hear a real merger
+
+The [chirp lesson](https://coolcode.ca/sciencearcade/chirp/) starts with the simulated tone. The mass sliders and curve always describe that simulation. Choose LIGO to play a 170 ms excerpt from the 2015 merger or from an earlier part of the same signal. Both use the filtered average of Hanford and Livingston after the published timing and sign adjustment. Speed changes pitch and duration. The simulation’s pitch boost leaves its duration unchanged.
+
+The lesson only requests the recording after Play. [Chirp Room](https://coolcode.ca/sciencearcade/chirproom/#merger) uses the same samples to plot a spectrogram. Inspect this recording keeps your speed and window. Try the [listening challenge](https://coolcode.ca/sciencearcade/chirproom/#challenge), inspect the [Toronto research and published simulation](https://coolcode.ca/sciencearcade/chirproom/#canada), or [compare three observatories in 2017](https://coolcode.ca/sciencearcade/chirproom/#three-sites). Audio starts only when requested.
+
+The [original project](https://github.com/jsdyer/chirproom/tree/01a1de37e3a1dc2e8d9e156f1d7835958bc0a7bf) lives in [merged/chirproom](merged/chirproom/). See its guide for the GWOSC data licence, processing, source receipts and saved fragments. The [monthly workflow](.github/workflows/refresh-chirproom.yml) retrieves both GW150914 inputs, checks the processed edition against the reviewed samples and updates only the [2015 retrieval stamp](https://coolcode.ca/sciencearcade/chirproom/data/edition.json). A failed check preserves the last edition. The 2017 recordings and Figure 1 curves stay fixed.
 
 ## [Find a real transit](https://coolcode.ca/sciencearcade/kepler/)
 
@@ -68,9 +77,11 @@ Copy view link saves the selected case, current value and optional retained read
 
 ## Expand or customize
 
+Edit listening trials in `merged/chirproom/web/pairs.mjs`. Check the [source reproduction steps](merged/chirproom/README.md) before changing any historical edition. Run `python3 merged/chirproom/scripts/refresh.py` with NumPy and SciPy to recheck the two original detector recordings or run **Check Chirp Room detector recordings** on main. The separate weekly planet check remains in Pages.
+
 For a Canadian laboratory, edit `merged/labnextdoor/web/data/labs.json`. Keep existing IDs and source links. Follow the [instrument guide](merged/labnextdoor/README.md) to add the illustration, calculation and tests. Each case generates its own route, artwork, searchable shelf entry, tour stop and sitemap entry. Review access information and the source date manually. The bundle requires no credentials or new scheduled fetches.
 
-Run `node --test tests/*.test.mjs merged/labnextdoor/tests/*.test.mjs`, `python3 -m unittest discover -s tests -v` and `python3 -m unittest discover -s merged/labnextdoor/tests -v`. Build with `python3 scripts/build.py` and run both `python3 tests/browser_smoke.py` and `python3 merged/labnextdoor/tests/browser_smoke.py`. Push the reviewed changes to Science Arcade main. Verify the case links, source file and sitemap after the combined Pages release.
+Run `node --test tests/*.test.mjs merged/labnextdoor/tests/*.test.mjs merged/chirproom/tests/*.test.mjs`, `python3 -m unittest discover -s tests -v`, `python3 -m unittest discover -s merged/labnextdoor/tests -v` and `python3 -m unittest discover -s merged/chirproom/tests -v`. Build with `python3 scripts/build.py` and run `python3 tests/browser_smoke.py`, `python3 merged/labnextdoor/tests/browser_smoke.py` and `python3 merged/chirproom/tests/browser_smoke.py`. Push the reviewed changes to Science Arcade main. Verify the case links, source file and sitemap after the combined Pages release.
 
 To change the period reference, edit `web/planet-years/periods.json` with JPL sidereal years and the retrieval date, retain Earth and use exact English names supported by the comparison source. Update the page’s source note and the illustration order. For a new reference edition remove the previous `web/planet-years/check.json` from the current tree, keeping the older edition and its checks in Git history. The build rejects a comparison linked to a different edition. The ordinary offline build needs no key. Set the raw token as the `SOLAR_SYSTEM_API_KEY` repository Actions secret. Reviewed main pushes and the weekly run perform the check. For an immediate recheck use **Actions → Browser tool · Check and publish → Run workflow** on main. Verify the resulting period check and API health links after the build and publication steps below.
 

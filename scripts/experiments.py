@@ -11,7 +11,6 @@ FEATURED = [('tunnelling','Cross a barrier'),('starflight','Fly near light speed
             ('bb84','Catch a listener'),('quantum-computer','Build a circuit')]
 
 CROSS = {
-    'chirp': [('chirproom/#challenge','Try a blind listening challenge with real LIGO signals'),('chirproom/','Compare with real gravitational wave signals in Chirp Room')],
     'bb84': [('datadrawer/?card=perimeter-talks','Explore physics talks in Waterloo')],
     'quantum-computer': [('datadrawer/?card=perimeter-talks','How many talks does Perimeter host?')],
     'error-correction': [('datadrawer/?card=perimeter-papers','Explore Perimeter research counts')],
@@ -20,7 +19,6 @@ CROSS = {
     'warming': [('datadrawer/?card=warming','See observed temperatures in Data Drawer'),('weatherarchive/','Local weather records')],
     'orbit': [('eclipseatlas/','Replay an eclipse'),('planetpapers/','Explore other planetary systems')],
     'transit': [('planetpapers/','Exoplanet discoveries'),('datadrawer/?card=planet-transits','Count discoveries by year')],
-    'lens': [('chirproom/','Hear gravitational waves')], 'gravity-clock': [('chirproom/','Black hole mergers')],
     'clocks': [('clockchanges/','Explore civil clock changes')],
     'detour': [('slowweb/','Simulate network delays')],
     'chaos': [('datadrawer/?card=english-winters','Explore real winter variability')],
@@ -119,6 +117,12 @@ def generate(stage,page,tool,render,labs):
             links.insert(0,('../planet-years/', 'Compare the lengths of planetary years'))
         if slug == 'transit':
             links.insert(0,('../kepler/', 'Try this with real Kepler observations'))
+        if slug == "chirp":
+            links[:0] = [(prefix + "chirproom/#merger", "Hear the LIGO recording"),
+                         (prefix + "chirproom/#challenge", "Try the blind listening challenge"),
+                         (prefix + "chirproom/#three-sites", "Compare LIGO and Virgo")]
+        if slug in ("lens", "gravity-clock"):
+            links.append((prefix + "chirproom/", "Hear gravitational waves in Chirp Room"))
         lab_links = {
             "double-slit": ("plate", "Use X-rays to reveal a hidden portrait"),
             "neutrinos": ("muon", "Compare two particle counters at TRIUMF"),
@@ -153,7 +157,7 @@ def generate(stage,page,tool,render,labs):
         (out/'index.html').write_text(body)
     if tool['source'].startswith('https://github.com/jsdyer/'):
         base='https://coolcode.ca'+tool['url']
-        urls=[base,base+"canada/",base+"kepler/",base+"field-lab/",base+"planet-years/"]+[base+k+'/' for k in by]
+        urls=[base,base+"canada/",base+"kepler/",base+"field-lab/",base+"planet-years/",base+"chirproom/"]+[base+k+'/' for k in by]
         urls.extend(base + page.parent.relative_to(stage).as_posix() + "/"
                     for page in sorted((stage / "labnextdoor").rglob("index.html")))
         (stage/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+u+'</loc></url>' for u in urls)+'</urlset>')

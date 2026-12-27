@@ -998,7 +998,7 @@ const extra = [
         "Einstein Online · gravitational redshift",
       ) +
       " · " +
-      cc("chirproom", "Listen to merging black holes in Chirp Room") +
+      cc("sciencearcade/chirproom", "Listen to merging black holes in Chirp Room") +
       "</p>",
     draw([r]) {
       let f = Math.sqrt(1 - 1 / r);

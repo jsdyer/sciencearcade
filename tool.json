@@ -1,7 +1,7 @@
 {
   "id": "sciencearcade",
   "title": "Science Arcade",
-  "description": "Try 28 guided simulations, four Canadian research instruments and four field challenges. Test a wind tunnel or track a seal.",
+  "description": "Try 28 simulations, four Canadian labs and four field challenges. Hear black hole mergers in real LIGO and Virgo recordings.",
   "category": "field-kit",
   "tags": [
     "physics",
@@ -89,7 +89,20 @@
     "synchrotron",
     "Ocean Tracking Network",
     "snow crab",
-    "muon"
+    "muon",
+    "Chirp Room",
+    "LIGO",
+    "audio",
+    "black holes",
+    "spectrogram",
+    "GW150914",
+    "GW170814",
+    "Virgo",
+    "Canada",
+    "University of Toronto",
+    "numerical relativity",
+    "listening challenge",
+    "chirp quiz"
   ],
   "icon": "activity",
   "url": "/sciencearcade/",
@@ -97,8 +110,23 @@
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "reference",
-    "detail": "Simulations, Canadian facility and visitor guides, published studies and saved data from NASA/JPL, Kepler, the NASA Exoplanet Archive, SPARC, NASA spaceflight research, aniMotum, Québec SIGÉOM and Canadian Hydrographic Service tide gauges. Planet years are cross-checked with Solar System OpenData.",
-    "cadence": "Weekly comparison of planetary periods. Reference data and historical challenges are reviewed separately."
+    "mode": "mixed",
+    "detail": "Simulations, Canadian labs, GWOSC detector strain and reference data from NASA/JPL, Kepler, NASA Exoplanet Archive, SPARC, NASA spaceflight research, aniMotum, Québec SIGÉOM and Canadian Hydrographic Service tide gauges. Solar System OpenData checks planet years.",
+    "cadence": "Weekly planetary period comparison. Monthly check of the 2015 GWOSC pair. The 2017 recordings and discovery figure are fixed.",
+    "probes": [
+      {
+        "label": "Data retrieved",
+        "url": "https://coolcode.ca/sciencearcade/chirproom/data/edition.json",
+        "path": [
+          "retrieved"
+        ],
+        "count_at": {
+          "path": [
+            "count"
+          ],
+          "unit": "detector records"
+        }
+      }
+    ]
   }
 }

@@ -21,6 +21,40 @@ with sync_playwright() as p:
             page.wait_for_selector('#more-controls')
             if page.get_attribute('#more-controls','aria-expanded')=='false':
                 page.click('#more-controls')
+        detector_files=[]
+        def observe_recording(request):
+            if "/chirproom/data/" in request.url:
+                detector_files.append(request.url)
+        page.on("request",observe_recording)
+        page.goto(base+"chirp/")
+        page.wait_for_selector("#chirp-source")
+        assert page.is_visible("#listen") and page.is_visible("#inspect-chirp")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.click("#listen")
+        page.wait_for_function("document.querySelector('.chirp-compare [role=status]').textContent.includes('simulated frequencies')")
+        page.select_option("#chirp-source","merger")
+        page.select_option("#chirp-speed","0.5")
+        assert not detector_files
+        page.click("#listen")
+        page.wait_for_function("document.querySelector('.chirp-compare [role=status]').textContent.includes('filtered LIGO')")
+        assert detector_files == [base+"chirproom/data/edition.json"]
+        page.select_option("#chirp-source","earlier")
+        assert page.inner_text("#listen") == "Play LIGO"
+        page.click("#listen")
+        page.wait_for_function("document.querySelector('.chirp-compare [role=status]').textContent.includes('filtered LIGO')")
+        assert len(detector_files) == 1
+        page.click("#listen")
+        assert page.inner_text("#listen") == "Play LIGO"
+        assert page.locator(".chirp-links a").last.get_attribute("href") == base+"chirproom/#challenge"
+        page.click("#inspect-chirp")
+        page.wait_for_selector("#explorer")
+        assert page.get_attribute("body","data-tool-id")=="chirproom"
+        assert page.input_value("#zoom")=="earlier" and page.input_value("#speed")=="0.5"
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.click("#challenge-link")
+        page.wait_for_selector("#pair-question")
+        assert page.url.endswith("/chirproom/#challenge")
+        page.remove_listener("request",observe_recording)
         page.goto(base)
         page.click("#labs")
         labs = page.locator("#cards [data-lab]:visible")

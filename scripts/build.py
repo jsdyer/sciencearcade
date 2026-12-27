@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 import re
 import shutil
+import subprocess
+import sys
 import tempfile
 from urllib.parse import urlsplit
 
@@ -119,6 +121,11 @@ def build(root=ROOT):
         page = page.replace(marker, f'<nav aria-label="Common uses">{links}</nav>' if common else "")
         from planet_years import health
         health(stage)
+        room = root / "merged/chirproom"
+        if room.is_symlink() or (stage / "chirproom").exists():
+            raise ValueError("Invalid or conflicting Chirp Room directory")
+        subprocess.run([sys.executable, "scripts/build.py"], cwd=room, check=True)
+        shutil.copytree(room / "dist", stage / "chirproom", ignore=shutil.ignore_patterns(".nojekyll"))
         labs = publish_labs(root, stage)
         generate(stage, page, tool, render_page, labs)
         for entry in common:

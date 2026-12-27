@@ -31,11 +31,12 @@ jobs:
         with:
           node-version: '24'
       - name: Test the application
-        run: node --test tests/*.test.mjs merged/labnextdoor/tests/*.test.mjs
+        run: node --test tests/*.test.mjs merged/labnextdoor/tests/*.test.mjs merged/chirproom/tests/*.test.mjs
       - name: Test the builder
         run: |
           python3 -m unittest discover -s tests -v
           python3 -m unittest discover -s merged/labnextdoor/tests -v
+          python3 -m unittest discover -s merged/chirproom/tests -v
       - name: Check planet years against Solar System OpenData
         id: planets
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'jsdyer/sciencearcade'
@@ -64,6 +65,7 @@ jobs:
         run: |
           python3 tests/browser_smoke.py
           python3 merged/labnextdoor/tests/browser_smoke.py
+          python3 merged/chirproom/tests/browser_smoke.py
       - name: Save browser screenshots
         if: always()
         uses: actions/upload-artifact@v7
@@ -72,6 +74,7 @@ jobs:
           path: |
             browser-checks/
             merged/labnextdoor/browser-checks/
+            merged/chirproom/browser-checks/
           retention-days: 7
       - name: Save reviewable site
         uses: actions/upload-artifact@v7

@@ -66,6 +66,26 @@ class BuildTests(unittest.TestCase):
             self.assertIn(escape(item["finding"]), page)
             ElementTree.parse(labs / "pictures" / (slug + ".svg"))
 
+    def test_chirp_room_is_published_with_its_original_identity_and_assets(self):
+        build(self.root)
+        top = self.root / "dist"
+        room = top / "chirproom"
+        self.assertIn('href="./chirproom/"', (top / "index.html").read_text())
+        lesson = (top / "chirp/index.html").read_text()
+        self.assertIn('href="../chirproom/#challenge"', lesson)
+        self.assertIn('href="../chirproom/#merger"', lesson)
+        self.assertIn('data-tool-id="sciencearcade"', lesson)
+        page = (room / "index.html").read_text()
+        self.assertIn('data-tool-id="chirproom"', page)
+        self.assertEqual(page.count("/assets/tool-metrics.js"), 1)
+        self.assertIn('rel="canonical" href="https://coolcode.ca/sciencearcade/chirproom/"', page)
+        self.assertIn('href="../chirp/"', page)
+        for path in (self.root / "merged/chirproom/web/data").glob("*.json"):
+            self.assertEqual(path.read_bytes(), (room / "data" / path.name).read_bytes())
+        probe, = metadata(self.root)["data_info"]["probes"]
+        self.assertEqual(probe["url"], "https://coolcode.ca/sciencearcade/chirproom/data/edition.json")
+        self.assertEqual(probe["path"], ["retrieved"])
+
     def test_feed_follows_the_published_models(self):
         build(self.root)
         out = self.root / "dist"

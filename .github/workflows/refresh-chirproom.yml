@@ -1,0 +1,60 @@
+name: Check Chirp Room detector recordings
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'merged/chirproom/scripts/refresh.py'
+      - 'merged/chirproom/scripts/source.py'
+      - 'merged/chirproom/scripts/recordings.py'
+      - '.github/workflows/refresh-chirproom.yml'
+  schedule:
+    - cron: '31 8 8 * *'
+  workflow_dispatch:
+# The weekly planet check and this collector can both write a dated receipt.
+concurrency:
+  group: sciencearcade-${{ github.ref }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main' && github.repository == 'jsdyer/sciencearcade'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Install signal processing dependencies
+        run: python3 -m pip install numpy scipy
+      - name: Collect and validate GW150914 strain
+        run: python3 merged/chirproom/scripts/refresh.py
+      - name: Verify detector data, playback and combined build
+        run: |
+          node --test merged/chirproom/tests/*.test.mjs
+          python3 -m unittest discover -s merged/chirproom/tests -v
+          python3 scripts/build.py
+          cmp merged/chirproom/web/data/edition.json dist/chirproom/data/edition.json
+      - name: Publish the checked edition
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- merged/chirproom/web/data/edition.json
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Verify GW150914 detector samples against GWOSC'
+            git -c 'credential.https://github.com.helper=!gh auth git-credential' push origin HEAD:main
+          elif [ "$GITHUB_EVENT_NAME" = push ]; then
+            # The same push already requests Pages publication of this edition.
+            exit 0
+          fi
+          gh workflow run pages.yml --ref main

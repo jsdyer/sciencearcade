@@ -80,6 +80,29 @@ function listen(get, stop) {
     active = "",
     generation = 0;
   const [row, msg] = panel();
+  row.parentElement.classList.add("chirp-compare");
+  const choose = document.createElement("select");
+  choose.id = "chirp-source";
+  choose.setAttribute("aria-label", "Sound source");
+  choose.add(new Option("Simulation · your masses", "model"));
+  choose.add(new Option("LIGO · merger", "merger"));
+  choose.add(new Option("LIGO · earlier signal", "earlier"));
+  const speed = document.createElement("select");
+  speed.id = "chirp-speed";
+  speed.setAttribute("aria-label", "Detector playback speed");
+  for (const n of [0.5, 1, 2, 4]) speed.add(new Option(n + "× speed", n));
+  speed.value = "1";
+  const note = document.createElement("p");
+  note.className = "small";
+  const explore = document.createElement("a");
+  explore.id = "inspect-chirp";
+  const challenge = document.createElement("a");
+  challenge.textContent = "Try the listening challenge";
+  challenge.href = new URL("./chirproom/#challenge", import.meta.url);
+  const links = document.createElement("div");
+  links.className = "row chirp-links";
+  links.append(explore, challenge);
+  const simulated = () => choose.value === "model";
   const halt = () => {
     generation++;
     if (source) {
@@ -89,7 +112,7 @@ function listen(get, stop) {
       source = null;
     }
     active = "";
-    play.textContent = "Hear the chirp";
+    play.textContent = simulated() ? "Hear the chirp" : "Play LIGO";
     msg.textContent = "";
   };
   const play = button(
@@ -100,32 +123,42 @@ function listen(get, stop) {
         halt();
         return;
       }
-      const [a, b] = get(),
-        key = ++generation;
+      const [a, b] = get(), key = ++generation, model = simulated();
       active = [a, b].join();
       play.textContent = "Stop sound";
+      msg.textContent = model ? "Preparing the simulation…" : "Loading the detector signal…";
       try {
+        // Resume during the gesture. Never request detector samples for a simulation.
         ctx ??= new AudioContext();
         await ctx.resume();
         if (key !== generation) return;
-        const rate = ctx.sampleRate,
-          samples = sound(a, b, rate, boost.checked ? 4 : 1);
-        const buffer = ctx.createBuffer(1, samples.length, rate);
-        buffer.copyToChannel(samples, 0);
-        source = ctx.createBufferSource();
-        source.buffer = buffer;
-        source.connect(ctx.destination);
+        const {makeSource} = await import("./chirproom/speaker.mjs");
+        if (key !== generation) return;
+        let samples;
+        if (model) {
+          samples = [sound(a, b, ctx.sampleRate, boost.checked ? 4 : 1)];
+        } else {
+          const {lessonClip} = await import("./chirproom/recordings.mjs");
+          if (key !== generation) return;
+          samples = await lessonClip(choose.value, Number(speed.value), ctx.sampleRate);
+        }
+        if (key !== generation) return;
+        source = makeSource(ctx, samples);
         source.onended = () => {
           if (key === generation) halt();
         };
-        msg.textContent = boost.checked
-          ? "Playing at four times the pitch, with the same duration."
-          : "Playing the simulated frequencies in real time.";
+        msg.textContent = !model
+          ? "Playing the filtered LIGO signal three times at " + speed.value + "×."
+          : boost.checked
+            ? "Playing the simulation at four times the pitch, with the same duration."
+            : "Playing the simulated frequencies in real time.";
         source.start();
       } catch {
+        if (key !== generation) return;
         halt();
-        msg.textContent =
-          "Audio is unavailable here. Trace the pitch on the graph instead.";
+        msg.textContent = model
+          ? "Audio is unavailable here. Trace the pitch on the graph instead."
+          : "Could not play the recording. Retry or open the detector graph below.";
       }
     },
     "listen",
@@ -135,7 +168,25 @@ function listen(get, stop) {
   boost.type = "checkbox";
   boost.onchange = halt;
   label.append(boost, " Raise pitch 4× for small speakers");
-  row.append(play, label);
+  row.append(choose, play, label, speed);
+  row.parentElement.append(note, links);
+  function selectClip() {
+    halt();
+    label.hidden = !simulated();
+    speed.hidden = simulated();
+    const view = simulated() ? "merger" : choose.value;
+    const hash = simulated() || speed.value === "1"
+      ? view : new URLSearchParams({view, speed: speed.value});
+    explore.href = new URL("./chirproom/#" + hash, import.meta.url);
+    explore.textContent = simulated() ? "Hear a real merger" : "Inspect this recording";
+    note.textContent = simulated()
+      ? "The graph and sound use your simulated masses. Choose LIGO to compare with a real event. Start at low volume."
+      : "GW150914 · 14 September 2015. Filtered Hanford and Livingston measurements " +
+        (view === "earlier" ? "before the merger." : "around the merger.") +
+        " Speed changes pitch. The graph still shows your simulation.";
+  }
+  speed.onchange = choose.onchange = selectClip;
+  selectClip();
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) halt();
   });
