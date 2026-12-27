@@ -19,7 +19,8 @@ permissions:
 jobs:
   refresh:
     if: github.ref == 'refs/heads/main' && github.repository == 'jsdyer/sciencearcade'
-    runs-on: ubuntu-latest
+    # GWOSC timed out on the hosted Linux network in both the original and merged jobs.
+    runs-on: macos-latest
     timeout-minutes: 20
     permissions:
       contents: write
