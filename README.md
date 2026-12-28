@@ -11,6 +11,7 @@ In the field lab, choose Tide challenge. Look at two days of gauge readings, mov
 Open Compare planet years. Give Uranus 84 Earth years. Find out whether it has finished its first orbit and how long the remaining fraction takes.
 Choose Canadian labs. Keep a wind tunnel reading at 50 km/h, double the speed and compare the simulated drag. Check how researchers tested a truck, then read about facility access. The illustrated settings are hypothetical.
 Open the black hole chirp lesson. Listen to the simulation, switch to LIGO and compare the merger with an earlier signal. Choose Inspect this recording for a pitch map or try the blind listening challenge.
+Try the pulsar race in Spare Cycles. Guess how many times one neutron star spins before the other completes one turn. Drag the clock to see both turn counts change.
 Select Trace a binary orbit. On plate 7282, read the helium velocity. Advance one plate and check which way the star is moving eight days later. Then choose Race two pulsars and play a tenth of a second in slow motion.
 <!-- /coolcode:guide -->
 
@@ -26,7 +27,7 @@ The daily selection and the first five prediction questions change at midnight U
 
 [Plaskett Plates](https://coolcode.ca/sciencearcade/plaskettplates/?view=published&plate=7282&line=he) compares 19 observations made near Victoria from 1921 through 1939. Follow the sign of the helium velocity, then try your own orbital period. The [section guide](merged/plaskettplates/README.md) credits T. J. Davidge, explains the CC BY 4.0 adaptation and lists checks against the paper. [Original edition](https://github.com/jsdyer/plaskettplates/tree/27836f5afa0756cdbf5b809be4816cccaed7cbf7).
 
-[Spare Cycles](https://coolcode.ca/sciencearcade/sparecycles/#compare=j2007,j2039) shows rotations calculated from published spin rates. Play two pulsars side by side and inspect the volunteer computing results. The [section guide](merged/sparecycles/README.md) explains the dates, sources and rounding. [Original edition](https://github.com/jsdyer/sparecycles/tree/4e55507e5a416a0d5737b9ec812ac2461d8e7f3a).
+[Pulsar race](https://coolcode.ca/sciencearcade/sparecycles/#spin=j1913,j2039&view=play) compares all ten pairs of five stars. Inspect the published rates and replay a single turn in six seconds. [Spare Cycles](https://coolcode.ca/sciencearcade/sparecycles/#compare=j2007,j2039) shows rotations calculated from published spin rates. Play two pulsars side by side and inspect the volunteer computing results. The [section guide](merged/sparecycles/README.md) explains the dates, sources and rounding. [Original edition](https://github.com/jsdyer/sparecycles/tree/4e55507e5a416a0d5737b9ec812ac2461d8e7f3a).
 
 These two manually reviewed editions share the experiment shelf and appear under Astronomy. The cards plot the measured helium velocities and count complete turns from the published pulsar rates. Save favourite on a card keeps that experiment in the same browser as your other favourites. They keep their original section counters, plate queries and record fragments. They do not change the daily sequence of 28 simulations or add any scheduled jobs.
 

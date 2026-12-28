@@ -1,3 +1,4 @@
+import {spinGame} from './spin.mjs'
 import {$,el,link,format,date,optionList,filterList,choose,download,setHash} from './ui.mjs'
 import {rotations,degrees,ticks,select} from './model.mjs'
 const payload=await fetch('./results.json').then(r=>r.json())
@@ -21,7 +22,7 @@ function draw(time){
     $('t'+k).style.setProperty('--pct',t+'%')
   })
 }
-function compare(ids){
+function compare(ids,sync=true){
   pause()
   pair=choose(ids,clocks,payload.pair).map(id=>clocks.find(c=>c.id===id))
   sides.forEach((k,i)=>{
@@ -37,7 +38,7 @@ function compare(ids){
   $('ratio').textContent=fast.spin===slow.spin?'Same star, same clock. Pick another star to compare.':fast.what+' rotates '+format(fast.spin/slow.spin)+' times as fast as '+slow.what+'.'
   const hash='compare='+pair.map(c=>c.id).join(',')
   $('perma').href='#'+hash
-  setHash(hash)
+  if(sync)setHash(hash)
   draw(100)
   pause()
 }
@@ -80,11 +81,11 @@ function show(r,jump=false,sync=true){
   tools.append(link(sourceLabel,r.source),jumpLink)
   if(r.spin){
     const b=el('button','Compare this pulsar')
-    b.onclick=()=>{compare([r.id,r.id===pair[1].id?clocks.find(x=>x.id!==r.id).id:pair[1].id]);$('comparison').scrollIntoView();$('a').focus({preventScroll:true})}
+    b.onclick=()=>{compare([r.id,r.id===pair[1].id?clocks.find(x=>x.id!==r.id).id:pair[1].id]);$('console').scrollIntoView();$('a').focus({preventScroll:true})}
     tools.append(b)
   }
   if(r.id==='seti'){
-    tools.append(link('Explore a separate radio survey in Star Listen','https://coolcode.ca/starlisten/'))
+    tools.append(link('Explore a separate radio survey in Star Listen','https://coolcode.ca/skygeometry/starlisten/'))
   }
   box.append(tools)
   if(jump){box.focus({preventScroll:true});box.scrollIntoView({block:'nearest'})}
@@ -109,13 +110,19 @@ function browse(id,sync=true){
 $('query').oninput=$('project').onchange=$('type').onchange=()=>browse()
 function clear(){$('query').value=$('project').value=$('type').value=''}
 $('clear').onclick=()=>{clear();browse()}
+const spinRoute = spinGame(data,compare,pause)
 function route(){
-  const hash=new URLSearchParams(location.hash.slice(1))
+  const hash = new URLSearchParams(location.hash.slice(1))
   clear()
-  compare(hash.get('compare')?.split(','))
-  browse(hash.get('story'),hash.has('story'))
-  if(hash.has('story'))$('story').scrollIntoView({block:'center'})
+  compare(hash.get('compare')?.split(','),false)
+  browse(hash.get('story'),false)
+  spinRoute(location.hash)
+  if(hash.has('story')) $('story').scrollIntoView({block:'start'})
+  else if(hash.has('spin') || hash.has('compare') || !location.hash) window.scrollTo(0,0)
 }
-window.addEventListener('hashchange',()=>{if(/^#(story|compare)=/.test(location.hash))route()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden) pause()})
+window.addEventListener('hashchange',()=>{
+  if(!location.hash || /^#(story|compare|spin)=/.test(location.hash)) route()
+})
 route()
 document.body.dataset.ready='true'

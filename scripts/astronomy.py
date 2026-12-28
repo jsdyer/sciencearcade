@@ -6,7 +6,7 @@ import json
 
 QUESTIONS = {
     "plaskettplates": "Can you find a star’s orbit in old photographs?",
-    "sparecycles": "How many turns can a pulsar make in a tenth of a second?",
+    "sparecycles": "One pulsar spins once. How many turns does the other make?",
 }
 
 

@@ -3,24 +3,30 @@
 [Open Spare Cycles](https://coolcode.ca/sciencearcade/sparecycles/) · [Compare two pulsars](https://coolcode.ca/sciencearcade/sparecycles/#compare=j2007,j2039) · [See the SETI follow-up](https://coolcode.ca/sciencearcade/sparecycles/#story=seti)
 
 <!-- coolcode:guide -->
+Guess how many turns a second pulsar makes while the first turns once. Watch the six-second replay or slide the clock. Try another pair or open Compare speeds for the full tenth of a second.
+
 Compare two neutron stars found with volunteer computing. PSR J2007+2722 spins about 41 times a second and PSR J2039−5617 about 377 times. Scrub through a tenth of a second to see how quickly their rotation counts diverge.
 
 Explore the dated project results and open the research behind each one. An event selected for follow-up, a model and a confirmed discovery have different meanings. The records describe whole research projects. They cannot attribute a discovery to any particular computer.
 <!-- /coolcode:guide -->
 
+## Pulsar race
+
+[Play the race](https://coolcode.ca/sciencearcade/sparecycles/#spin=j1913,j2039&view=play) or [read the result](https://coolcode.ca/sciencearcade/sparecycles/#spin=j1913,j2039&view=answer). The five pulsars make ten distinct pairs. Each trial advances until the slower pulsar finishes one turn. Using the rounded rates for J1913+1102 and J2039−5617, this gives about 1,000 ÷ 37 = 27.03 ms and 377 ÷ 37 = 10.19 turns for the faster star. Pick the closest integer. The race replays this interval in six seconds at a constant rate. Guesses stay in the tab. Share links carry the public pair and whether to reveal the calculation.
+
 ## Sources and method
 
 [Research data](web/results.json) records the date of each announcement, publication or preprint. The evidence links point to the Albert Einstein Institute, the University of California at Berkeley, relevant arXiv preprints and the MilkyWay@home paper. Counts come from different surveys, sometimes with overlapping coverage. The 2018 study appears for two separate stars.
 
-Only records with a positive numeric `spin` in rotations per second appear on the clock. The displayed inputs are rounded. Turns equal spin times elapsed milliseconds divided by 1,000. The needle uses the fractional part of the result. Playback stretches the 100 ms interval into a 15-second demonstration at 1/150 actual speed. No signal data is being replayed. For a separate survey see [Star Listen](https://coolcode.ca/starlisten/).
+Only records with a positive numeric `spin` in rotations per second appear on the clock. The displayed inputs are rounded. Turns equal spin times elapsed milliseconds divided by 1,000. The needle uses the fractional part of the result. Playback stretches the 100 ms interval into a 15-second demonstration at 1/150 actual speed. No signal data is being replayed. For a separate survey see [Star Listen](https://coolcode.ca/skygeometry/starlisten/).
 
 ## Expand or customize
 
 Work in [this section](./) of [Science Arcade](../../). Run the section checks here, then the combined build and checks in the parent directory. Science Arcade publishes the complete site from its main branch.
 
-Edit `web/results.json` and add a record with a stable unique id, the fields shown by the nearest comparable entry, an ISO date and a primary HTTPS source. Change the two default ids in `pair` to adjust the starting comparison. Filters and menus read all records. For a new release, preserve the old edition in Git, update the edition field, visible dates and examples, and reconcile the coverage assertions in `tests/test_edition.py`. This is a hand-reviewed reference with no scheduled refresh.
+Edit `web/results.json` and add a record with a stable unique id, the fields shown by the nearest comparable entry, an ISO date and a primary HTTPS source. The race pairs all positive numeric spin records, with the widest gap first. Change the two default ids in `pair` to adjust the starting comparison. Filters and menus read all records. For a new release, preserve the old edition in Git, update the edition field, visible dates and examples, and reconcile the coverage assertions in `tests/test_edition.py`. This is a hand-reviewed reference with no scheduled refresh.
 
-No searches or calculator entries are uploaded. Only the selected public ids are reflected in page fragments. The shared CoolCode navigation, visit counter and issue link use the site template. Opening an external reference contacts the publisher.
+No searches or calculator entries are uploaded. Page fragments use public record IDs and the question or answer view. The shared CoolCode navigation, visit counter and issue link use the site template. Opening an external reference contacts the publisher.
 
 Using Python 3.12+ and Node 24+, run the following commands from the root.
 

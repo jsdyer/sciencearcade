@@ -6,6 +6,7 @@
   <meta name="description" content="{{DESCRIPTION}}">
   <title>Explore volunteer computing discoveries and compare pulsar speeds · CoolCode</title>
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./spin.css">
   <script type="module" src="./app.mjs"></script>
   {{VISIT_COUNTER}}
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
@@ -15,12 +16,75 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast"><a href="../#shelf">← Science Arcade</a><strong>{{TITLE}}</strong><a href="{{SOURCE_URL}}">Source ↗</a></header>
 <main id="main">
+<section id="spin" aria-labelledby="spin-title" hidden>
+  <div class="spin-stage">
+    <div class="spin-copy">
+      <p class="eyebrow">Pulsar race · two real stars</p>
+      <h2 id="spin-title" tabindex="-1"></h2>
+      <p id="spin-result" role="status"></p>
+    </div>
+    <div id="spin-pair"></div>
+    <div id="spin-picks" role="group" aria-label="Choose the closest number of turns"></div>
+    <div id="spin-controls" hidden>
+      <div class="line">
+        <button id="spin-replay" type="button">▶︎ Replay in 6 s</button>
+        <label for="spin-time">Time <output id="spin-ms"></output></label>
+      </div>
+      <input type="range" aria-label="Time from the start of the race" id="spin-time" min="0" max="1000" value="1000">
+      <div class="line" id="spin-scale"><span>Start</span><span>A completes one turn</span></div>
+    </div>
+  </div>
+  <div class="spin-actions">
+    <button id="spin-next" type="button" hidden>Next pair →</button>
+    <button id="spin-reset" type="button" hidden>Guess again</button>
+    <button id="spin-share" type="button">Copy challenge</button>
+    <a id="spin-open" href="#comparison">Compare speeds ↓</a>
+    <a href="#archive">Research records ↓</a>
+  </div>
+  <details>
+    <summary>About these stars and the numbers</summary>
+    <p>Pulsars are spinning neutron stars. Volunteers helped find these two by lending their computers to Einstein@Home. The drawings show how far they turn from a common start, with a marker on one beam.</p>
+    <div id="spin-sources"></div>
+    <p id="spin-method"></p>
+    <p>We use rounded, constant rates from the research announcements. The diagrams illustrate rotation. The actual beam angles and pulse arrival times depend on how each star faces us.</p>
+  </details>
+</section>
+<template id="spin-face">
+  <div class="spin-star">
+    <h3><span></span><small></small></h3>
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <circle r="85" cx="100" cy="100" fill="#09152b" fill-opacity=".65" stroke="currentColor" stroke-opacity=".22"/>
+      <circle r="79" cx="100" cy="100" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="5" stroke-dasharray="1 5" pathLength="360"/>
+      <path d="M100 14V27 M14 100H26 M100 174V186 M174 100H186" stroke="currentColor" stroke-width="2.6"/>
+      <circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3" pathLength="1" transform="rotate(-90 100 100)" class="spin-progress"/>
+      <g class="spin-rotor" fill="currentColor">
+        <path d="M100 100 79 28Q100 16 121 28Z M100 100 114 171Q100 175 86 171Z" opacity=".18"/>
+        <path d="M100 100 92 25H108Z M100 100 105 173H95Z" opacity=".6"/>
+        <path d="M100 22V178" stroke="currentColor" stroke-width="2"/>
+        <path d="M100 8 106 19 100 27 94 19Z" fill="white"/>
+        <g fill="none" stroke="currentColor" stroke-width="1.5" opacity=".72">
+          <ellipse cx="100" cy="100" rx="52" ry="22" transform="rotate(-19 100 100)"/>
+          <ellipse cx="100" cy="100" rx="43" ry="15" transform="rotate(-19 100 100)"/>
+          <path d="M100 75C57 22 45 107 85 113M100 75C143 22 155 107 115 113M100 125C57 178 45 93 85 87M100 125C143 178 155 93 115 87"/>
+        </g>
+        <circle r="29" cx="100" cy="100" opacity=".17"/>
+        <circle r="22" cx="100" cy="100" class="spin-core"/>
+        <path d="M82 90A21 21 0 0 1 114 85Q101 82 82 98Z" fill="white" opacity=".76"/>
+        <path d="M82 112Q101 122 121 99A21 21 0 0 1 82 112Z" fill="#07142b" opacity=".26"/>
+        <path d="M49 113Q56 134 108 115T151 84" fill="none" stroke="currentColor" stroke-width="2"/>
+      </g>
+    </svg>
+    <div class="spin-total"></div>
+    <div class="spin-speed"></div>
+  </div>
+</template>
+<div data-coolcode-header></div>
+
 <section id="comparison" aria-labelledby="headline">
-<div class="lead"><div class="eyebrow">Volunteer computing · Radio and gamma rays</div>
-<h1 id="headline">What did idle<br>computers <em>find?</em></h1>
-<p class="intro">Among the discoveries were neutron stars that spin hundreds of times a second. Slow down two of them and watch the gap open up.</p>
+<div class="lead"><h1 id="headline">Compare pulsar speeds</h1>
+<p class="intro">Choose any two stars and play a tenth of a second in slow motion.</p>
 {{COMMITMENTS}}</div>
-<div class="panel console">
+<div class="panel console" id="console">
 <div class="line"><h2>Pulsar clock</h2><span class="eyebrow">100 ms in 15 seconds</span></div>
 <div class="tools"><button id="fast">Widest gap</button><button id="twins">Same study</button><button id="reset">Reset pair</button><a id="perma" href="#comparison">Pair link</a></div>
 <div class="two">
@@ -45,7 +109,7 @@
 <!-- common-use-links -->
 <section class="endnote"><h2>What the records cover</h2>
 <p class="explain">A curated edition reviewed December 23, 2026. Dates refer to releases or publications, including the first arXiv submissions for the asteroid studies. A project result cannot identify what any one volunteer’s computer found. Only five selected pulsars have comparable point estimates here.</p>
-<p class="explain">Search and playback stay in this tab. The link remembers only public record IDs. Opening an external source contacts that publisher.</p>
-<div class="tools"><a href="./results.json">Research data</a><a href="https://coolcode.ca/starlisten/">Star Listen</a><a href="https://coolcode.ca/skyarchive/">Sky Archive</a><a href="https://coolcode.ca/orbitalcensus/">Orbital Census</a></div></section>
+<p class="explain">Search and playback stay in this tab. The link remembers public record IDs and whether to show the answer. Opening an external source contacts that publisher.</p>
+<div class="tools"><a href="#spin=j1913,j2039&amp;view=play">Play the pulsar race</a><a href="../#shelf">Science Arcade</a><a href="./results.json">Research data</a><a href="https://coolcode.ca/skygeometry/starlisten/">Star Listen</a><a href="https://coolcode.ca/skyarchive/">Sky Archive</a><a href="https://coolcode.ca/orbitalcensus/">Orbital Census</a></div></section>
 <noscript>Enable JavaScript to compare the records or open the research data directly.</noscript>
 </main><footer class="site-end"><a href="https://coolcode.ca/">CoolCode</a><a href="{{SOURCE_URL}}">View code and methods</a>{{ISSUE_LINK}}</footer></body></html>
