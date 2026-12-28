@@ -10,6 +10,7 @@ import sys
 import tempfile
 from urllib.parse import urlsplit
 
+from astronomy import previews
 from experiments import generate
 from laboratories import publish as publish_labs
 from navigation import finish_navigation
@@ -121,13 +122,14 @@ def build(root=ROOT):
         page = page.replace(marker, f'<nav aria-label="Common uses">{links}</nav>' if common else "")
         from planet_years import health
         health(stage)
-        room = root / "merged/chirproom"
-        if room.is_symlink() or (stage / "chirproom").exists():
-            raise ValueError("Invalid or conflicting Chirp Room directory")
-        subprocess.run([sys.executable, "scripts/build.py"], cwd=room, check=True)
-        shutil.copytree(room / "dist", stage / "chirproom", ignore=shutil.ignore_patterns(".nojekyll"))
+        for slug in ("chirproom", "plaskettplates", "sparecycles"):
+            section = root / "merged" / slug
+            if section.is_symlink() or (stage / slug).exists():
+                raise ValueError(f"Invalid or conflicting section directory: {slug}")
+            subprocess.run([sys.executable, "scripts/build.py"], cwd=section, check=True)
+            shutil.copytree(section / "dist", stage / slug, ignore=shutil.ignore_patterns(".nojekyll"))
         labs = publish_labs(root, stage)
-        generate(stage, page, tool, render_page, labs)
+        generate(stage, page, tool, render_page, labs, previews(root, stage))
         for entry in common:
             directory = stage / entry["slug"]
             if directory.exists():

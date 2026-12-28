@@ -3,6 +3,7 @@ import json, re, subprocess
 from html import escape
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
+from astronomy import cards as sky_cards
 from laboratories import cards as lab_cards
 from canada import keywords, panel, read_stories, tour
 
@@ -66,7 +67,7 @@ def feed_item(d):
                 intro=d["hook"], references=links)
 
 
-def generate(stage,page,tool,render,labs):
+def generate(stage,page,tool,render,labs,sky):
     command="""import {demos,state} from './model.mjs';
     import {walks} from './walkthroughs.mjs';
     console.log(JSON.stringify(demos.map(d=>({...d,hook:walks[d.slug]?.[0]||d.hook,picture:d.draw(state(d))[0]}))))"""
@@ -75,7 +76,8 @@ def generate(stage,page,tool,render,labs):
     if len(by)!=len(items) or any(not re.fullmatch('[a-z0-9-]+',k) for k in by):
         raise ValueError('Invalid experiment slugs')
     stories=read_stories(stage,by)
-    tour(stage,tool,by,stories,render,lab_cards(labs, "../", tour=True))
+    tour(stage,tool,by,stories,render,lab_cards(labs, "../", tour=True)
+         + sky_cards(sky, "../", tour=True))
     template = stage / 'kepler.html'
     info = dict(tool, title='Find a real exoplanet transit', url=tool['url']+'kepler/',
                 description='Mark dips in Kepler measurements for three stars. Predict a third dip, compare it with NASA readings and try its depth in the simulator.')
@@ -103,16 +105,24 @@ def generate(stage,page,tool,render,labs):
         out=stage/slug
         prefix='../' if slug else './'
         record=dict(tool)
-        body=page
+        # Keep the lesson toolbar compact. Astronomy also appears in search
+        # and in related links beside the relevant experiments.
+        sky_links = ('<a class="pill" href="./plaskettplates/">Trace a binary orbit</a>'
+                     '<a class="pill" href="./sparecycles/">Race two pulsars</a>')
+        body=page.replace("SKY_LINKS", "" if slug else sky_links)
         if slug:
             out.mkdir()
             record.update(url=tool['url']+slug+'/',title=d['title'],description=d['hook'])
             body=re.sub(r'<title>.*?</title>','<title>'+escape(d['short'])+' · '+escape(d['title'])+' · Science Arcade</title>',page,flags=re.S)
         cards=''.join(f'<a class="card" id="card-{k}" data-canada="{escape(keywords(stories.get(k)))}" href="{prefix}{k}/"><img src="{prefix}pictures/{k}.svg" alt="" loading="lazy"><span class="mini">{escape(v["field"])} · {escape(v["kind"])}</span><h3>{escape(v["title"])}</h3></a>' for k,v in ((key,by[key]) for key in shelf))
-        cards += lab_cards(labs, prefix)
+        cards += lab_cards(labs, prefix) + sky_cards(sky, prefix)
         chip,story=panel(prefix,d["slug"],stories)
         body=body.replace("CANADA_CHIP",chip).replace("CANADA_STORY",story)
         links=[(prefix+k+'/',by[k]['short']) for k in d['related']]
+        if slug in ("orbit", "transit", "galaxy-rotation", "starflight"):
+            links.append((prefix + "plaskettplates/?view=published&plate=7282&line=he", "Trace a star’s orbit on photographic plates"))
+        if slug in ("clocks", "gravity-clock", "chirp", "hawking"):
+            links.append((prefix + "sparecycles/#compare=j2007,j2039", "Race two pulsars for 100 ms"))
         if slug in ('orbit','transit'):
             links.insert(0,('../planet-years/', 'Compare the lengths of planetary years'))
         if slug == 'transit':
@@ -145,7 +155,7 @@ def generate(stage,page,tool,render,labs):
             choices = ''.join(f'<a href="./{k}/"><img src="./pictures/{k}.svg" width="180" height="92" alt=""><span>{label}</span></a>'
                               for k,label in FEATURED if k in by)
             gallery = ('<div class="split pick"><b>Try an experiment</b>'
-                       f'<a href="#shelf">Browse all {len(by) + len(labs)} ↓</a></div>'
+                       f'<a href="#shelf">Browse all {len(by) + len(labs) + len(sky)} ↓</a></div>'
                        f'<nav id="quick" class="picks" aria-label="Try an experiment">{choices}</nav>')
             body=body.replace('<nav id="quick" aria-label="Popular experiments"></nav>',gallery)
             body=body.replace('QUANTUM_PATH','').replace('<noscript>',trail+'<noscript>')
@@ -158,6 +168,7 @@ def generate(stage,page,tool,render,labs):
     if tool['source'].startswith('https://github.com/jsdyer/'):
         base='https://coolcode.ca'+tool['url']
         urls=[base,base+"canada/",base+"kepler/",base+"field-lab/",base+"planet-years/",base+"chirproom/"]+[base+k+'/' for k in by]
+        urls.extend(base + slug + "/" for slug in sky)
         urls.extend(base + page.parent.relative_to(stage).as_posix() + "/"
                     for page in sorted((stage / "labnextdoor").rglob("index.html")))
         (stage/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+u+'</loc></url>' for u in urls)+'</urlset>')

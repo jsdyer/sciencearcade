@@ -86,6 +86,35 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(probe["url"], "https://coolcode.ca/sciencearcade/chirproom/data/edition.json")
         self.assertEqual(probe["path"], ["retrieved"])
 
+    def test_astronomy_sections_keep_data_deep_links_and_single_measurement_ids(self):
+        build(self.root)
+        top = self.root / "dist"
+        home = (top / "index.html").read_text()
+        for slug, data, lesson in (("plaskettplates", "plates.csv", "orbit"),
+                                   ("sparecycles", "results.json", "clocks")):
+            page = (top / slug / "index.html").read_text()
+            self.assertEqual((top / slug / data).read_bytes(),
+                             (self.root / "merged" / slug / "web" / data).read_bytes())
+            self.assertEqual(page.count('/assets/tool-metrics.js'), 1)
+            self.assertEqual(re.findall(r'data-tool-id="([^"]+)"', page), [slug])
+            self.assertIn(f'rel="canonical" href="https://coolcode.ca/sciencearcade/{slug}/"', page)
+            self.assertIn(f'href="https://github.com/jsdyer/sciencearcade/tree/main/merged/{slug}"', page)
+            self.assertIn('href="../#shelf"', page)
+            self.assertIn(f'href="./{slug}/"', home)
+            self.assertIn(f'data-sky="{slug}"', home)
+            self.assertIn(f'href="../{slug}/', (top / lesson / "index.html").read_text())
+            preview = ElementTree.parse(top / "astronomy" / (slug + ".svg"))
+            if slug == "plaskettplates":
+                self.assertEqual(len(preview.findall(".//{*}circle")), 19)
+                self.assertIn("CC BY 4.0", preview.find("{*}metadata").text)
+            else:
+                lines = [path.get("d").count("M") for path in preview.findall(".//{*}path")
+                         if path.get("stroke-width") == "5"]
+                self.assertEqual(lines, [4, 37])
+        self.assertIn("https://coolcode.ca/sciencearcade/plaskettplates/plates.csv",
+                      (top / "plaskettplates/index.html").read_text())
+        self.assertIn('href="../plaskettplates/"', (top / "canada/index.html").read_text())
+
     def test_feed_follows_the_published_models(self):
         build(self.root)
         out = self.root / "dist"

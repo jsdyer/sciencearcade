@@ -56,6 +56,37 @@ with sync_playwright() as p:
         assert page.url.endswith("/chirproom/#challenge")
         page.remove_listener("request",observe_recording)
         page.goto(base)
+        page.select_option("#field", "Astronomy")
+        assert page.locator("#cards [data-sky]:visible").count() == 2
+        page.fill("#find", "Victoria")
+        assert page.locator("#cards [data-sky]:visible").count() == 1
+        page.click("#card-plaskettplates button")
+        page.click("#card-plaskettplates a")
+        page.wait_for_selector("#lab")
+        assert page.get_attribute("body", "data-tool-id") == "plaskettplates"
+        assert page.input_value("#selected") == "7282"
+        page.click("#next")
+        assert page.inner_text("#velocity") == "−182.6"
+        page.click('a[href*="sparecycles/"]')
+        page.wait_for_selector("body[data-ready=true]")
+        assert page.get_attribute("body", "data-tool-id") == "sparecycles"
+        assert page.input_value("#b") == "j2039"
+        page.click("#twins")
+        assert page.url.endswith("#compare=j1035,j1744")
+        page.click('a[href*="plaskettplates/"]')
+        page.wait_for_selector("#lab")
+        assert page.input_value("#selected") == "7282" and not page.is_visible("#period")
+        page.click('a[href="../#shelf"]')
+        page.wait_for_selector("#card-plaskettplates button[aria-pressed=true]", state="attached")
+        page.click("#saved")
+        assert page.get_attribute("#saved", "aria-pressed") == "true"
+        assert page.is_visible("#card-plaskettplates")
+        page.click("#card-plaskettplates button")
+        page.wait_for_selector("#card-plaskettplates", state="hidden")
+        page.click("#clear")
+        page.fill("#find", "Einstein@Home")
+        assert page.is_visible("#card-sparecycles")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         page.click("#labs")
         labs = page.locator("#cards [data-lab]:visible")
         assert labs.count() == 4
@@ -225,7 +256,7 @@ with sync_playwright() as p:
         page.click('#save')
         page.reload()
         page.wait_for_selector('#save[aria-pressed=true]')
-        paths=page.locator('.card:not([data-lab])').evaluate_all('els=>els.map(e=>e.href)')
+        paths=page.locator('.card:not([data-lab]):not([data-sky])').evaluate_all('els=>els.map(e=>e.href)')
         for path in paths:
             page.goto(path)
             page.wait_for_selector('#walk-next')
@@ -281,6 +312,8 @@ with sync_playwright() as p:
         page.goto(base+'lens/#v=0,0.12')
         page.wait_for_selector('#controls')
         page.wait_for_function("document.querySelector('#caption').textContent.includes('Perfect alignment')")
+        # A wrapped toolbar can push the target below the fold on narrow screens.
+        page.locator("#diagram").scroll_into_view_if_needed()
         # Click in SVG coordinates, including when CSS letterboxes the plot.
         point=page.eval_on_selector('#diagram',"""s=>{let p=new DOMPoint(170,130).matrixTransform(s.getScreenCTM());return [p.x,p.y]}""")
         page.mouse.click(*point)
@@ -292,6 +325,8 @@ with sync_playwright() as p:
         page.wait_for_selector('#where')
         page.screenshot(path=shots/f'tour-{width}.png')
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        page.fill('#where','Victoria Plaskett')
+        assert page.locator('.stop:visible[href*="plaskettplates/"]').count() == 1
         page.fill('#where','Montreal')
         assert page.locator('.stop:visible').count()>=2
         page.fill('#where','Halifax')

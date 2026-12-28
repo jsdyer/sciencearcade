@@ -1576,3 +1576,9 @@ dialog #quiz-options a {
 .chirp-compare .chirp-links a {color:#075c50;font-weight:700}
 .chirp-compare select {max-width:100%;min-width:0;font-size:.94rem}
 .chirp-compare .small {line-height:1.45}
+
+.card[data-sky] p {margin:.5rem 18px 0;color:#d1cce8;font-size:.82rem}
+.card[data-sky] a {display:block;width:100%;color:inherit;text-decoration:none;flex:1}
+.card[data-sky] a:focus-visible {outline:3px solid var(--mint);outline-offset:-4px}
+.card[data-sky] button {margin:1rem 18px 0;background:#292451;border:1px solid #877dc6;color:var(--mint)}
+.card[data-sky] button[aria-pressed=true] {background:var(--mint);color:var(--navy)}

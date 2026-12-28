@@ -11,6 +11,7 @@ In the field lab, choose Tide challenge. Look at two days of gauge readings, mov
 Open Compare planet years. Give Uranus 84 Earth years. Find out whether it has finished its first orbit and how long the remaining fraction takes.
 Choose Canadian labs. Keep a wind tunnel reading at 50 km/h, double the speed and compare the simulated drag. Check how researchers tested a truck, then read about facility access. The illustrated settings are hypothetical.
 Open the black hole chirp lesson. Listen to the simulation, switch to LIGO and compare the merger with an earlier signal. Choose Inspect this recording for a pitch map or try the blind listening challenge.
+Select Trace a binary orbit. On plate 7282, read the helium velocity. Advance one plate and check which way the star is moving eight days later. Then choose Race two pulsars and play a tenth of a second in slow motion.
 <!-- /coolcode:guide -->
 
 The [quantum computer](https://coolcode.ca/sciencearcade/quantum-computer/) simulates three ideal qubits in ABC order with up to 16 gates. Shots are independent final measurements. Counts stay in memory and clear when the setup changes. The state inspector shows complex amplitudes, which would require additional measurements to infer on real hardware. The linked error model assumes independent bit flips. The teleportation model shows conditional states. Grover search uses one marked item. No hardware or account is required.
@@ -20,6 +21,14 @@ Try [two states with identical odds](https://coolcode.ca/sciencearcade/quantum-c
 The collection spans quantum interference, Bell correlations, polarizers, two kinds of time dilation, gravitational lensing, compact geometry, circle T-duality, orbital motion, exoplanet transits, chaos, light absorption, climate response, RC timing, screening probabilities, Monte Carlo sampling, pathfinding, Hawking temperature and neutrino oscillations. The results are educational illustrations. No live measurements are downloaded. Sources and model limits accompany each experiment. Last model review, December 2026.
 
 The daily selection and the first five prediction questions change at midnight UTC. Open #five to start the round. Subsequent rounds shuffle. Scores stay in memory. Shuffle uses session storage. Favourites use local storage. Share links encode bounded controls in the fragment. No slider settings are sent to the site. The shared CoolCode page counter runs on public pages. External sources open when followed.
+
+## From stellar orbits to pulsar spins
+
+[Plaskett Plates](https://coolcode.ca/sciencearcade/plaskettplates/?view=published&plate=7282&line=he) compares 19 observations made near Victoria from 1921 through 1939. Follow the sign of the helium velocity, then try your own orbital period. The [section guide](merged/plaskettplates/README.md) credits T. J. Davidge, explains the CC BY 4.0 adaptation and lists checks against the paper. [Original edition](https://github.com/jsdyer/plaskettplates/tree/27836f5afa0756cdbf5b809be4816cccaed7cbf7).
+
+[Spare Cycles](https://coolcode.ca/sciencearcade/sparecycles/#compare=j2007,j2039) shows rotations calculated from published spin rates. Play two pulsars side by side and inspect the volunteer computing results. The [section guide](merged/sparecycles/README.md) explains the dates, sources and rounding. [Original edition](https://github.com/jsdyer/sparecycles/tree/4e55507e5a416a0d5737b9ec812ac2461d8e7f3a).
+
+These two manually reviewed editions share the experiment shelf and appear under Astronomy. The cards plot the measured helium velocities and count complete turns from the published pulsar rates. Save favourite on a card keeps that experiment in the same browser as your other favourites. They keep their original section counters, plate queries and record fragments. They do not change the daily sequence of 28 simulations or add any scheduled jobs.
 
 ## Galaxy observations and sound
 
@@ -81,7 +90,17 @@ Edit listening trials in `merged/chirproom/web/pairs.mjs`. Check the [source rep
 
 For a Canadian laboratory, edit `merged/labnextdoor/web/data/labs.json`. Keep existing IDs and source links. Follow the [instrument guide](merged/labnextdoor/README.md) to add the illustration, calculation and tests. Each case generates its own route, artwork, searchable shelf entry, tour stop and sitemap entry. Review access information and the source date manually. The bundle requires no credentials or new scheduled fetches.
 
-Run `node --test tests/*.test.mjs merged/labnextdoor/tests/*.test.mjs merged/chirproom/tests/*.test.mjs`, `python3 -m unittest discover -s tests -v`, `python3 -m unittest discover -s merged/labnextdoor/tests -v` and `python3 -m unittest discover -s merged/chirproom/tests -v`. Build with `python3 scripts/build.py` and run `python3 tests/browser_smoke.py`, `python3 merged/labnextdoor/tests/browser_smoke.py` and `python3 merged/chirproom/tests/browser_smoke.py`. Push the reviewed changes to Science Arcade main. Verify the case links, source file and sitemap after the combined Pages release.
+For the astronomy sections, follow the edition checks in their respective guides before editing `merged/plaskettplates/web/plates.csv` or `merged/sparecycles/web/results.json`. Run all checks from the Science Arcade root with Playwright and Chromium installed.
+
+```sh
+set -e
+node --test tests/*.test.mjs merged/*/tests/*.test.mjs
+for suite in tests merged/*/tests; do python3 -m unittest discover -s "$suite" -v; done
+python3 scripts/build.py
+for smoke in tests/browser_smoke.py merged/*/tests/browser_smoke.py; do python3 "$smoke"; done
+```
+
+Push the reviewed changes to Science Arcade main. Verify the case links, source file and sitemap after the combined Pages release.
 
 To change the period reference, edit `web/planet-years/periods.json` with JPL sidereal years and the retrieval date, retain Earth and use exact English names supported by the comparison source. Update the page’s source note and the illustration order. For a new reference edition remove the previous `web/planet-years/check.json` from the current tree, keeping the older edition and its checks in Git history. The build rejects a comparison linked to a different edition. The ordinary offline build needs no key. Set the raw token as the `SOLAR_SYSTEM_API_KEY` repository Actions secret. Reviewed main pushes and the weekly run perform the check. For an immediate recheck use **Actions → Browser tool · Check and publish → Run workflow** on main. Verify the resulting period check and API health links after the build and publication steps below.
 

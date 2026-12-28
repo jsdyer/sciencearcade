@@ -369,10 +369,27 @@ const laboratoryCards = Array.from(document.querySelectorAll("#cards [data-lab]"
   kind: "Teaching model",
   hook: "Simulated measurement",
 }));
-const shelf = [...demos, ...laboratoryCards];
+const astronomyCards = Array.from(document.querySelectorAll("#cards [data-sky]"), card => {
+  const slug = card.dataset.sky;
+  const save = card.querySelector("button");
+  save.onclick = () => toggleFavourite(slug);
+  save.hidden = false;
+  return {
+    slug, save, title: card.querySelector("h3").textContent,
+    short: card.querySelector(".mini").textContent,
+    tags: card.dataset.terms, field: "Astronomy", kind: "Published measurements",
+    hook: "",
+  };
+});
+const shelf = [...demos, ...laboratoryCards, ...astronomyCards];
 function filter() {
   $("save").textContent = saved.has(d.slug) ? "★ Saved" : "☆ Save favourite";
   $("save").setAttribute("aria-pressed", String(saved.has(d.slug)));
+  for (const {slug, save, short} of astronomyCards) {
+    save.textContent = saved.has(slug) ? "★ Saved" : "☆ Save favourite";
+    save.setAttribute("aria-pressed", String(saved.has(slug)));
+    save.setAttribute("aria-label", save.textContent + " · " + short);
+  }
   const fold = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
   const words = fold($("find").value).trim().split(/\s+/);
   let count = 0;
@@ -390,7 +407,7 @@ function filter() {
           x.tags,
           x.hook,
           x.kind,
-          $("card-" + x.slug).dataset.canada,
+          $("card-" + x.slug).dataset.canada || "",
         ]
           .map(fold)
           .join(" ")
@@ -406,15 +423,16 @@ function filter() {
     " experiments" +
     (count ? "" : " · Try clearing the filters.");
 }
-$("save").onclick = () => {
-  saved.has(d.slug) ? saved.delete(d.slug) : saved.add(d.slug);
+$("save").onclick = () => toggleFavourite(d.slug);
+function toggleFavourite(slug) {
+  saved.has(slug) ? saved.delete(slug) : saved.add(slug);
   try {
     localStorage.setItem(key, JSON.stringify([...saved]));
   } catch {
     $("message").textContent = "Favourites are available only in this tab.";
   }
   filter();
-};
+}
 for (const id of ["field", "kind"])
   for (const v of [...new Set(shelf.map((x) => x[id]))].sort())
     $(id).add(new Option(v, v));

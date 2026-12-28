@@ -1,7 +1,7 @@
 {
   "id": "sciencearcade",
   "title": "Science Arcade",
-  "description": "Try 28 simulations, four Canadian labs and four field challenges. Hear black hole mergers in real LIGO and Virgo recordings.",
+  "description": "Try 28 simulations, four Canadian labs and four field challenges. Hear a black hole merger, trace a binary orbit or race two pulsars.",
   "category": "field-kit",
   "tags": [
     "physics",
@@ -102,7 +102,27 @@
     "University of Toronto",
     "numerical relativity",
     "listening challenge",
-    "chirp quiz"
+    "chirp quiz",
+    "Plaskett Plates",
+    "astronomy",
+    "Canadian observatories",
+    "Victoria",
+    "Dominion Astrophysical Observatory",
+    "HD 47129",
+    "V640 Monocerotis",
+    "spectroscopic binary",
+    "radial velocity",
+    "orbital phase",
+    "photographic plates",
+    "Doppler shift",
+    "helium",
+    "hydrogen",
+    "Spare Cycles",
+    "BOINC",
+    "SETI",
+    "Einstein@Home",
+    "pulsars",
+    "volunteer computing"
   ],
   "icon": "activity",
   "url": "/sciencearcade/",
@@ -111,7 +131,7 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "Simulations, Canadian labs, GWOSC detector strain and reference data from NASA/JPL, Kepler, NASA Exoplanet Archive, SPARC, NASA spaceflight research, aniMotum, Québec SIGÉOM and Canadian Hydrographic Service tide gauges. Solar System OpenData checks planet years.",
+    "detail": "Simulations and Canadian labs use GWOSC strain, Davidge’s stellar velocities, Einstein@Home pulsar rates, NASA/JPL, Kepler, NASA Exoplanet Archive, SPARC, NASA spaceflight research, aniMotum, Québec SIGÉOM and Canadian Hydrographic Service data. Solar System OpenData checks planet years.",
     "cadence": "Weekly planetary period comparison. Monthly check of the 2015 GWOSC pair. The 2017 recordings and discovery figure are fixed.",
     "probes": [
       {

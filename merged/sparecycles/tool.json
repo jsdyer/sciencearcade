@@ -1,0 +1,23 @@
+{
+  "id": "sparecycles",
+  "title": "Spare Cycles",
+  "description": "Trace the astronomy discoveries made with volunteer computers and compare real pulsars on a slowed-down clock.",
+  "category": "field-kit",
+  "tags": [
+    "astronomy",
+    "BOINC",
+    "SETI",
+    "Einstein@Home",
+    "pulsars",
+    "volunteer computing"
+  ],
+  "icon": "cpu",
+  "url": "/sciencearcade/sparecycles/",
+  "source": "https://github.com/jsdyer/sciencearcade/tree/main/merged/sparecycles",
+  "hosting": "project",
+  "access": "browser",
+  "data_info": {
+    "mode": "reference",
+    "detail": "Selected research results from universities, researchers and observatories. The pulse comparison uses published rotation rates with a labelled time scale."
+  }
+}
