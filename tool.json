@@ -44,6 +44,10 @@
     "Sisi Zhou",
     "quantum tunnelling",
     "stellar aberration",
+    "ChromaStar",
+    "stellar spectra",
+    "absorption lines",
+    "Saint Mary’s University",
     "near light speed",
     "dark matter",
     "galaxy rotation curves",
@@ -132,7 +136,7 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "Simulations and Canadian labs use GWOSC strain, Davidge’s stellar velocities, Einstein@Home pulsar rates, NASA/JPL, Kepler, NASA Exoplanet Archive, SPARC, NASA spaceflight research, aniMotum, Québec SIGÉOM and Canadian Hydrographic Service data. Solar System OpenData checks planet years.",
+    "detail": "Simulations and Canadian labs use ChromaStar model spectra, GWOSC strain, Davidge’s stellar velocities, Einstein@Home pulsar rates, NASA/JPL, Kepler, NASA Exoplanet Archive, SPARC, NASA spaceflight research, aniMotum, Québec SIGÉOM and Canadian Hydrographic Service data. Solar System OpenData checks planet years.",
     "cadence": "Weekly planetary period comparison. Monthly check of the 2015 GWOSC pair. The 2017 recordings and discovery figure are fixed.",
     "probes": [
       {

@@ -57,7 +57,33 @@ with sync_playwright() as p:
         page.remove_listener("request",observe_recording)
         page.goto(base)
         page.select_option("#field", "Astronomy")
-        assert page.locator("#cards [data-sky]:visible").count() == 2
+        assert page.locator("#cards [data-sky]:visible").count() == 3
+        page.fill("#find", "ChromaStar Halifax")
+        page.select_option("#kind", "Teaching model")
+        assert page.locator("#cards [data-sky]:visible").count() == 1
+        page.click("#card-four-stars a")
+        page.wait_for_selector("#flux-giant")
+        assert page.inner_text("#flux-giant") == "87.1%"
+        assert page.inner_text("#flux-dwarf") == "44.2%"
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.screenshot(path=shots/f'four-stars-{width}.png')
+        page.click("#hydrogen")
+        assert page.locator("#keys output").count() == 4
+        page.locator("#slider").press("ArrowRight")
+        assert page.url.endswith("#view=hydrogen&nm=656.283")
+        page.reload()
+        page.wait_for_selector("#flux-hot")
+        assert page.input_value("#slider") == "656.283"
+        page.click("#visible")
+        page.locator("#slider").press("End")
+        assert page.input_value("#slider") == "750"
+        page.click("#reset")
+        assert page.input_value("#slider") == "500"
+        with page.expect_download() as download:
+            page.click("#download")
+        assert len(download.value.path().read_text().splitlines()) == 3956
+        page.goto(base)
+        page.select_option("#field", "Astronomy")
         page.fill("#find", "Victoria")
         assert page.locator("#cards [data-sky]:visible").count() == 1
         page.click("#card-plaskettplates button")
@@ -331,6 +357,7 @@ with sync_playwright() as p:
         assert page.locator('.stop:visible').count()>=2
         page.fill('#where','Halifax')
         assert page.locator('.stop:visible[href*="labnextdoor/glider/"]').count() == 1
+        assert page.locator('.stop:visible[href*="four-stars/"]').count() == 1
         page.fill('#where','Halifax neutrinos')
         page.click('#any')
         full()

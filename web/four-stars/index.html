@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}} · Science Arcade</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+{{VISIT_COUNTER}}</head>
+<body data-tool-id="{{TOOL_ID}}">
+<header>
+  <a href="../"><img width="28" height="28" src="../favicon.svg" alt=""> Science Arcade</a>
+  <a href="https://coolcode.ca/">CoolCode.ca</a>
+</header>
+<main>
+  <div class="kicker">Halifax · Four synthetic stars</div>
+  <h1 id="question">Which star is the giant?</h1>
+  <p id="hint">Two stars, both at 4,000 K. Look between the two sodium dips. Which curve climbs higher?</p>
+  {{COMMITMENTS}}
+  <noscript>Enable JavaScript to compare models, or <a href="../astronomy/four-stars.svg">view the sodium pair diagram</a>.</noscript>
+  <div id="lab" hidden>
+    <div id="modes" role="group" aria-label="Choose a wavelength range"></div>
+    <section aria-label="Compare synthetic spectra">
+      <div class="row"><label for="slider">Relative surface flux</label><output id="wave" for="slider"></output></div>
+      <svg id="plot" role="img" aria-label="Relative surface flux by wavelength" aria-describedby="hint take"></svg>
+      <input aria-label="Wavelength in nanometres" id="slider" type="range">
+      <div id="keys"></div>
+    </section>
+    <p id="take"></p>
+    <div class="row"><button id="reset">Reset wavelength</button><button id="download">Save data (CSV)</button></div>
+  </div>
+  <p class="credit">Generated <time datetime="STAR_DATE">STAR_DAY</time> with
+    <a href="https://openstars.smu.ca/ChromaStarSVG/ChromaStarGas.html">ChromaStar</a>
+    by Dr. Ian Short, Saint Mary’s University, Halifax.</p>
+  <details>
+    <summary>How do I read the curves?</summary>
+    <p>Move the slider, use the arrow keys or drag on the chart. A nanometre (nm) is a billionth of a metre. A dip shows where the model atmosphere absorbs more light. Dots mark individual model samples in the two narrow views. Readings between samples use straight lines.</p>
+    <p>Each curve uses the largest sampled flux in its current window as 100%. Compare the shapes. To compare absolute surface flux, use the CSV. The hot model has too few samples around sodium for that view.</p>
+    <p>These are synthetic classroom examples. The Sun-like and Vega-like models illustrate stellar types. All four use solar composition and the default mass of one Sun. Log g expresses surface gravity in centimetres per second squared on a base-10 logarithmic scale. A difference of three means a factor of 1,000.</p>
+    <p>Line strength and width depend on several properties. To see the effect of gravity here, hold temperature fixed by comparing the dwarf and giant. To isolate temperature, compare the dwarf and the Sun-like model.</p>
+  </details>
+  <details>
+    <summary>Where do the numbers come from?</summary>
+    <p>ChromaStar’s detailed flux spectral energy distribution gives base-10 logarithms of wavelength in cm and surface flux in erg s⁻¹ cm⁻² cm⁻¹. Add seven to the wavelength logarithm and raise ten to that power for nm. Subtract seven from the flux logarithm and raise ten to that power for flux per nm.</p>
+    <p>The CSV preserves all model samples, including repeated rows. The curves collapse identical points. Sampling varies by star. The selected view and wavelength stay in the address after the # so you can share a comparison. No model inputs go to Saint Mary’s.</p>
+    <a href="{{SOURCE_URL}}/tree/main/web/four-stars">Model data and calculations</a>
+  </details>
+  <nav aria-label="Continue exploring">
+    <a href="../plaskettplates/">Follow a binary star on photographic plates</a>
+    <a href="../kepler/">Find a transit in Kepler observations</a>
+    <a href="../canada/#stops">Take the Canadian tour</a>
+  </nav>
+</main>
+<footer>By Jeffrey Dyer · {{ISSUE_LINK}}</footer>
+</body></html>

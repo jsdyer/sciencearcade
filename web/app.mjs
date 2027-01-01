@@ -377,7 +377,7 @@ const astronomyCards = Array.from(document.querySelectorAll("#cards [data-sky]")
   return {
     slug, save, title: card.querySelector("h3").textContent,
     short: card.querySelector(".mini").textContent,
-    tags: card.dataset.terms, field: "Astronomy", kind: "Published measurements",
+    tags: card.dataset.terms, field: "Astronomy", kind: card.dataset.kind,
     hook: "",
   };
 });

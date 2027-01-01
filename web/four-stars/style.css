@@ -1,0 +1,79 @@
+:root {
+  color-scheme: dark;
+  --muted: #bacade;
+  --ink: #f1f6fe;
+  --ice: #8aeee2;
+  --edge: #394e68;
+  font: 16px/1.5 system-ui,sans-serif;
+  color: var(--ink);
+}
+* { box-sizing: border-box }
+body { margin: 0; background: radial-gradient(90% 48% at 80% 0%,#162945,transparent),#0a1121 }
+main, header, footer { width: min(68rem,94%); margin: auto }
+header, header a, nav, .row, #keys, #modes { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem }
+header, .row { justify-content: space-between }
+header { padding: 1rem 0; border-bottom: 1px solid var(--edge) }
+header a { font-weight: 680; text-decoration: none }
+a { color: var(--ice); text-underline-offset: 3px }
+a:hover { color: white; text-decoration: underline }
+.kicker, label {
+  color: var(--muted);
+  font: bold .75rem/1.4 ui-monospace,monospace;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+.kicker { margin-top: 1.25rem; color: var(--ice) }
+h1 { font: normal clamp(2rem,4.5vw,3.8rem)/1.08 Georgia,serif; letter-spacing: -.033em; margin: .45rem 0 }
+#hint { max-width: 75ch; font-size: clamp(1rem,1.55vw,1.2rem); margin: 0 }
+[data-coolcode-commitments] { margin: .25rem 0; color: var(--muted) }
+#modes { margin: 1rem 0; gap: .4rem }
+button {
+  font: 620 .92rem/1.3 system-ui,sans-serif;
+  padding: .6rem .9rem;
+  cursor: pointer;
+  background: #121f35;
+  border: 1px solid #5a7393;
+  color: var(--ink);
+  border-radius: .45rem;
+}
+button[aria-pressed=true] { background: var(--ice); border-color: var(--ice); color: #071d26 }
+button:hover { border-color: var(--ice) }
+:focus-visible { outline: 3px solid #ffcc7c; outline-offset: 3px }
+section { background: #0d182c; border: 1px solid var(--edge); border-radius: 1rem; padding: 1.1rem 1.4rem }
+#wave { font: 620 1.25rem ui-monospace,monospace }
+#plot { width: 100%; display: block; touch-action: pan-y; cursor: crosshair }
+#slider { display: block; height: 2.25rem; margin-block: 0 .4rem; accent-color: var(--ice); cursor: pointer }
+#keys { align-items: stretch; gap: .9rem; border-top: 1px solid var(--edge); padding-top: .9rem }
+#keys div { flex: 1 1 9rem; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .15rem .45rem }
+#keys small { grid-column: 1/-1; color: var(--muted); font-size: .86rem }
+#keys strong { font-size: .96rem }
+#keys output { font-weight: 700; font-variant-numeric: tabular-nums }
+#take { border-left: 3px solid var(--ice); margin: 1rem 0; padding-left: 1rem; max-width: 84ch }
+summary { cursor: pointer; font-weight: 650; color: var(--ink); padding: .5rem 0 }
+details, footer, .credit, nav { color: var(--muted); font-size: .93rem }
+details p { margin: .5rem 0 1rem; max-width: 84ch }
+nav { padding: 1rem 0; column-gap: 1.5rem; border-top: 1px solid var(--edge); margin-top: 1rem }
+footer { padding-bottom: 1rem }
+@media (max-width: 650px) {
+  section { padding: .7rem .55rem }
+  header { padding: .65rem 0 }
+  header a { font-size: .87rem }
+  .kicker, label { font-size: .67rem }
+  .kicker { margin-top: .85rem }
+  #hint { line-height: 1.34 }
+  button { font-size: .8rem; padding: .65rem .45rem }
+  #modes { gap: .25rem; margin: .7rem 0 }
+  #modes button { flex: 1; padding-inline: .22rem }
+  #keys { gap: .55rem; padding-top: .6rem }
+  #keys div { flex-basis: 9.3rem }
+  #keys strong { font-size: .88rem }
+  #keys small { font-size: .78rem }
+  .row { gap: .25rem }
+  #wave { font-size: 1rem }
+}
+@media print {
+  :root { color-scheme: light; --ink: #071d26; --muted: #203860; --ice: #0e6276 }
+  body { background: white }
+  section { break-inside: avoid; color: #f1f6fe; --muted: #bacade; print-color-adjust: exact }
+  #modes button:not([aria-pressed=true]), #slider, button#reset, button#download, nav { display: none }
+}

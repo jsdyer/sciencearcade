@@ -13,6 +13,7 @@ Choose Canadian labs. Keep a wind tunnel reading at 50 km/h, double the speed an
 Open the black hole chirp lesson. Listen to the simulation, switch to LIGO and compare the merger with an earlier signal. Choose Inspect this recording for a pitch map or try the blind listening challenge.
 Try the pulsar race in Spare Cycles. Guess how many times one neutron star spins before the other completes one turn. Drag the clock to see both turn counts change.
 Select Trace a binary orbit. On plate 7282, read the helium velocity. Advance one plate and check which way the star is moving eight days later. Then choose Race two pulsars and play a tenth of a second in slow motion.
+Choose Compare four stars. Look between the sodium lines in two 4,000 K models from Saint Mary’s University. Which curve climbs higher? Switch to hydrogen and see where the two stars trade places.
 <!-- /coolcode:guide -->
 
 The [quantum computer](https://coolcode.ca/sciencearcade/quantum-computer/) simulates three ideal qubits in ABC order with up to 16 gates. Shots are independent final measurements. Counts stay in memory and clear when the setup changes. The state inspector shows complex amplitudes, which would require additional measurements to infer on real hardware. The linked error model assumes independent bit flips. The teleportation model shows conditional states. Grover search uses one marked item. No hardware or account is required.
@@ -85,7 +86,18 @@ Only dated outcomes, an edition fingerprint and agreement flags enter [check.jso
 
 Copy view link saves the selected case, current value and optional retained reading in the fragment. [Earlier links](https://coolcode.ca/sciencearcade/labnextdoor/#case=glider&value=100&kept=-150) work on the collection page. Saving an exhibit stores its ID with existing Science Arcade favourites in this browser. Slider settings and comparisons stay in memory until you leave or share them. These four exhibits are separate from the 28 guided simulation records in the science feed.
 
+## [Compare four stars](https://coolcode.ca/sciencearcade/four-stars/)
+
+The searchable astronomy shelf and the Halifax stop on the Canadian tour lead to synthetic spectra from [ChromaStar](https://openstars.smu.ca/ChromaStarSVG/ChromaStarGas.html) by Dr. Ian Short, Saint Mary’s University. These four outputs are displayed with permission. Keep the source credit and link. The fixed models, generated January 1, 2027, are separate from the Kepler observations, Plaskett Plates and the feed of 28 guided simulations.
+
+At [589.345 nm](https://coolcode.ca/sciencearcade/four-stars/#view=sodium&nm=589.345), between the two sodium dips, the dwarf reaches about 44% of its highest sampled surface flux in this window and the giant reaches about 87% of its own. The cursor interpolates linearly between neighbouring samples. The logged columns in the download preserve the printed precision and repeated samples. The plots collapse identical points. There are too few samples around sodium for a useful comparison with the hot model. Choose hydrogen or visible light to see all four.
+
 ## Expand or customize
+
+To reproduce the four spectra, use ChromaStar’s detailed flux spectral energy distribution printout. Set the effective temperature in kelvins and log g in cgs units to (4000, 4.5), (4000, 1.5), (5800, 4.5) and (10000, 4.0). Keep log metallicity at zero (solar), mass at one solar mass and other settings at their defaults. Retain the two printed log columns as strings in wavelength order in `web/four-stars/data.mjs`, including repeats. Preserve the previous capture in Git, verify the edition and review the model comparisons before changing them. Review reuse permission before adding other outputs.
+
+Edit wavelength windows in `web/four-stars/model.mjs`. Give each a stable, unique ID and a range bracketed by samples with at least two distinct wavelengths inside. Keep the sodium pair first for the shelf preview. The browser draws curves from the bundled data. Changes to the cursor and window stay in the URL fragment. No credentials, scheduled refresh or remote model calls are needed. Run the tests and build below, then push to main for the Pages workflow. Check the search term ChromaStar, the Halifax tour stop and the CSV on the published page.
+
 
 Edit listening trials in `merged/chirproom/web/pairs.mjs`. Check the [source reproduction steps](merged/chirproom/README.md) before changing any historical edition. Run `python3 merged/chirproom/scripts/refresh.py` with NumPy and SciPy to recheck the two original detector recordings or run **Check Chirp Room detector recordings** on main. The separate weekly planet check remains in Pages.
 

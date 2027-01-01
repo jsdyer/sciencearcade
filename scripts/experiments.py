@@ -78,6 +78,11 @@ def generate(stage,page,tool,render,labs,sky):
     stories=read_stories(stage,by)
     tour(stage,tool,by,stories,render,lab_cards(labs, "../", tour=True)
          + sky_cards(sky, "../", tour=True))
+    template = stage / 'four-stars' / 'index.html'
+    info = dict(tool, title='Compare four stellar spectra', url=tool['url']+'four-stars/',
+                description='Which 4,000 K star is the giant? Compare sodium and hydrogen absorption '
+                            'in synthetic ChromaStar spectra from Saint Mary’s University.')
+    template.write_text(render(template.read_text(), info, '../'))
     template = stage / 'kepler.html'
     info = dict(tool, title='Find a real exoplanet transit', url=tool['url']+'kepler/',
                 description='Mark dips in Kepler measurements for three stars. Predict a third dip, compare it with NASA readings and try its depth in the simulator.')
@@ -107,7 +112,8 @@ def generate(stage,page,tool,render,labs,sky):
         record=dict(tool)
         # Keep the lesson toolbar compact. Astronomy also appears in search
         # and in related links beside the relevant experiments.
-        sky_links = ('<a class="pill" href="./plaskettplates/">Trace a binary orbit</a>'
+        sky_links = ('<a class="pill" href="./four-stars/">Compare four stars</a>'
+                     '<a class="pill" href="./plaskettplates/">Trace a binary orbit</a>'
                      '<a class="pill" href="./sparecycles/">Race two pulsars</a>')
         body=page.replace("SKY_LINKS", "" if slug else sky_links)
         if slug:
@@ -121,6 +127,8 @@ def generate(stage,page,tool,render,labs,sky):
         links=[(prefix+k+'/',by[k]['short']) for k in d['related']]
         if slug in ("orbit", "transit", "galaxy-rotation", "starflight"):
             links.append((prefix + "plaskettplates/?view=published&plate=7282&line=he", "Trace a star’s orbit on photographic plates"))
+        if slug in ("transit", "starflight", "absorption", "galaxy-rotation"):
+            links.append((prefix + "four-stars/", "Compare absorption lines in four stars"))
         if slug in ("clocks", "gravity-clock", "chirp", "hawking"):
             links.append((prefix + "sparecycles/#compare=j2007,j2039", "Race two pulsars for 100 ms"))
         if slug in ('orbit','transit'):
